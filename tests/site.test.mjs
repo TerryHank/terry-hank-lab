@@ -1,0 +1,134 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync,readdirSync,statSync} from 'node:fs';
+import {dirname,resolve,relative,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {runInNewContext} from 'node:vm';
+
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const read=f=>readFileSync(resolve(root,f),'utf8');
+const readBytes=f=>readFileSync(resolve(root,f));
+const page=read('index.html'), css=read('style.css');
+const require=createRequire(import.meta.url);
+const {buildSync}=require('esbuild');
+const links=[...page.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)].map(m=>m[1]);
+const tags=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+function local(ref){
+  if(!ref||ref.includes('..')||ref.startsWith('/')||ref.includes('\\')||/^[a-z]+:/i.test(ref))return false;
+  const file=resolve(root,ref);
+  return file.startsWith(root+sep)&&existsSync(file)&&statSync(file).isFile();
+}
+function relativeFiles(dir){
+  return readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{
+    if(['node_modules','.git','.cache'].includes(entry.name))return [];
+    const p=resolve(dir,entry.name);
+    return entry.isDirectory()?relativeFiles(p):[relative(root,p).split(sep).join('/')];
+  });
+}
+test('Navigation, images, symbol IDs and local assets resolve',()=>{
+  assert.equal(tags.length,new Set(tags).size);
+  assert.ok(tags.length>50);
+  for(const href of links){
+    if(href.startsWith('#'))assert.ok(tags.includes(href.slice(1)),href);
+    else if(/^https:/.test(href))assert.ok(['terryhank.github.io','github.com','gitee.com'].includes(new URL(href).hostname),href);
+    else assert.ok(local(href),href);
+  }
+  for(const m of css.matchAll(/url\(["']?([^)"']+)/g))assert.ok(local(m[1]),m[1]);
+  for(const bad of ['../outside.txt','/private','.env','https://invalid.invalid','assets/no-such-file.js'])assert.equal(local(bad),false);
+  assert.ok(!links.some(s=>s.includes('127.0.0.1')));
+});
+test('All 45 poses and both title images have their expected file signatures',()=>{
+  const check=p=>{assert.ok(local(p));const b=readBytes(p);assert.equal(b.subarray(0,4).toString(),'RIFF');assert.equal(b.subarray(8,12).toString(),'WEBP');assert.ok(b.length>12000)};
+  for(let j=-14;j<=14;j++){if(j!==0)check('assets/art/frames/y'+j+'.webp')}
+  for(let j=1;j<=17;j++)check('assets/art/frames/x'+j+'.webp');
+  check('assets/art/vision-cover.webp');
+  assert.equal(readBytes('assets/art/social.jpg').readUInt16BE(0),0xffd8);
+});
+test('WebGL source compiles to the included local bundle',()=>{
+  const rebuilt=buildSync({
+    entryPoints:[resolve(root,'src/viewer.mjs')],write:false,bundle:true,platform:'browser',target:['es2020'],
+    format:'iife',sourcemap:false,legalComments:'inline',minify:true,
+    nodePaths:[resolve(dirname(require.resolve('three')),'../..')]
+  });
+  assert.equal(Buffer.compare(Buffer.from(rebuilt.outputFiles[0].text.replace(/[ \t]+$/gm,'')),readBytes('assets/lib/optics.js')),0);
+});
+test('Original 3D rig yields finite geometry across its full control range',()=>{
+  const result=buildSync({
+    entryPoints:[resolve(root,'src/instrument.mjs')],write:false,bundle:true,platform:'node',format:'cjs',
+    nodePaths:[resolve(dirname(require.resolve('three')),'../..')]
+  });
+  const fakePen=new Proxy({},{
+    get(_t,key){if(key==='createRadialGradient'||key==='createLinearGradient')return ()=>({addColorStop(){}});
+      return ()=>{}}
+  });
+  const container={exports:{}};
+  runInNewContext(result.outputFiles[0].text,{module:container,exports:container.exports,console,AbortController,TextDecoder,TextEncoder,URL,Blob},{timeout:10000});
+  const obj=container.exports.createOptics((width,height)=>({width,height,getContext:()=>fakePen}));
+  let surfaces=0,triangles=0;
+  obj.base.traverse(m=>{
+    if(!m.isMesh)return;
+    surfaces++;
+    const a=m.geometry.attributes.position;
+    assert.ok(a.array.every(Number.isFinite));
+    triangles+=a.count/3;
+  });
+  assert.ok(surfaces>35&&triangles>40000);
+  const z=obj.glass.position.z;
+  obj.pose({split:1,yaw:.5,pitch:.3});
+  assert.ok(obj.glass.position.z>z+1);
+  assert.ok(obj.focus.position.z<obj.glass.position.z);
+  for(const split of [0,.2,.6,1])for(const yaw of [-1.15,.4,1.28])for(const pitch of [-.545,.52]){
+    obj.pose({split,yaw,pitch});
+    obj.base.traverse(m=>assert.ok(m.matrixWorld.elements.every(Number.isFinite)));
+  }
+  obj.pose({split:0,yaw:-.5});
+  assert.equal(obj.glass.position.z,z);
+});
+test('Real speed observations keep commands and feedback distinct and chronological',()=>{
+  const source=read('data/observations.js');
+  const d=JSON.parse(source.slice(source.indexOf('{'),source.lastIndexOf('}')+1));
+  assert.deepEqual(Object.keys(d),['machine']);
+  for(const series of [d.machine.feedback,d.machine.cmd]){
+    assert.ok(series.length>50);
+    series.forEach(([t,v],i)=>{
+      assert.ok(Number.isFinite(t)&&Number.isFinite(v)&&v>=0);
+      if(i>0)assert.ok(t>=series[i-1][0]);
+    });
+  }
+  assert.equal(Math.max(...d.machine.cmd.map(q=>q[1])),3);
+  assert.equal(Math.max(...d.machine.feedback.map(q=>q[1])).toFixed(3),'0.296');
+});
+test('English subtitle timings, posters and playable media are paired',()=>{
+  const seconds=s=>s.split(':').reduce((a,b)=>a*60+Number(b),0);
+  for(let i=1;i<=3;i++){
+    const film='assets/media/film-0'+i;
+    const raw=readBytes(film+'.mp4');
+    assert.equal(raw.toString('ascii',4,8),'ftyp');
+    assert.ok(raw.indexOf('moov')<raw.indexOf('mdat'));
+    assert.ok(raw.length>100000);
+    assert.ok(local('assets/media/poster-0'+i+'.webp'));
+    const subtitles=read(film+'.vtt').trim().split(/\n\n+/);
+    assert.equal(subtitles.shift(),'WEBVTT');
+    assert.ok(subtitles.length>=6);
+    let last=0;
+    for(const block of subtitles){
+      const [span,...body]=block.split('\n');
+      const [start,end]=span.split(' --> ').map(seconds);
+      assert.ok(start>=last&&end>start&&end<=30,span);last=end;
+      assert.ok(body.join('').trim().length>0);
+    }
+    assert.ok(last>29);
+  }
+});
+test('Public package contains no private runtime state or camera/microphone hooks',()=>{
+  const ids=relativeFiles(root);
+  const safe=n=>!/(^|\/)(?:\.env(?:\.|$)|cookies?|credentials?|secret|private|identity|node_modules)(?:\/|\.|$)|\.(?:key|pem|dat|csv|zip|wav|db|blend|log|map)$/i.test(n);
+  for(const n of ids)assert.ok(safe(n),n);
+  assert.ok(['.env','files/secret.txt','data/cookies.json','source.pem','test.dat'].every(k=>!safe(k)));
+  const all=ids.filter(n=>/^(src|data)\//.test(n)||['index.html','style.css'].includes(n)).map(read).join('\n');
+  assert.doesNotMatch(all,/getUserMedia|mediaDevices|document\.cookie|sendBeacon\(|\b(?:[c-f]:[\\/]|localhost|127\.0\.0\.1|192\.168\.)|gh[pousr]_[A-Za-z0-9]{32}|github_pat_|GITEE_TOKEN|BEGIN (?:RSA )?PRIVATE KEY/i);
+  assert.ok(page.includes('aria-pressed="false"'));
+  assert.ok(page.includes('data-en='));
+  assert.ok(css.includes('prefers-reduced-motion'));
+});

@@ -1,0 +1,15 @@
+{
+  "name": "terry-hank-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A tactile portfolio for Tairui Meng",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/site.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.10",
+    "three": "0.180.0"
+  }
+}

@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:01.450 --> 00:00:05.720
+I'm Tairui Meng. I build robot vision systems and AI tools.
+
+00:00:05.850 --> 00:00:09.600
+I give robots eyes. Here, a simulated RGB-D sensor maps a room.
+
+00:00:09.700 --> 00:00:11.800
+Same room, two views. A point cloud and a floor grid.
+
+00:00:11.850 --> 00:00:14.600
+The command was 3 m/s. How fast did the rover move?
+
+00:00:14.700 --> 00:00:17.420
+Encoder feedback peaked at 0.296 m/s.
+
+00:00:17.480 --> 00:00:19.520
+I bring pixel designs from phones to physical bead boards.
+
+00:00:19.600 --> 00:00:21.800
+One 104 × 104 board. All 48 pattern receipts returned.
+
+00:00:21.870 --> 00:00:23.340
+Laptop. Local inference.
+
+00:00:23.370 --> 00:00:24.950
+Workstation. Video reconstruction.
+
+00:00:24.990 --> 00:00:26.660
+Edge device. Visual tracking.
+
+00:00:26.750 --> 00:00:29.950
+Terry Hank · Robotics, vision and AI.
+Original visuals with AI-generated music.

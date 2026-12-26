@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.470
+Both tables total 146 yuan.
+
+00:00:02.480 --> 00:00:03.770
+Does that mean they match?
+
+00:00:03.780 --> 00:00:05.070
+Four orders on the left.
+
+00:00:05.080 --> 00:00:06.680
+Four payments on the right.
+
+00:00:06.700 --> 00:00:09.110
+You’ve got three seconds to spot the mismatch.
+
+00:00:12.140 --> 00:00:12.990
+Check the IDs.
+
+00:00:13.000 --> 00:00:15.030
+Order 21 appears twice.
+
+00:00:15.040 --> 00:00:16.650
+Order 23 is missing.
+
+00:00:16.660 --> 00:00:18.920
+Both happen to be 29 yuan.
+
+00:00:18.930 --> 00:00:20.830
+Totals and row counts alone
+
+00:00:20.850 --> 00:00:22.060
+would never catch that.
+
+00:00:22.080 --> 00:00:23.890
+My tool checks the IDs first.
+
+00:00:23.910 --> 00:00:25.430
+It flags duplicates and missing entries,
+
+00:00:25.450 --> 00:00:26.560
+then compares amounts.
+
+00:00:26.570 --> 00:00:29.950
+What if one order is paid in two parts?

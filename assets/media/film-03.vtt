@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.600
+Same sticker. Why an extra copy?
+
+00:00:02.630 --> 00:00:05.370
+Who clicked twice?
+
+00:00:05.390 --> 00:00:07.000
+I ran a little experiment.
+
+00:00:07.020 --> 00:00:08.410
+The job was saved,
+
+00:00:08.430 --> 00:00:10.970
+but I dropped its confirmation on purpose.
+
+00:00:10.990 --> 00:00:12.470
+The screen says it timed out.
+
+00:00:12.490 --> 00:00:14.140
+You’d hit retry, right?
+
+00:00:14.150 --> 00:00:16.060
+If every attempt gets a new job ID,
+
+00:00:16.070 --> 00:00:17.330
+you queue it twice.
+
+00:00:17.340 --> 00:00:18.520
+Let’s try something else.
+
+00:00:18.540 --> 00:00:20.560
+Give the sticker request an ID.
+
+00:00:20.570 --> 00:00:23.220
+When you retry, keep that same ID.
+
+00:00:23.250 --> 00:00:25.040
+The system sees it’s already there…
+
+00:00:25.060 --> 00:00:26.680
+and keeps just one job.
+
+00:00:26.690 --> 00:00:29.990
+What if you were sending a message instead?

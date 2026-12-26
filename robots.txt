@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://terryhank.github.io/terry-hank-lab/sitemap.xml
