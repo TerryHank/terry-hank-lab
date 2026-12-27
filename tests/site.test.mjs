@@ -164,3 +164,25 @@ test('Optical cloud has a valid 160 x 96 surface with four materials and depth',
   assert.throws(()=>inspect(samples.subarray(1)),assert.AssertionError);
   assert.throws(()=>inspect(Buffer.alloc(samples.length)),assert.AssertionError);
 });
+
+test('The classic homepage resolves locally and keeps its own script and preview',()=>{
+  const historic=read('v1/index.html');
+  const doc=new URL('https://terryhank.github.io/terry-hank-lab/v1/');
+  const route=new URL('../',doc);
+  const refs=[...historic.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)].map(m=>m[1]);
+  const classicTags=new Set([...historic.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]));
+  assert.ok(refs.includes('src/site.js')&&refs.includes('../style.css')&&refs.includes(doc.href));
+  assert.ok(!refs.includes('../src/site.js')&&!refs.some(url=>url.includes('voyage.')));
+  assert.ok(historic.includes(doc.href+'social.jpg')&&local('v1/social.jpg'));
+  for(const ref of refs){
+    if(ref.startsWith('#'))assert.ok(classicTags.has(ref.slice(1)),ref);
+    else if(!ref.startsWith('https://')){
+      const resolved=new URL(ref,doc);
+      assert.ok(resolved.href.startsWith(route.href)&&local(resolved.href.slice(route.href.length)),ref);
+    }
+  }
+  const js=read('v1/src/site.js');
+  for(const prefix of ['art/frames/','media/film-','media/poster-','lib/optics.js']){
+    assert.ok(js.includes('../assets/'+prefix),prefix);
+  }
+});

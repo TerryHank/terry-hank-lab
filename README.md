@@ -1,6 +1,15 @@
 # 蒙泰瑞 · Terry Hank
 
-[打开主页](https://terryhank.github.io/terry-hank-lab/) · [GitHub](https://github.com/TerryHank/terry-hank-lab) · [Gitee](https://gitee.com/TerryHank/terry-hank-lab)
+[GitHub](https://github.com/TerryHank/terry-hank-lab) · [Gitee](https://gitee.com/TerryHank/terry-hank-lab)
+
+## 两版个人主页
+
+| 版本 | 在线体验 | 原始源码 |
+| --- | --- | --- |
+| 2.0 · 山谷与点云 | [从我的故事开始](https://terryhank.github.io/terry-hank-lab/) | [查看代码](https://github.com/TerryHank/terry-hank-lab/tree/v2.0.0) · [下载 ZIP](https://github.com/TerryHank/terry-hank-lab/archive/refs/tags/v2.0.0.zip) |
+| 1.0 · 机械镜头 | [直接旋转和拆解镜头](https://terryhank.github.io/terry-hank-lab/v1/) | [查看代码](https://github.com/TerryHank/terry-hank-lab/tree/v1.0.0) · [下载 ZIP](https://github.com/TerryHank/terry-hank-lab/archive/refs/tags/v1.0.0.zip) |
+
+主分支的根目录展示第二版，第一版在 `v1/`。两个页面共用字体、视频和三维素材。要单独运行某一版，请下载该版的完整源码包。
 
 ![Terry Hank · 机器人视觉与 AI 工具开发](assets/art/social.jpg)
 
