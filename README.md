@@ -18,10 +18,11 @@
 ## 可以试什么
 
 - 滚动进入山谷，看地形上的光点聚成一台视觉装置。把镜头拆开，再打开实时 3D 查看内部结构。视觉装置采用同一份原创几何，分别用于点云采样、离线渲染和按需加载的 Three.js 查看器。
-- 点击「作品地图」直达九处内容。电脑横屏可以边读项目经历边操作右侧演示，窄屏按项目依次排列。点击「暂停动效」可改为静态阅读，页面也会识别系统的减少动态效果偏好。
+- 点击「作品地图」直达十处内容。电脑横屏可以边读项目经历边操作右侧演示，窄屏按项目依次排列。点击「暂停动效」可改为静态阅读，页面也会识别系统的减少动态效果偏好。
 - 扫描一间虚拟房间，切换三维点云和俯视栅格。演示用算法生成的场景解释 [OWL RGB-D](https://github.com/TerryHank/owl-rgbd-semantic-slam) 的建图思路。
 - 对照 [阿克曼底盘实测记录](https://github.com/TerryHank/omnifleet-121-ackermann/releases/tag/121-wheel-speed-test-2026-11-15) 的速度指令和反馈。图表只保留相对时间与速度绝对值，指令在采样点之间采用前值保持。
 - 在 [PixDol](https://github.com/TerryHank/PixelDoodle/releases/tag/pixdol-v2.1.0-bear) 的网页画板中画图，保存 PNG。调整贝塞尔曲线，观察小车航向的变化。
+- [手机 Linux 移植](https://terryhank.github.io/terry-hank-lab/#linux) 记录了我从原厂 ROM 手动分析 Redmi K30 至尊纪念版的启动镜像、对照设备树整理驱动依赖，再结合社区代码编译内核并验证实机启动的过程。三维分层图是示意，另附[我整理的移植工具集](https://github.com/TerryHank/nethunter-pro-skills)。
 - 在「多设备协同部署」里，了解远程转码任务如何应对断线、跨设备知识库怎样组织工程资料，以及如何评估板端视觉优化。设备点云为概念示意，网页不会连接真实硬件。
 
 ## 本地运行

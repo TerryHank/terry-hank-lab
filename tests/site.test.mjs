@@ -136,7 +136,7 @@ test('Public package contains no private runtime state or camera/microphone hook
 test('Atlas links, story anchors and the reduced-motion reading path are present',()=>{
   const atlas=page.match(/<dialog id="atlas"[\s\S]*?<\/dialog>/)?.[0]||'';
   const entries=[...atlas.matchAll(/<a\b[^>]*\bhref="#([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(entries,['about','work','chassis','pixels','lab','code','films','systems','contact']);
+  assert.deepEqual(entries,['about','work','chassis','pixels','lab','code','films','systems','contact','linux']);
   for(const id of entries)assert.ok(tags.includes(id));
   assert.ok(page.indexOf('class="greeting"')<page.indexOf('id="work"'));
   assert.ok(links.indexOf('data/cloud.js')>=0&&links.indexOf('data/cloud.js')<links.indexOf('src/voyage.js'));
@@ -185,4 +185,25 @@ test('The classic homepage resolves locally and keeps its own script and preview
   for(const prefix of ['art/frames/','media/film-','media/poster-','lib/optics.js']){
     assert.ok(js.includes('../assets/'+prefix),prefix);
   }
+});
+
+test('Both editions include an accessible three-stage phone port with a public toolkit',()=>{
+  const stages=source=>{
+    const demo=source.match(/<article class="story flip" id="linux">([\s\S]*?)<\/article>/)?.[1]||'';
+    assert.match(demo,/TerryHank\/nethunter-pro-skills"/);
+    assert.match(demo,/Redmi K30 Ultra/);
+    assert.match(demo,/手动逆向分析启动镜像/);
+    const radios=[...demo.matchAll(/<input type="radio" name="port" value="(\w+)"( checked)?>/g)];
+    assert.deepEqual(radios.map(m=>m[1]),['rom','kernel','boot']);
+    assert.deepEqual(radios.filter(m=>m[2]).map(m=>m[1]),['boot']);
+    const captions=demo.split('<div class="port-notes"')[1].split('</div>')[0];
+    assert.equal((captions.match(/<p data-en="/g)||[]).length,radios.length);
+    radios.forEach((m,i)=>assert.ok(css.includes('[value='+m[1]+']:checked) .port-notes p:nth-child('+(i+1)+')')));
+    return demo;
+  };
+  assert.equal(stages(page),stages(read('v1/index.html')));
+  assert.throws(()=>stages(page.replace('value="kernel"','value="boot"')),assert.AssertionError);
+  const cards=[...page.matchAll(/<article class="story(?: flip)?"/g)].length;
+  assert.equal(cards,4);
+  assert.ok(css.includes('grid-row:1/'+(cards+1)+';'));
 });

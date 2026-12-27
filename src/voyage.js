@@ -293,7 +293,7 @@
 
  // Draw a star atlas over semantic links. Every visible destination is keyboard accessible.
  const atlas=$('#atlas'),net=$('#star-net'),skyCtx=net.getContext('2d');
- const nodes=all('.destinations a'),edges=[[0,1],[0,3],[1,2],[1,4],[2,4],[2,7],[3,4],[3,5],[3,6],[4,6],[4,7],[5,6],[6,8],[6,7],[7,8]];
+ const nodes=all('.destinations a'),edges=[[0,1],[0,3],[1,2],[1,4],[2,4],[2,7],[3,4],[3,5],[3,6],[4,6],[4,7],[5,6],[6,8],[6,7],[7,8],[2,9],[4,9],[7,9]];
  const dots=Array.from({length:57},()=>[random()*tau,random(),random(),random()*1.5+.4]);
  const stars=Array.from({length:213},()=>[random(),random(),random()+.25]);
  let network=0,chosen=-1,centres=[],width=1,height=1,stamp=0;

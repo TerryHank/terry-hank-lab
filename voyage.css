@@ -95,7 +95,7 @@ body{background:var(--sea)}
 #work .reel.pinned .story,#work .reel.pinned .story+.story{grid-column:1;display:flex;align-items:center;min-height:max(86svh,590px);margin:0;padding:2.4rem 0;border:none;opacity:1;transform:none}
 .reel.pinned .story-content{opacity:.32;transition:opacity .5s,transform .6s;transform:translateY(13px)}
 .reel.pinned .in-focus .story-content{opacity:1;transform:none}
-.dock{grid-column:2;grid-row:1/4;position:sticky;align-self:start;top:8svh;display:grid;height:84svh;perspective:1350px;align-items:center;isolation:isolate;justify-items:center}
+.dock{grid-column:2;grid-row:1/5;position:sticky;align-self:start;top:8svh;display:grid;height:84svh;perspective:1350px;align-items:center;isolation:isolate;justify-items:center}
 .dock .work-media{position:relative;grid-area:1/1;width:100%;max-width:max(575px,94svh);opacity:var(--alpha,0);transform:translate3d(0,calc(var(--card,0)*17%),calc(var(--card,0)*-64px)) rotateX(calc(var(--card,0)*-15deg)) rotateY(calc(var(--card,0)*13deg));pointer-events:none;will-change:opacity,transform;visibility:hidden}
 .dock .work-media.active,.dock .work-media.in-frame{visibility:visible}
 .dock .work-media.active{z-index:2;pointer-events:auto}
@@ -285,15 +285,16 @@ button:focus-visible,a:focus-visible{outline-color:#ffb991}
  .map-foot span:first-child{display:none}
  .destinations a b{font-size:.94rem}
  .destinations a small{font-size:.675rem;letter-spacing:.01em}
- .destinations a:nth-child(1){left:19%;top:12%}
- .destinations a:nth-child(2){left:71%;top:9%}
- .destinations a:nth-child(3){left:45%;top:27%}
- .destinations a:nth-child(4){left:18%;top:41%}
- .destinations a:nth-child(5){left:76%;top:43%}
- .destinations a:nth-child(6){left:45%;top:57%}
- .destinations a:nth-child(7){left:21%;top:72%}
- .destinations a:nth-child(8){left:73%;top:70%}
- .destinations a:nth-child(9){left:47%;top:86%}
+ .destinations a:nth-child(1){left:20%;top:8%}
+ .destinations a:nth-child(2){left:72%;top:6%}
+ .destinations a:nth-child(3){left:29%;top:26%}
+ .destinations a:nth-child(4){left:76%;top:29%}
+ .destinations a:nth-child(5){left:19%;top:47%}
+ .destinations a:nth-child(6){left:72%;top:47%}
+ .destinations a:nth-child(7){left:28%;top:65%}
+ .destinations a:nth-child(8){left:74%;top:66%}
+ .destinations a:nth-child(9){left:67%;top:85%}
+ .destinations a:nth-child(10){left:20%;top:83%}
  #atlas .modal-strip{padding-block:15px}
  #atlas h2{font-size:1.86rem}
 }
