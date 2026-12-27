@@ -593,3 +593,13 @@ body:has(dialog[open]){overflow:hidden}
 .film::after{height:25%;background:linear-gradient(transparent,#050608dc 83%)}
 .film-list article:first-child .film img{object-position:center top}
 .films-intro{max-width:51em;text-wrap:balance}
+/* Keep the chapter headings and the three deployment topics readable in both languages. */
+.machine-text{min-width:0}
+.machine-text h2,.machine-desc h3,.story-content h3,.bio-rail h3{text-wrap:balance}
+.machine-tabs button{padding-inline:clamp(.58rem,1.36vw,1.32rem)}
+@media(max-width:480px){
+ .machine-text h2{font-size:clamp(1.88rem,8.3vw,2.38rem)}
+ .machine-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .machine-tabs button{font-size:clamp(.81rem,3.75vw,.96rem);padding-inline:0}
+ .machine-desc h3{line-height:1.4}
+}

@@ -9,11 +9,11 @@
 | 2.0 · 山谷与点云 | [从我的故事开始](https://terryhank.github.io/terry-hank-lab/) | [查看代码](https://github.com/TerryHank/terry-hank-lab/tree/v2.0.0) · [下载 ZIP](https://github.com/TerryHank/terry-hank-lab/archive/refs/tags/v2.0.0.zip) |
 | 1.0 · 机械镜头 | [直接旋转和拆解镜头](https://terryhank.github.io/terry-hank-lab/v1/) | [查看代码](https://github.com/TerryHank/terry-hank-lab/tree/v1.0.0) · [下载 ZIP](https://github.com/TerryHank/terry-hank-lab/archive/refs/tags/v1.0.0.zip) |
 
-主分支的根目录展示第二版，第一版在 `v1/`。两个页面共用字体、视频和三维素材。要单独运行某一版，请下载该版的完整源码包。
+主分支的根目录展示第二版，第一版在 `v1/`。两个页面共用字体、视频和三维素材。在线版使用更新后的项目介绍，两个标签保留最初发布时的完整源码。
 
 ![Terry Hank · 机器人视觉与 AI 工具开发](assets/art/social.jpg)
 
-我是蒙泰瑞，常驻广州。读物联网工程时，我带了三年智能搬运队。让机器人看见箱子、走到跟前、准确地抓起来，是我走进机器视觉的起点。现在，我还在做移动机器人、三维交互和连接 AI 与真实设备的工具。
+我是蒙泰瑞，在广州做机器人视觉和 AI 系统开发。我用相机数据为机器人绘制导航地图，也做 GPU 服务器部署、跨设备任务调度和工程资料管理。这里收录了实际项目、测试记录，以及可以亲手操作的演示。
 
 ## 可以试什么
 
@@ -22,7 +22,7 @@
 - 扫描一间虚拟房间，切换三维点云和俯视栅格。演示用算法生成的场景解释 [OWL RGB-D](https://github.com/TerryHank/owl-rgbd-semantic-slam) 的建图思路。
 - 对照 [阿克曼底盘实测记录](https://github.com/TerryHank/omnifleet-121-ackermann/releases/tag/121-wheel-speed-test-2026-11-15) 的速度指令和反馈。图表只保留相对时间与速度绝对值，指令在采样点之间采用前值保持。
 - 在 [PixDol](https://github.com/TerryHank/PixelDoodle/releases/tag/pixdol-v2.1.0-bear) 的网页画板中画图，保存 PNG。调整贝塞尔曲线，观察小车航向的变化。
-- 打开三部短片，或把工作站、笔记本与板端设备的点云模型转个角度。设备外形为概念示意，交互不会连接任何真实硬件。
+- 在「多设备协同部署」里，了解远程转码任务如何应对断线、跨设备知识库怎样组织工程资料，以及如何评估板端视觉优化。设备点云为概念示意，网页不会连接真实硬件。
 
 ## 本地运行
 

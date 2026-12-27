@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>蒙泰瑞 Terry Hank — 机器人视觉与 AI 工具</title>
-  <meta name="description" content="蒙泰瑞的个人作品站。从智能搬运队到机器人视觉与 AI 工具开发，跟随蒙泰瑞的经历，探索能亲手操作的机器人与软件项目。">
+  <meta name="description" content="蒙泰瑞（Terry Hank），广州机器人视觉与 AI 系统开发者。通过三维建图、底盘诊断、跨设备知识管理和 GPU 任务调度案例，了解我的系统集成和部署经验。">
   <meta name="theme-color" content="#061524">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
   <meta property="og:title" content="蒙泰瑞 · Terry Hank">
-  <meta property="og:description" content="从智能搬运队到机器人视觉与 AI 工具开发。一段可以亲手探索的工程旅程。">
+  <meta property="og:description" content="从机器人视觉到多设备协同部署，看看我如何用实车数据、设备回执和断网测试验证系统。">
   <meta property="og:image" content="https://terryhank.github.io/terry-hank-lab/assets/art/social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -74,7 +74,7 @@
     <div class="welcome">
       <p class="greeting"><i></i><span data-en="Hi, I’m Tairui Meng.">你好，我是蒙泰瑞。</span></p>
       <h1 aria-label="Terry Hank"><span>Terry</span> <em>Hank</em></h1>
-      <p class="voice" data-en="I build robots and AI tools in Guangzhou. I led a team building a cargo robot. Today I teach robots to navigate and AI to operate real devices.">我在广州做机器人视觉和 AI 工具。大学时，我带队造搬运机器人。现在，我教小车认路，也让 AI 学会操作设备。</p>
+      <p class="voice" data-en="I build robotics and AI systems in Guangzhou. I turn camera data into navigation maps and help teams manage project files and GPU jobs across devices.">我在广州做机器人视觉和 AI 系统开发。我用相机数据为机器人绘制导航地图，也帮团队跨设备管理工程资料、调度 GPU 任务。</p>
       <div class="entry-actions">
        <a href="#about" class="follow"><span data-en="My story">认识我</span><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12.5" cy="12.5" r="9.6"/><path d="m16 8-2 6-6 2 2-6z"/></svg></a>
        <button class="watch" data-film="0"><span class="play-ring"><svg><use href="#play"/></svg></span><span data-en="30-second reel">30 秒个人短片</span></button>
@@ -87,16 +87,16 @@
   </div>
   <div class="flight-copy" aria-hidden="true">
     <span data-en="IT STARTED ON THE COMPETITION FLOOR">从一场机器人比赛说起</span>
-    <strong data-en="How does a robot see?">机器，怎么看见世界？</strong>
+    <strong data-en="How does a robot see?">机器人怎么看见世界？</strong>
   </div>
   <div class="hero" id="origin">
     <div class="frame intro">
      <div class="beginning">
       <div class="section-cap"><i></i><span data-en="MY STORY · 2022 — 2024">我的故事 · 2022 — 2024</span></div>
-      <h2 data-en="First, a robot had to find its way.">我从一台搬运机器人开始。</h2>
-      <p data-en="At Xiamen University Tan Kah Kee College I led a robotics team for three years. To lift one box, the camera, chassis and arm had to agree on its location.">我在厦门大学嘉庚学院读物联网工程，带了三年智能搬运队。要让机器人抓起一件货物，得先让相机、底盘和机械臂对同一个位置达成共识。</p>
-      <p data-en="That got me into vision. When code says “success”, I still check what the robot did.">这让我迷上了机器视觉。直到今天，程序显示“成功”，我还是会多看一眼，机器到底做了什么。</p>
-      <a href="#work" class="origin-next"><svg><use href="#cube"/></svg><span data-en="Explore my work">看看我做过什么</span></a>
+      <h2 data-en="It started with a single grasp">从一次抓取开始</h2>
+      <p data-en="I led a robotics team for three years while studying Internet of Things engineering at Xiamen University Tan Kah Kee College. Seeing a package was only half the challenge.">我在厦门大学嘉庚学院读物联网工程时，带了三年智能搬运队。相机能认出货物，机械臂却未必抓得准。</p>
+      <p data-en="I integrated vision, navigation and chassis control, then tuned the arm with my teammates. What hooked me was watching a point in an image become the exact spot where the gripper landed.">我把视觉识别、导航和底盘控制接起来，再和队友一起调机械臂。最吸引我的，是看着画面里的一个坐标，变成夹爪准确落下的位置。</p>
+      <a href="#work" class="origin-next"><svg><use href="#cube"/></svg><span data-en="Explore the projects">看项目实测</span></a>
      </div>
      <div class="hero-visual" id="portrait">
       <div class="orbit" aria-hidden="true">
@@ -121,14 +121,14 @@
 </section>
 <section class="project-area" id="work">
   <div class="frame">
-    <div class="section-top"><p class="section-cap"><i></i>SELECTED WORK</p><h2 data-en="From perception to motion">从看见，到行动</h2></div>
+    <div class="section-top"><p class="section-cap"><i></i>SELECTED WORK</p><h2 data-en="From sensing to control">从感知到控制</h2></div>
     <div class="reel" id="exhibits">
     <article class="story" id="perception">
       <div class="story-content">
-        <div class="kind" data-en="Perception · OWL">感知 · OWL</div>
-        <h3 data-en="A room, seen twice">小车眼里的房间</h3>
-        <p data-en="In my OWL project, a robot builds two maps from the same RGB-D keyframes. A floor grid shows where the robot can travel, while a 3D point cloud preserves the shape of the room.">在 OWL 项目里，我让小车用同一批 RGB-D 关键帧生成两张地图。看俯视栅格，知道哪里能走。换到三维点云，就能看清障碍物的形状。</p>
-        <p data-en="I made a virtual room for this demo. Switch views and scrub the scan. Watch what appears behind the furniture as the sensor moves.">拖动时间轴，切换视角。看看小车在虚拟房间里转动时，家具背后的区域是怎样一点点显现的。</p>
+        <div class="kind" data-en="3D mapping · OWL">三维建图 · OWL</div>
+        <h3 data-en="One room, two maps">一间房，两张地图</h3>
+        <p data-en="A 3D map shows the legs and back of a chair. To steer around it, a robot needs its footprint and the clearance on either side.">在三维地图里，我们能看清椅背和椅腿。机器人要绕过这把椅子，还得知道它占了多少地面，旁边有没有足够的空间。</p>
+        <p data-en="In OWL, I generate a point cloud and a navigation grid from the same RGB-D keyframes. Scrub through the scan and switch views to compare each obstacle with its footprint.">在 OWL 项目里，我用同一批 RGB-D 关键帧生成三维点云和俯视栅格。拖动时间轴，切换两张地图，就能对照障碍物的形状和位置。</p>
         <a class="repo-link" href="https://github.com/TerryHank/owl-rgbd-semantic-slam" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg><span data-en="Explore OWL RGB-D">查看建图工程</span></a>
       </div>
       <div class="work-media station" id="station">
@@ -156,10 +156,10 @@
     </article>
     <article class="story flip" id="chassis">
       <div class="story-content">
-        <div class="kind" data-en="Control · Ackermann">控制 · 阿克曼底盘</div>
-        <h3 data-en="A car with two speeds">一辆车，两种速度</h3>
-        <p data-en="On my Ackermann steering build, I connected an SBUS controller, an STM32 and the ROS chassis driver. The command reached 3 m/s on a straight run. The encoder feedback peaked at 0.296 m/s.">联调 121 号阿克曼底盘时，我把 SBUS 遥控器、STM32 和 ROS 底盘驱动接在一起。直线测试中，速度指令达到了 3 m/s，编码器反馈峰值只有 0.296 m/s。</p>
-        <p data-en="Both motor outputs reached their PWM limit. I put command and feedback on the same timeline. The two peaks occur at different moments.">两路电机的 PWM 输出都碰到了上限。我把速度指令与轮速反馈对齐，留下这段七秒的记录。两条曲线的峰值出现在不同的时刻。</p>
+        <div class="kind" data-en="Chassis diagnostics · Ackermann">底盘控制与诊断 · 阿克曼</div>
+        <h3 data-en="What held the rover back?">车速为什么上不去？</h3>
+        <p data-en="On a straight run, the speed command peaked at 3 m/s and the encoder reading at 0.296 m/s. The peaks occurred at different times, so I needed to see the full run.">直线测试时，速度指令最高达到 3 m/s，编码器反馈最高只有 0.296 m/s。两个峰值出现在不同时刻，单看最大值很难定位问题。</p>
+        <p data-en="I traced the signals through the radio controller, ROS driver and STM32. I aligned seven seconds of commands and wheel speeds and found that both motor outputs had hit their PWM limits.">我沿着遥控器、ROS 驱动和 STM32 逐段排查，把七秒内的指令和轮速放到同一条时间轴上。两路电机的 PWM 输出都已达到上限。</p>
         <a class="repo-link" href="https://github.com/TerryHank/omnifleet-121-ackermann/releases/tag/121-wheel-speed-test-2026-11-15" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg><span data-en="View the test run">查看实车记录</span></a>
       </div>
       <div class="work-media trace">
@@ -180,10 +180,10 @@
     </article>
     <article class="story" id="pixels">
       <div class="story-content">
-        <div class="kind" data-en="Interaction · PixDol">交互 · PixDol</div>
-        <h3 data-en="Pixels you can touch">屏幕外的像素</h3>
-        <p data-en="PixDol takes a design from a phone to a physical bead board. I worked on the H5 app, Java service and Bluetooth gateway, then traced messages across all three.">在 PixDol 智能拼豆板项目中，我参与顾客端、Java 后台和蓝牙网关的开发与联调。手机里改好图，桌上的板子要能接住它。</p>
-        <p data-en="On one 104 × 104 board, six canvas sizes returned all 48 expected acknowledgements. Payment scenarios used test data. Here you can draw a tiny version, one pixel at a time.">一块 104 × 104 的实体板，六种画布，48 条预期图纸回执全部收到。订单流程只用模拟支付验证。你也可以在这块迷你画板上点亮一个图案。</p>
+        <div class="kind" data-en="Device integration · PixDol">软硬件联调 · PixDol</div>
+        <h3 data-en="From phone to board">从手机到拼豆板</h3>
+        <p data-en="For PixDol, I helped integrate the mobile app, Java service and Bluetooth gateway. When someone sent a design, I checked the board’s acknowledgement to verify delivery.">在 PixDol 智能拼豆板项目里，我参与开发和联调手机端、Java 后台与蓝牙网关。用户点下投屏后，我通过设备回执确认图纸是否送达。</p>
+        <p data-en="On a 104 × 104 board, I received all 48 expected acknowledgements across six canvas sizes. I used simulated orders to test timeout refunds and check that retries incurred only one charge.">我用六种画布测试了一块 104 × 104 拼豆板，收齐了 48 条预期回执。再用模拟订单验证超时退款，以及重复投屏是否只计费一次。</p>
         <a class="repo-link" href="https://github.com/TerryHank/PixelDoodle/releases/tag/pixdol-v2.1.0-bear" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg><span data-en="Explore PixDol">查看 PixDol 版本</span></a>
       </div>
       <div class="work-media pixels">
@@ -204,8 +204,8 @@
   <div class="lab-grid">
    <div class="lab-txt">
     <div class="section-cap"><i></i>MOTION LAB</div>
-    <h2 data-en="Give the car a curve">给小车画条路</h2>
-    <p data-en="Take the wheel. Move the two orange handles of a cubic Bézier curve and see how the rover’s route, distance and heading change.">拖动两个橙色控制点，试着让小车平稳过弯。路线是一条三次贝塞尔曲线，航向跟着曲线的切线变化。</p>
+    <h2 data-en="Steering through a curve">让小车平稳过弯</h2>
+    <p data-en="In this simulation, the rover faces along the tangent of a cubic Bézier curve. Drag the orange handles to smooth out a turn while keeping the start and finish fixed.">我用三次贝塞尔曲线模拟小车转弯，车头始终朝向曲线的切线方向。拖动橙色控制点，试试怎样在起点和终点不变的情况下，让转弯更平缓。</p>
     <div class="readouts"><div><span data-en="Path length">路径长度</span><b id="pathLen">—</b></div><div><span data-en="Heading">当前航向</span><b id="headDeg">—</b></div></div>
     <div class="lab-actions"><button id="curvePlay" class="solid"><svg><use href="#play"/></svg><span data-en="Start car">启动小车</span></button><button id="curveReset" class="ghost" data-en="Reset path">恢复路径</button></div>
    </div>
@@ -246,13 +246,13 @@
    </div>
   </div>
   <div class="more" id="code">
-   <div class="section-top"><p class="section-cap"><i></i>OPEN SOURCE</p><h2 data-en="On my workbench">工作台上的其他项目</h2></div>
+   <div class="section-top"><p class="section-cap"><i></i>OPEN SOURCE</p><h2 data-en="Open tools and installations">开源工具与交互作品</h2></div>
    <div class="shelf">
 
-    <a href="https://github.com/TerryHank/video-to-blender-blocking" target="_blank" rel="noopener noreferrer"><span class="repo-title">Video to Blender</span><span data-en="Recover cameras, staging and motion as editable 3D scenes.">从视频恢复机位、场地与运动，搭出可编辑的三维场景。</span><span class="stack">3D / BLENDER</span><svg><use href="#git"/></svg></a>
-    <a href="https://github.com/TerryHank/tangsancai-demo-v2" target="_blank" rel="noopener noreferrer"><span class="repo-title" data-en="Tang Dynasty Dance">乐舞胡旋</span><span data-en="Connect Kinect body tracking to an offline interactive exhibit.">把 Kinect 采集的身体动作带进离线互动展项。</span><span class="stack">KINECT / WEB</span><svg><use href="#git"/></svg></a>
-    <a href="https://github.com/TerryHank/mineru-book-mcp" target="_blank" rel="noopener noreferrer"><span class="repo-title">MinerU Book</span><span data-en="Give an AI agent a document parser with chunked transfer and local fallback.">让 AI 助手处理长文档，支持分块传输和本地解析回退。</span><span class="stack">MCP / PYTHON</span><svg><use href="#git"/></svg></a>
-    <a href="https://github.com/TerryHank/codex-everything-mcp" target="_blank" rel="noopener noreferrer"><span class="repo-title">Everything MCP</span><span data-en="Connect Windows file indexing to an AI assistant.">把 Windows 的本机文件索引接入 AI 助手。</span><span class="stack">MCP / WINDOWS</span><svg><use href="#git"/></svg></a>
+    <a href="https://github.com/TerryHank/video-to-blender-blocking" target="_blank" rel="noopener noreferrer"><span class="repo-title">Video to Blender</span><span data-en="Reconstruct camera positions, scenes and motion from video, then edit the shot in Blender.">从视频还原机位、场景和运动轨迹，在 Blender 里重新调度镜头。</span><span class="stack">3D / BLENDER</span><svg><use href="#git"/></svg></a>
+    <a href="https://github.com/TerryHank/tangsancai-demo-v2" target="_blank" rel="noopener noreferrer"><span class="repo-title" data-en="Tang Dynasty Dance">乐舞胡旋</span><span data-en="Turn visitors’ movements into live input for an offline Kinect installation.">用 Kinect 捕捉观众的身体动作，驱动可离线运行的互动展项。</span><span class="stack">KINECT / WEB</span><svg><use href="#git"/></svg></a>
+    <a href="https://github.com/TerryHank/mineru-book-mcp" target="_blank" rel="noopener noreferrer"><span class="repo-title">MinerU Book</span><span data-en="Parse long documents for AI assistants with chunked uploads, integrity checks and a local fallback.">为 AI 助手接入长文档解析，支持分块上传、文件校验和本地解析。</span><span class="stack">MCP / PYTHON</span><svg><use href="#git"/></svg></a>
+    <a href="https://github.com/TerryHank/codex-everything-mcp" target="_blank" rel="noopener noreferrer"><span class="repo-title">Everything MCP</span><span data-en="Let AI assistants find Windows project files by name and path and identify where they came from.">让 AI 助手按名称和路径检索 Windows 工程文件，定位资料来源。</span><span class="stack">MCP / WINDOWS</span><svg><use href="#git"/></svg></a>
    </div>
   </div>
  </div>
@@ -260,7 +260,7 @@
 <section class="film-area" id="films">
  <div class="frame">
   <div class="section-top"><p class="section-cap"><i></i>SHORT FILMS</p><h2 data-en="Thirty seconds in the lab">三十秒实验室</h2></div>
-  <p class="films-intro" data-en="I’ve shared electronic music on Bilibili and talked about Bézier curves on WeChat Channels. Lately I’ve been trying to explain one engineering idea in thirty seconds.">以前在 B 站分享电音，在视频号聊贝塞尔曲线。现在，我想用三十秒讲清一个工程问题。</p>
+  <p class="films-intro" data-en="I’ve shared music on Bilibili and explained Bézier curves on WeChat Channels. Now I use short experiments to tell engineering stories, like how a single retry printed two stickers.">从在 B 站分享音乐，到在视频号讲解贝塞尔曲线，我一直喜欢用画面讲故事。这次，我用三十秒追查一个小故障，看看为什么点了一次重试，却打出了两张贴纸。</p>
   <div class="film-list">
    <article><button data-film="0" class="film" aria-label="播放三十秒认识蒙泰瑞" data-aria="Play Meet Terry Hank"><img src="assets/media/poster-01.webp" loading="lazy" width="586" height="1042" alt=""><span class="film-meta">00:30</span><span class="film-go"><svg><use href="#play"/></svg></span></button><h3 data-en="Meet Terry Hank">三十秒，认识蒙泰瑞</h3><p data-en="Personal reel · Robotics and AI">个人短片 · 机器人与 AI</p></article>
    <article><button data-film="1" class="film" aria-label="播放 146 元找错题" data-aria="Play The missing receipt"><img src="assets/media/poster-02.webp" loading="lazy" width="586" height="1042" alt=""><span class="film-meta">00:30</span><span class="film-go"><svg><use href="#play"/></svg></span></button><h3 data-en="Same total, different orders">两张表都是 146 元，账对了吗？</h3><p data-en="Data tools · Synthetic orders">数据核对 · 模拟订单</p></article>
@@ -278,25 +278,25 @@
    <div class="machine-keys"><span>XYZ</span><span data-en="Procedural model">点云示意</span></div>
   </div>
   <div class="machine-text">
-   <div class="section-cap"><i></i>COMPUTE</div>
-   <h2 data-en="A tour of my machines">我的三台机器</h2>
-   <div class="machine-tabs" role="group" aria-label="查看设备" data-aria="Select a machine">
-    <button data-system="desk" aria-pressed="true" data-en="Desktop">工作站</button>
-    <button data-system="laptop" aria-pressed="false" data-en="Laptop">笔记本</button>
-    <button data-system="board" aria-pressed="false" data-en="Edge board">板端</button>
+   <div class="section-cap"><i></i>SYSTEMS</div>
+   <h2 data-en="Multi-device deployment">多设备协同部署</h2>
+   <div class="machine-tabs" role="group" aria-label="选择部署案例" data-aria="Choose a deployment example">
+    <button data-system="desk" aria-pressed="true" data-en="GPU jobs">任务调度</button>
+    <button data-system="laptop" aria-pressed="false" data-en="Knowledge">知识管理</button>
+    <button data-system="board" aria-pressed="false" data-en="Edge">边缘计算</button>
    </div>
    <div class="machine-desc" aria-live="polite">
     <article data-system-copy="desk">
-      <h3 data-en="RTX 4090 · Reconstructing a shot">RTX 4090 · 视频重建</h3>
-      <p data-en="I work backwards from a video to the camera, depth layers and motion, then inspect the resulting scene in Blender. For remote transcoding I leave the original on the workstation and send back just a preview and a job receipt.">我从一段视频里拆出机位、深度层和运动轨迹，再到 Blender 里检查重建的场景。远程转码时，原片留在工作站，只把预览文件和任务回执送回手边的电脑。</p>
+      <h3 data-en="Remote GPU scheduling and recovery">远程 GPU 调度与断线恢复</h3>
+      <p data-en="I deployed a transcoding service on a GPU server. Only previews travel back. A unique request ID prevents duplicate jobs. In a disconnect test, retrying returned the original job ID. The job finished after reconnection, and both test videos matched across the worker, scheduler and client.">我在 GPU 服务器上部署转码服务，原片不动，只回传预览。断线重试时沿用原请求编号，避免重复转码。实测重连后原任务顺利完成，两份测试视频在执行端、调度端和工作端的校验值都一致。</p>
     </article>
     <article data-system-copy="laptop" hidden>
-      <h3 data-en="Intel Arc · Local inference">Intel Arc · 本地推理</h3>
-      <p data-en="I compared inference on the CPU, integrated GPU and NPU using short prompts in Chinese. I checked the model ID returned by the service and tested that ports were released after shutdown, so the next run really used the intended model.">我在笔记本上比较 CPU、核显和 NPU 的推理方案。除了拿中文短题测回复，还要检查服务实际返回的模型编号，确认关掉服务后端口能释放，下一次才不会测错模型。</p>
+      <h3 data-en="Project knowledge across devices">跨设备知识库与工程管理</h3>
+      <p data-en="Finding a file is only the start. Which device holds it, which project uses it, and which version shipped? I built file search and document parsing tools for AI assistants. I’m designing a shared project index that connects sources, versions and dependencies across devices.">找到文件只是第一步。它在哪台设备上，哪个工程在用，交付时用了哪一版？我为 AI 助手开发了文件检索和文档解析工具，也在设计跨设备的工程知识库，把资料来源、版本和依赖关系串起来。</p>
     </article>
     <article data-system-copy="board" hidden>
-      <h3 data-en="NYX320 · Visual tracking">NYX320 · 视觉跟踪</h3>
-      <p data-en="I ran two C++ builds on the same 2,047 frames. Reusing optical flow pyramids and optimizing corner detection cut average tracking time from 22.72 to 16.84 ms. Full mapping moved from 16.38 to 16.83 FPS. I measure both.">在同一段 2,047 帧数据上，我改了光流金字塔的复用和角点计算。每帧跟踪平均耗时从 22.72 降到 16.84 毫秒，整段建图却只从 16.38 提升到 16.83 FPS。这两个数，我会分开看。</p>
+      <h3 data-en="Optimizing vision on the edge">板端视觉性能优化</h3>
+      <p data-en="I reused optical flow pyramids and optimized corner detection on an ARM board. On the same 2,047 frames, tracking time fell 25.9%, from 22.72 to 16.84 ms per frame. Mapping rose from 16.38 to 16.83 FPS. That gap is why I benchmark the full pipeline too.">我在 ARM 板上复用光流金字塔，优化角点计算。回放相同的 2,047 帧，单帧跟踪耗时从 22.72 降到 16.84 毫秒，缩短了 25.9%。整段建图只从 16.38 提升到 16.83 FPS。这个差距提醒我，评估优化还得看整套系统。</p>
     </article>
    </div>
   </div>
@@ -305,18 +305,18 @@
 <section class="bio" id="path">
  <div class="frame">
   <div class="bio-main">
-   <div class="bio-left"><p class="section-cap"><i></i>MY PATH</p>
-     <h2 data-en="How I got here">一路走来</h2><div class="bio-alias">TERRY HANK</div>
+   <div class="bio-left"><p class="section-cap"><i></i>PROJECT LEADERSHIP</p>
+     <h2 data-en="Leading projects">从带队到交付</h2><div class="bio-alias">TERRY HANK</div>
    </div>
    <div class="bio-copy">
-     <p data-en="My first machines had wheels. Later I wanted to see if a digital character could listen, answer and move. I led a student project that connected speech recognition, dialogue and speech synthesis to a character in Unity.">刚开始和我打交道的机器都有轮子。后来，我想试试屏幕里的角色能不能听懂一句话，再开口回应。我带着同学把语音识别、对话和语音合成，接进了 Unity 里的虚拟人。</p>
-     <p data-en="Now I build tools for AI, too. For my local LoRA platform, I put training, logs, model review and inference in the same browser interface. After changing a model, I could check the result in one place.">现在我也给 AI 做工具。做本地模型微调平台时，我把创建训练任务、查看日志、审核模型和试跑推理放进同一个网页。这样换一版模型，就能在同一处看见它改进了什么。</p>
+     <p data-en="I led a team integrating speech recognition, dialogue management and speech synthesis in Unity. To the person talking to our virtual character, those three systems had to feel like one conversation.">做语音交互虚拟人时，我带队把语音识别、对话管理和语音合成接入 Unity。对用户来说，三个模块合起来就是一次对话。我们得让角色听完问题，接得上话，再把回答说出来。</p>
+     <p data-en="Later, I built a local platform for fine-tuning language models. Reviewers can inspect training logs, try a model in the browser and decide whether to publish it. The team can trace each decision in the review history.">后来，我独立开发了一套本地模型微调平台。训练完成后，负责审核的人可以在浏览器里查日志、试用模型，再决定是否发布。团队也能查到每次审核的记录。</p>
    </div>
   </div>
   <div class="bio-rail">
-    <div><span>2022 — 2024</span><h3 data-en="Robotics team lead">智能搬运队队长</h3><p data-en="Third prize, Fujian regional round of the 2023 China College Engineering Practice and Innovation Competition.">2023 年中国大学生工创赛福建赛区三等奖。</p></div>
-    <div><span>2024 — 2025</span><h3 data-en="Interactive avatar">语音交互虚拟人</h3><p data-en="Led a student project linking speech recognition, dialogue and speech synthesis to Unity.">校级大创项目负责人，负责对话链路和角色联调。</p></div>
-    <div><span>2025 — 2026</span><h3 data-en="Model tooling">模型与工程工具</h3><p data-en="Local fine-tuning, document processing and recoverable remote GPU workloads.">从本地微调、文档解析，扩展到支持断线恢复的远程 GPU 任务。</p></div>
+    <div><span>2022 — 2024</span><h3 data-en="Robotics integration">机器人系统集成</h3><p data-en="I led the robotics team for three years. We won third prize in the Fujian round of the 2023 China College Engineering Practice and Innovation Competition.">担任智能搬运队队长，连续三年带队参赛。获 2023 年中国大学生工创赛福建赛区三等奖。</p></div>
+    <div><span>2024 — 2025</span><h3 data-en="Voice interaction and team leadership">语音交互与项目管理</h3><p data-en="I coordinated speech, dialogue and character integration for a university innovation project.">负责校级大创项目，协调语音、对话与三维角色的集成和联调。</p></div>
+    <div><span>2025 — 2026</span><h3 data-en="AI platforms and deployment">AI 平台与服务部署</h3><p data-en="I built a local fine-tuning platform and connected a browser and an AI assistant to a remote GPU scheduler.">独立开发本地模型微调平台，并把远程 GPU 任务调度接入网页和 AI 助手。</p></div>
   </div>
  </div>
 </section>
@@ -325,7 +325,7 @@
  <picture class="nightfall"><img src="assets/art/workshop.webp" loading="lazy" width="1774" height="887" alt=""></picture>
  <div class="frame">
   <div class="contact-main">
-    <div><p class="section-cap"><i></i>GET IN TOUCH</p><h2 data-en="What shall we build?">一起做点什么？</h2><p data-en="Based in Guangzhou, open to remote collaboration. Tell me what you’re building in robotics, 3D interaction or AI tooling.">我在广州，欢迎远程合作。无论是机器人联调、三维交互，还是 AI 工具开发，都可以带着你的想法来聊。</p></div>
+    <div><p class="section-cap"><i></i>GET IN TOUCH</p><h2 data-en="Let’s talk about your project">聊聊你的项目</h2><p data-en="I work remotely from Guangzhou. If you’re integrating a robot, building a knowledge base or deploying an AI service, tell me where you’re stuck.">我在广州，接受远程合作。如果你在做机器人联调、企业知识库或 AI 服务部署，欢迎说说现在卡在哪一步。</p></div>
     <div class="contact-links">
       <a href="https://github.com/TerryHank" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://gitee.com/TerryHank" target="_blank" rel="noopener noreferrer">Gitee</a>
@@ -343,12 +343,12 @@
     <nav class="destinations" aria-label="选择章节" data-aria="Explore chapters">
       <a href="#about" style="--x:18%;--y:29%"><b data-en="My story">我的故事</b><small>THE BEGINNING</small></a>
       <a href="#work" style="--x:47%;--y:15%"><b data-en="Robot vision">机器人视觉</b><small>RGB-D / SLAM</small></a>
-      <a href="#chassis" style="--x:76%;--y:25%"><b data-en="Driving tests">底盘实测</b><small>ACKERMANN</small></a>
-      <a href="#pixels" style="--x:31%;--y:50%"><b data-en="Bead board">智能拼豆板</b><small>PIXDOL</small></a>
-      <a href="#lab" style="--x:61%;--y:47%"><b data-en="Draw a path">小车路线实验</b><small>BÉZIER</small></a>
+      <a href="#chassis" style="--x:76%;--y:25%"><b data-en="Diagnostics">底盘诊断</b><small>ACKERMANN</small></a>
+      <a href="#pixels" style="--x:31%;--y:50%"><b data-en="Integration">软硬件联调</b><small>PIXDOL</small></a>
+      <a href="#lab" style="--x:61%;--y:47%"><b data-en="Path planning">路径规划</b><small>BÉZIER</small></a>
       <a href="#code" style="--x:14%;--y:78%"><b data-en="Open source">开源工具</b><small>OPEN SOURCE</small></a>
       <a href="#films" style="--x:47%;--y:76%"><b data-en="Short films">影像手记</b><small>FILMS</small></a>
-      <a href="#systems" style="--x:82%;--y:64%"><b data-en="My machines">我的三台机器</b><small>COMPUTE</small></a>
+      <a href="#systems" style="--x:82%;--y:64%"><b data-en="Deployment">协同部署</b><small>SYSTEMS</small></a>
       <a href="#contact" style="--x:73%;--y:87%"><b data-en="Contact">和我交流</b><small>CONTACT</small></a>
     </nav>
   </div>
