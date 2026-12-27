@@ -6,7 +6,7 @@ const load=createRequire(import.meta.url);
 const project=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const {build}=load('esbuild');
 await mkdir(resolve(project,'assets/lib'),{recursive:true});
-for(const [entry,file] of [['viewer','optics'],['showroom','showroom']]){
+for(const [entry,file] of [['viewer','optics'],['carrier-view','carrier'],['showroom','showroom']]){
   const result=await build({
     entryPoints:[resolve(project,'src/'+entry+'.mjs')],
     nodePaths:[resolve(dirname(load.resolve('three')),'../..')],

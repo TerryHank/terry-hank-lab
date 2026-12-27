@@ -10,7 +10,7 @@
  const tau=Math.PI*2;
  let seed=226;
  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
- const data=atob(window.OpticalSamples);
+ const data=atob(window.CarrierSamples);
  const bytes=Uint8Array.from(data,x=>x.charCodeAt(0)),points=new DataView(bytes.buffer);
  const cols=160,rows=96,N=rows*cols;
  const qx=new Float32Array(N),qy=new Float32Array(N),depth=new Float32Array(N),light=new Float32Array(N);
@@ -39,7 +39,7 @@
    ratio=Math.min(window.devicePixelRatio||1,1.75,Math.max(1,1970/w));
    canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
    ctx.setTransform(ratio,0,0,ratio,0,0);
-   // Fit the optics into the space below the text on portrait and compact screens.
+   // Fit the robot into the space below the text on portrait and compact screens.
    const room=chapter.offsetHeight-intro.offsetTop-intro.offsetHeight-10;
    module.style.setProperty('--room',Math.max(240,room)+'px');
    const el=dome.getBoundingClientRect();
@@ -162,7 +162,7 @@
    intro.style.opacity=clampText?1:words;
    intro.style.transform=clampText?'none':'translate3d(0,'+(1-words)*48+'px,0)';
    module.style.opacity=clampText?1:solid;
-   // The optical assembly materialises from top to bottom along the scan.
+   // The robot materialises from top to bottom along the scan.
    const show=clampText?1:s(p,.69,.92);
    module.style.maskImage=show===1||solid===0?'none':
      'linear-gradient(#000 '+(show*142-42)+'%,transparent '+(show*142)+'%)';

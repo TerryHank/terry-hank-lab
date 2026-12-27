@@ -1,5 +1,6 @@
 /* Original scale studies for a WebGL collection. All coordinates Y-up, front at +Z. */
 import {buildStudy} from './studies.mjs';
+import {carrierSnapshot} from './carrier.mjs';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -189,34 +190,6 @@ export function artifact(id){
    box(p,orange,-1,.067,.02,3.13,2.212,.115);
    box(p,dark,2.52,0,.013,.12,2.39,.782,.049);
  }
- function pivot(p,x,y,r){
-   for(const side of [-1,1]){
-     disc(p,orange,x,y,side*.266,r,.229);
-     disc(p,dark,x,y,side*.397,r*.845,.105);
-     disc(p,silver,x,y,side*.461,r*.546,.08);
-     disc(p,ink,x,y,side*.508,r*.265,.036);
-     if(side>0)for(let a=0;a<6;a++)fastener(p,x+Math.cos(a*pi/3)*r*.694,y+Math.sin(a*pi/3)*r*.694,.456,.029);
-   }
- }
- function arm(){
-   const p=node(root);
-   for(const [h,m,r] of [[0,black,.951],[.19,silver,.91],[.373,orange,.78],[.54,dark,.74],[.743,ivory,.63]])disc(p,m,-.866,h,0,r,.22,'y');
-   const segment=(x,y,u,v,w)=>{
-     const l=Math.hypot(u-x,v-y),a=node(p,(x+u)/2,(y+v)/2);a.rotation.z=Math.atan2(y-v,x-u);
-     box(a,ivory,0,0,0,l+.044,w,.6,.114);box(a,silver,0,0,.306,l*.59,w*.366,.039,.017);
-     box(a,dark,0,0,.337,l*.478,w*.193,.031);
-     for(let i=-2;i<=2;i++)box(a,orange,.105*i,0,.364,.052,w*.169,.024).rotation.z=.18;
-   };
-   segment(-.866,1.145,-1.57,3.11,.68);segment(-1.57,3.11,1.053,2.59,.56);
-   pivot(p,-.866,1.145,.519);pivot(p,-1.57,3.11,.44);pivot(p,1.053,2.59,.356);
-   cable(p,dark,[[-1.34,.68,-.18],[-2.16,2.37,-.183],[-2.05,3.52,-.057],[-1.57,3.656,0],[-.65,3.21,-.061],[.681,2.90,-.08]],.057);
-   for(let i=0;i<3;i++)disc(p,i===1?orange:dark,1.053,2.27-i*.125,0,.219,.132,'y');
-   for(const k of [-1,1]){
-     box(p,silver,1.053+.286*k,1.754,0,.115,.54,.246,.04).rotation.z=k*.221;
-     box(p,black,1.053+.333*k,1.46,0,.121,.275,.359,.034);
-   }
-   box(p,mint,1.053,1.326,0,.554,.554,.554,.031);
- }
  function dance(){
    for(const [y,m,r] of [[0,dark,1.34],[.105,gold,1.26],[.202,red,1.21]])disc(root,m,0,y,0,r,.121,'y',64);
    const profile=[[1.01,.25],[1.13,.37],[.719,.5],[.48,.83],[.34,1.18],[.21,1.68],[.41,1.94],[.32,2.16],[.17,2.27]].map(a=>new T.Vector2(...a));
@@ -366,7 +339,7 @@ export function artifact(id){
    case 'owl':case 'chassis':car(id==='owl');break;
    case 'linux':phone();break;
    case 'gpu':gpu();break;
-   case 'arm':arm();break;
+   case 'arm':return carrierSnapshot();
    case 'dance':dance();break;
    case 'pixdol':pixel();break;
    case 'avatar':mic();break;
@@ -399,7 +372,7 @@ export function artifact(id){
 }
 export function rigFor(id){
  const obj=artifact(id),camera=new T.OrthographicCamera(-3,3,2,-2,.01,100);
- const direction=new T.Vector3(...({radio:[3.9,7.7,9],packing:[3.25,3.79,8],fleet:[4,3.62,7],follow:[3,3,8],sixaxis:[2,2.4,8],notch:[2,1.5,8],graph:[2.2,1.6,8],body:[1,1,8],linux:[-8.3,2.15,5.44],pixdol:[2.1,2.5,8],owl:[5.4,3.13,6],chassis:[6.15,3.06,5],gpu:[3,2.1,7.4],arm:[3.1,2.7,8],dance:[1.1,1.8,8],blender:[4.8,5,8],knowledge:[-.8,5.3,8]}[id]||[3.3,2.9,8]));
+ const direction=new T.Vector3(...({radio:[3.9,7.7,9],packing:[3.25,3.79,8],fleet:[4,3.62,7],follow:[3,3,8],sixaxis:[2,2.4,8],notch:[2,1.5,8],graph:[2.2,1.6,8],body:[1,1,8],linux:[-8.3,2.15,5.44],pixdol:[2.1,2.5,8],owl:[5.4,3.13,6],chassis:[6.15,3.06,5],gpu:[3,2.1,7.4],arm:[0,0,9],dance:[1.1,1.8,8],blender:[4.8,5,8],knowledge:[-.8,5.3,8]}[id]||[3.3,2.9,8]));
  camera.position.copy(direction);camera.lookAt(0,0,0);camera.updateMatrixWorld();
  const bounds=new T.Box3(),v=new T.Vector3();
  for(const child of obj.children){

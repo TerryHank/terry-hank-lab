@@ -124,13 +124,13 @@ add('avatar',3,14,'UNITY · SPEECH','',`
 项目打通了从语音输入到角色回应的流程。这里用预设文本分步演示一轮问答，不会开启麦克风。 | The project connected spoken input to the character’s response. A scripted exchange illustrates the flow here without using a microphone.
 跟随一句话经过三个环节 | Follow one line through the system
 `);
-add('arm',0,3,'ROBOTICS · SLAM','',`
-从识别到抓取 | From sight to grasp
-让镜头里的一个坐标，变成机械臂能够抓住的位置。 | Turn a point in an image into a target an arm can reach.
+add('arm',0,3,'XIAOCHE2 · ROS','Smart_cars',`
+小车二号 · 从识别到抓取 | Xiaoche 02 · From sight to grasp
+一台四轮小车，怎样把相机看到的色块送到指定位置？ | How does a four-wheel robot move a colored block from sight to delivery?
 智能搬运队队长 | Robotics team lead
 相机识别了货物，夹爪仍然可能落空。小车停在哪里、相机从哪儿看、机械臂够多远，都影响最后一次抓取。 | Recognizing the object does not guarantee a grasp. The stopping position, camera viewpoint and reach all matter.
-我连续三年带队参加智能搬运比赛，联调底盘驱动、SLAM 导航、视觉识别和机械臂，按完整的搬运过程检查模块之间的配合。 | I led the team for three competition seasons and integrated chassis control, SLAM, vision and arm motion around a full handling cycle.
-团队获得 2023 年中国大学生工创赛福建赛区三等奖。下方用简化的平面距离说明停车误差怎样影响抓取范围。 | We took third prize in the 2023 Fujian regional competition. A simple planar model below shows how stopping error affects reach.
+我连续三年带队参赛，负责底盘驱动、SLAM 导航、视觉识别和机械臂联调。我的 Smart_cars 仓库里还保留了红色区域中心检测、底盘 PID 控制和舵机程序。 | I led the team for three competition seasons and integrated drive control, SLAM, vision and arm motion. My Smart_cars repository includes red-region detection, chassis PID control and servo code.
+团队获 2023 年中国大学生工创赛福建赛区三等奖。网页里的“小车二号”沿用 XIAOCHE2 模型的 140 毫米轴距和约 231 毫米轮距。机械臂外形、货箱和搬运轨迹为演示设计。 | We took third prize in the 2023 Fujian regional competition. Xiaoche 02 preserves the XIAOCHE2 model’s 140 mm wheelbase and roughly 231 mm track. The arm, crate and motion were designed for this demonstration.
 调整停车距离，看夹爪能否够到 | Test the limits of a gripper’s reach
 `);
 add('lora',2,10,'VUE · FLASK · PEFT','',`
@@ -153,10 +153,10 @@ add('knowledge',2,11,'ENGINEERING HUB','',`
 `);
 add('optics',3,15,'WEBGL · THREE.JS','',`
 一枚会拆开的镜头 | Inside the vision module
-把首页的视觉装置拆成镜组，让访客亲手了解光学结构。 | Pull the portfolio’s optical assembly apart, one lens at a time.
+一个可拆解的相机镜头，演示如何把机械结构做成网页交互。 | An interactive camera lens study for the web.
 三维交互设计 | 3D interaction
 怎样让普通浏览器快速看到机械细节，又给想深究的人提供拆解和旋转视角？ | How can visitors see mechanical detail quickly and still inspect the individual parts?
-同一份概念模型生成旋转视图、拆解序列和点云。主页先显示离线渲染，打开实时查看器时再加载 Three.js。 | A single concept model drives rotation frames, exploded views and the point cloud. The home page loads Three.js on demand.
+我把镜头、外壳和支架分开建模，沿光轴安排镜片分离的次序。拖动滑块就能逐帧看清镜片、压圈与镜筒的相对位置。 | I modeled the lenses, housing and support separately, then sequenced the parts along the optical axis. The slider reveals the glass, retaining rings and barrel one step at a time.
 这里可逐帧检查光学组件的分离顺序。装置为原创概念模型，用于交互展示，尺寸不代表真实相机。 | Scrub through the separation sequence here. This is an original concept model for interaction, not a measured camera.
 拖动滑块拆开镜组 | Slide the optics apart
 `);

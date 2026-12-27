@@ -1,4 +1,4 @@
-// Bake visible samples of the actual vision head for the opening scroll sequence.
+// Bake visible samples of the XIAOCHE2 carrying pose for the opening scroll sequence.
 import {createRequire} from 'node:module';
 import {writeFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
@@ -6,12 +6,12 @@ import {fileURLToPath} from 'node:url';
 import {dirname,resolve} from 'node:path';
 const load=createRequire(import.meta.url),root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const T=load('three');
-const code=load('esbuild').buildSync({entryPoints:[resolve(root,'src/instrument.mjs')],platform:'node',format:'cjs',write:false,bundle:true,nodePaths:[resolve(dirname(load.resolve('three')),'../..')]}).outputFiles[0].text;
-const p=new Proxy({},{get(_obj,k){if(k==='createRadialGradient'||k==='createLinearGradient')return ()=>({addColorStop(){}});return ()=>{}}});
+const code=load('esbuild').buildSync({entryPoints:[resolve(root,'src/carrier.mjs')],platform:'node',format:'cjs',write:false,bundle:true,nodePaths:[resolve(dirname(load.resolve('three')),'../..')]}).outputFiles[0].text;
 const mod={exports:{}};
 runInNewContext(code,{module:mod,exports:mod.exports,AbortController,TextDecoder,TextEncoder,URL,Blob,console});
-const {base}=mod.exports.createOptics((width,height)=>({width,height,getContext:()=>p}));
-const camera=mod.exports.makeCamera();
+const base=mod.exports.carrierSnapshot();
+const camera=mod.exports.carrierCamera();
+base.updateMatrixWorld(true);
 let seed=74267;
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
 const grid=new Map();
@@ -31,7 +31,7 @@ base.traverse(o=>{
    if(area<1e-9)continue;
    n.normalize();
    if(n.z<-.31)continue;
-   const num=Math.floor(area*5500+rand());
+   const num=Math.floor(area*2950+rand());
    for(let j=0;j<num;j++){
      const r=Math.sqrt(rand()),s=rand();
      q.copy(a).addScaledVector(u,r*(1-s)).addScaledVector(v,r*s);
@@ -53,5 +53,5 @@ for(const [i,r] of arr.slice(0,length).entries()){
  data.writeInt16LE(Math.round(r.x*32767),7*i);data.writeInt16LE(Math.round(r.y*32767),7*i+2);
  data.writeInt16LE(Math.round(r.z*5000),7*i+4);data[7*i+6]=r.id*64+Math.round(r.i*63);
 }
-writeFileSync(resolve(root,'data/cloud.js'),"'use strict';\nwindow.OpticalSamples='"+data.toString('base64')+"';\n");
+writeFileSync(resolve(root,'data/cloud.js'),"'use strict';\nwindow.CarrierSamples='"+data.toString('base64')+"';\n");
 console.log(length,'visible surface samples');

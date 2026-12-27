@@ -47,7 +47,7 @@ export const keywords={
  curve:'贝塞尔 贝赛尔 路径规划',
  everything:'Windows 文件搜索',
  avatar:'虚拟人 数字人 语音识别 对话',
- arm:'搬运机器人 工创赛 机械臂 物联网',
+ arm:'小车二号 Smart_cars XIAOCHE2 搬运机器人 工创赛 机械臂 物联网 麦克纳姆轮 SLAM 移动机器人',
  lora:'大模型 微调 私有化部署',
  knowledge:'EngineeringHub 知识库 工程管理 文件索引',
  optics:'WebGL Three.js 三维 视觉装置',

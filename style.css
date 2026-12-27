@@ -710,3 +710,68 @@ body:has(dialog[open]){overflow:hidden}
  .skills-grid a{grid-template-columns:min(24%,130px) minmax(0,1fr) auto;gap:.9rem}
 }
 @media(max-width:480px){.rf-case h2{font-size:1.982rem}.rf-inner{padding:55px 0}.rf-stats{gap:1rem;justify-content:space-between}.skills-head>a{font-size:.925rem}.skills-grid a{gap:.65rem}.skills-grid small{font-size:.82rem}}
+/* XIAOCHE2 moves as one articulated unit in the portrait and in the viewer. */
+#portrait .viz-caption .carrier-class{font:550 .97rem var(--text);color:var(--paper);letter-spacing:0}
+#portrait .viz-caption #azimuth{color:#c6d9e9;font-family:var(--text);font-size:.83rem;letter-spacing:0}
+#portrait .hero-control button:first-child{background:#ff915e;color:#10191f}
+#portrait .hero-control button:first-child:hover{background:#ffb083}
+#portrait .hero-control button:first-child[aria-pressed=true]{background:#ffcf9f}
+#portrait .hero-control button:last-child{background:transparent;color:#fff8ed}
+#portrait .hero-control button:last-child:hover{color:#ff9c75}
+#portrait .dome img,#portrait .dome canvas{transition:opacity .16s ease;filter:drop-shadow(0 15px 14px #070e1752)}
+#portrait .dome{bottom:3.4%}
+#portrait.hero-visual::after{inset:auto -60vw 0;height:12%;background:linear-gradient(transparent,#101113)}
+#portrait .drag-hint{color:#edf4fa;text-shadow:0 1px 6px #000c}
+#scope .scope-layout{height:min(94svh,1030px)}
+#scope .modal-strip{padding:17px 24px}
+#scope .stage-3d{background:radial-gradient(ellipse at 50% 46%,#2b4957,#10212f 54%,#0b1722)}
+#scope .stage-3d img{object-position:center}
+#scope .stage-3d canvas{position:absolute;inset:0;width:100%;height:100%}
+#scope .viewer-foot{background:#0c1924}
+#scope .viewer-row{display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;margin-bottom:1rem}
+#scope #rendererState{font-size:1.04rem;line-height:1.4;font-weight:590;color:#fff4df}
+#scope .run-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.48rem;margin-bottom:1.1rem}
+#scope .run-steps button{border-top:2px solid #7ba2be50;gap:.65rem;min-height:42px;padding-top:.34rem;color:#c7d8df}
+#scope .run-steps b{font-size:.92rem;font-weight:520}
+#scope .run-steps button span{font:500 .73rem var(--type);color:#90a8ba}
+#scope .run-steps button:is(:hover,[aria-current=step]){color:#ffae82;border-top-color:#ff8351;background:linear-gradient(#ff794022,transparent)}
+#scope .run-steps button[aria-current=step] span{color:inherit}
+#scope .view-buttons button{white-space:nowrap}
+#scope #cycle{background:#ff985f;border-color:transparent;color:#10202d;min-width:7rem}
+#scope #cycle:hover{background:#ffbf96}
+@media(max-width:800px){
+ #portrait .dome{bottom:5%;left:2%;right:2%;width:96%}
+ #scope .modal-strip{padding:14px 16px}
+ #scope .viewer-row{display:block}
+ #scope #mode-note{display:block;text-align:left;font-size:.79rem;margin-top:4px}
+ #scope h2{font-size:clamp(1rem,4.55vw,1.26rem)}
+ #scope .run-steps button{flex-direction:column;gap:.2rem;padding-top:.6rem}
+ #scope .run-steps b{font-size:.82rem}
+ #scope .viewer-foot{padding:12px 14px 16px}
+ #scope .viewer-row{margin:0 0 11px}
+ #scope .run-steps{gap:5px;margin-bottom:8px}
+ #scope .view-buttons button{padding:9px 13px;font-size:.83rem}
+ #scope #cycle{min-width:0}
+ #scope .sliders{gap:9px}
+ #scope .explosion{font-size:.89rem}
+}
+@media(max-width:380px){
+ #scope .view-buttons button{padding:8px 10px}
+ #scope .run-steps b{font-size:.74rem}
+ #scope .modal-strip{padding:11px 12px}
+ #scope .explosion{font-size:.82rem}
+ #scope #rendererState{font-size:.92rem}
+ #scope .viewer-foot{padding:9px 11px 12px}
+}
+@media(max-height:575px){
+ #scope .scope-layout{min-height:0;height:97svh}
+ #scope #mode-note,#scope .modal-strip .mono,#scope .viewer-row{display:none}
+ #scope .modal-strip{padding:4px 14px}
+ #scope .viewer-foot{padding:5px 15px 10px}
+ #scope .run-steps{margin-bottom:3px}
+ #scope .run-steps button{min-height:31px;padding-top:2px;flex-direction:row}
+ #scope .run-steps button span{display:none}
+ #scope .sliders{flex-direction:row;align-items:center;gap:13px}
+ #scope .view-buttons button{padding:6px 10px}
+ #scope .view-buttons{flex-wrap:wrap}
+}

@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>从识别到抓取 · 蒙泰瑞 Terry Hank</title>
-<meta name="description" content="让镜头里的一个坐标，变成机械臂能够抓住的位置。">
+<title>小车二号 · 从识别到抓取 · 蒙泰瑞 Terry Hank</title>
+<meta name="description" content="一台四轮小车，怎样把相机看到的色块送到指定位置？">
 <meta name="theme-color" content="#071422">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="从识别到抓取 · Terry Hank">
-<meta property="og:description" content="让镜头里的一个坐标，变成机械臂能够抓住的位置。">
+<meta property="og:title" content="小车二号 · 从识别到抓取 · Terry Hank">
+<meta property="og:description" content="一台四轮小车，怎样把相机看到的色块送到指定位置？">
 <meta property="og:image" content="https://terryhank.github.io/terry-hank-lab/assets/atlas/arm.webp">
 <link rel="canonical" href="https://terryhank.github.io/terry-hank-lab/atlas/arm.html">
 <link rel="icon" href="../assets/art/th.svg" type="image/svg+xml">
@@ -47,9 +47,10 @@
 <article class="bound project" data-kind="robotics">
       <header class="case-top">
         <div class="case-heading">
-          <div class="kicker"><i></i>23 / <span  data-en="Robotics">机器人</span> <em>·</em> ROBOTICS · SLAM</div>
-          <h1  data-en="From sight to grasp">从识别到抓取</h1><p  data-en="Turn a point in an image into a target an arm can reach.">让镜头里的一个坐标，变成机械臂能够抓住的位置。</p>
-          <div class="links"><a class="try-it" href="#demo"><span  data-en="Try the demo">体验演示</span> ↓</a></div>
+          <div class="kicker"><i></i>23 / <span  data-en="Robotics">机器人</span> <em>·</em> XIAOCHE2 · ROS</div>
+          <h1  data-en="Xiaoche 02 · From sight to grasp">小车二号 · 从识别到抓取</h1><p  data-en="How does a four-wheel robot move a colored block from sight to delivery?">一台四轮小车，怎样把相机看到的色块送到指定位置？</p>
+          <div class="links"><a class="try-it" href="#demo"><span  data-en="Try the demo">体验演示</span> ↓</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://github.com/TerryHank/Smart_cars"><svg aria-hidden="true"><use href="#git"/></svg><span  data-en="Source project">原始工程</span> ↗</a></div>
+          <a href="../index.html#about" class="arm-story"><span  data-en="Watch the carrying demo on the homepage">回到首页观看搬运演示</span> →</a>
         </div>
         <div id="viewer" class="cover">
           <div class="orbit-bed" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -64,8 +65,8 @@
         <div class="interactive"><div class="kicker"><i></i><span  data-en="Interactive">互动演示</span></div><h2  data-en="Test the limits of a gripper’s reach">调整停车距离，看夹爪能否够到</h2><div class="demo-box"><div class="demo-tag"><span  data-en="Geometric example · simulated">几何示意 · 模拟数据</span></div><canvas width="900" height="460" id="geometry"></canvas><label class="scrubber"><span  data-en="Stopping distance">停车距离</span><input type="range" min="0" max="100" value="35"></label><output></output></div></div>
         <div class="notes"><div class="note-role"><h2  data-en="Robotics team lead">智能搬运队队长</h2></div>
         <div class="field-note"><span>01</span><div><h3  data-en="The challenge">问题</h3><p  data-en="Recognizing the object does not guarantee a grasp. The stopping position, camera viewpoint and reach all matter.">相机识别了货物，夹爪仍然可能落空。小车停在哪里、相机从哪儿看、机械臂够多远，都影响最后一次抓取。</p></div></div>
-        <div class="field-note"><span>02</span><div><h3  data-en="My approach">我的做法</h3><p  data-en="I led the team for three competition seasons and integrated chassis control, SLAM, vision and arm motion around a full handling cycle.">我连续三年带队参加智能搬运比赛，联调底盘驱动、SLAM 导航、视觉识别和机械臂，按完整的搬运过程检查模块之间的配合。</p></div></div>
-        <div class="field-note"><span>03</span><div><h3  data-en="Results">结果与验证</h3><p  data-en="We took third prize in the 2023 Fujian regional competition. A simple planar model below shows how stopping error affects reach.">团队获得 2023 年中国大学生工创赛福建赛区三等奖。下方用简化的平面距离说明停车误差怎样影响抓取范围。</p></div></div>
+        <div class="field-note"><span>02</span><div><h3  data-en="My approach">我的做法</h3><p  data-en="I led the team for three competition seasons and integrated drive control, SLAM, vision and arm motion. My Smart_cars repository includes red-region detection, chassis PID control and servo code.">我连续三年带队参赛，负责底盘驱动、SLAM 导航、视觉识别和机械臂联调。我的 Smart_cars 仓库里还保留了红色区域中心检测、底盘 PID 控制和舵机程序。</p></div></div>
+        <div class="field-note"><span>03</span><div><h3  data-en="Results">结果与验证</h3><p  data-en="We took third prize in the 2023 Fujian regional competition. Xiaoche 02 preserves the XIAOCHE2 model’s 140 mm wheelbase and roughly 231 mm track. The arm, crate and motion were designed for this demonstration.">团队获 2023 年中国大学生工创赛福建赛区三等奖。网页里的“小车二号”沿用 XIAOCHE2 模型的 140 毫米轴距和约 231 毫米轮距。机械臂外形、货箱和搬运轨迹为演示设计。</p></div></div>
         </div>
       </div>
       <nav class="more-cases"><a class="back" href="index.html#p-arm" data-index><span aria-hidden="true">←</span><span  data-en="Back to the atlas">返回作品地图</span></a><a href="fleet.html" data-next><span  data-en="Next in category">同类下一件</span><b><span  data-en="From a 3D map to a driving route">让移动机器人沿地图行驶</span> ↗</b></a></nav>

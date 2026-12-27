@@ -283,3 +283,8 @@ html.still .beginning,html.still .hero-visual,.no-js .beginning,.no-js .hero-vis
 html.still #flight,html.still .flight-copy,.no-js #flight,.no-js .flight-copy{display:none}
 .no-js .hero-control,.no-js .watch,.no-js .wayfinder{display:none}
 @media(prefers-reduced-motion:reduce){.greeting i,.start-caption i::after{animation:none}}
+.pin-scene #portrait.hero-visual::after{background:linear-gradient(transparent,#05101d);height:10%}
+.pin-scene #portrait .dome{bottom:2.4%}
+.pin-scene #portrait .hero-control{bottom:5%}
+.pin-scene #portrait .drag-hint{bottom:calc(5% + 15px)}
+@media(max-width:800px){.pin-scene #portrait .dome{bottom:6%}.pin-scene #portrait .hero-control{bottom:3.7%}}

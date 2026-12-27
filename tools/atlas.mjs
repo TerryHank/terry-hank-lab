@@ -174,13 +174,13 @@ ${footer}
     if(c.id==='owl')scripts.push('src/scan.js');
     if(['chassis','curve','pixdol'].includes(c.id))scripts.push('src/site.js');
     const comment=(n,heading,content)=>`<div class="field-note"><span>${num(n)}</span><div>${tr(heading,'h3')}${tr(content,'p')}</div></div>`;
-    const source=c.code?`<a class="source" target="_blank" rel="noopener noreferrer" href="https://github.com/TerryHank/${c.code}">${icon('git')}${label(c.id==='linux'?'移植工具集':'项目资料',c.id==='linux'?'Porting toolkit':'Project files')} ↗</a>`:'';
+    const source=c.code?`<a class="source" target="_blank" rel="noopener noreferrer" href="https://github.com/TerryHank/${c.code}">${icon('git')}${label(c.id==='arm'?'原始工程':c.id==='linux'?'移植工具集':'项目资料',c.id==='arm'?'Source project':c.id==='linux'?'Porting toolkit':'Project files')} ↗</a>`:'';
     return page(c,`<article class="bound project" data-kind="${groups[c.group][0]}">
       <header class="case-top">
         <div class="case-heading">
           <div class="kicker"><i></i>${num(i+1)} / ${tr(groupName(c.group))} <em>·</em> ${safe(c.tech)}</div>
           ${tr(c.title,'h1')}${tr(c.summary,'p')}
-          <div class="links"><a class="try-it" href="#demo">${label(c.group===4?'播放短片':'体验演示',c.group===4?'Watch film':'Try the demo')} ↓</a>${source}</div>
+          <div class="links"><a class="try-it" href="#demo">${label(c.group===4?'播放短片':'体验演示',c.group===4?'Watch film':'Try the demo')} ↓</a>${source}</div>${c.id==='arm'?`\n          <a href="../index.html#about" class="arm-story">${label('回到首页观看搬运演示','Watch the carrying demo on the homepage')} →</a>`:''}
         </div>
         ${viewer(c,true)}
       </header>

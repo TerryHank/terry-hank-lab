@@ -24,6 +24,7 @@
   <script src="data/observations.js" defer></script>
   <script src="data/cloud.js" defer></script>
   <script src="src/site.js" defer></script>
+  <script src="src/carrier-player.js" defer></script>
   <script src="src/voyage.js" defer></script>
   <script src="src/scan.js" defer></script>
   <script src="src/machines.js" defer></script>
@@ -87,32 +88,31 @@
   </div>
   <div class="flight-copy" aria-hidden="true">
     <span data-en="IT STARTED ON THE COMPETITION FLOOR">从一场机器人比赛说起</span>
-    <strong data-en="How does a robot see?">机器人怎么看见世界？</strong>
+    <strong data-en="What happens after a robot sees the box?">看见箱子后，怎么把它搬走？</strong>
   </div>
   <div class="hero" id="origin">
     <div class="frame intro">
      <div class="beginning">
       <div class="section-cap"><i></i><span data-en="MY STORY · 2022 — 2024">我的故事 · 2022 — 2024</span></div>
-      <h2 data-en="It started with a single grasp">从一次抓取开始</h2>
-      <p data-en="I led a robotics team for three years while studying Internet of Things engineering at Xiamen University Tan Kah Kee College. Seeing a package was only half the challenge.">我在厦门大学嘉庚学院读物联网工程时，带了三年智能搬运队。相机能认出货物，机械臂却未必抓得准。</p>
-      <p data-en="I integrated vision, navigation and chassis control, then tuned the arm with my teammates. What hooked me was watching a point in an image become the exact spot where the gripper landed.">我把视觉识别、导航和底盘控制接起来，再和队友一起调机械臂。最吸引我的，是看着画面里的一个坐标，变成夹爪准确落下的位置。</p>
-      <a href="#work" class="origin-next"><svg><use href="#cube"/></svg><span data-en="Explore the projects">看项目实测</span></a>
+      <h2 data-en="Meet Xiaoche 02">小车二号</h2>
+      <p data-en="I led a robotics team for three years at Xiamen University Tan Kah Kee College. Our robot could see a colored block, but stopping just a little off target would make the gripper miss.">我在厦门大学嘉庚学院读物联网工程时，带了三年智能搬运队。比赛里，相机认出色块只是第一步。车停偏一点，夹爪就可能落空。</p>
+      <p data-en="I named this robot Xiaoche 02 after my XIAOCHE2 chassis model. Follow the red crate to see how vision, navigation and arm control work together.">我把这台四轮搬运机器人叫作“小车二号”，名字取自我当年的底盘模型 XIAOCHE2。跟着红箱子走一趟，就能看到视觉、导航和机械臂怎样配合。</p>
+      <a href="atlas/arm.html" class="origin-next"><svg><use href="#cube"/></svg><span data-en="Read the competition story">看智能搬运项目</span></a>
      </div>
      <div class="hero-visual" id="portrait">
       <div class="orbit" aria-hidden="true">
         <div class="sun"></div><div class="reticle"></div>
         <div class="sight sight-a"></div><div class="sight sight-b"></div>
       </div>
-      <div class="dome" id="dome" role="group" tabindex="0" aria-label="三维视觉装置。左右方向键转动，空格键拆解，按 Home 键回正。" data-aria="3D sensor. Arrow keys to turn, space to separate, Home to reset.">
-        <img src="assets/art/vision-cover.webp" alt="为蒙泰瑞设计的三维视觉装置，白色机械外壳、橙色关节和光学镜头" data-alt="An original white and orange vision module with a mechanical neck and an optical lens" width="1536" height="1536" id="hero-poster" draggable="false" fetchpriority="low">
-        <canvas id="turntable" aria-hidden="true"></canvas>
+      <div class="dome" id="dome" role="group" tabindex="0" aria-label="小车二号，四轮搬运机器人。方向键旋转，空格播放搬运，Home 复位。" data-aria="Xiaoche 02, a mobile manipulator. Arrow keys rotate, space plays the demo, Home resets.">
+        <img src="assets/carrier/xiaoche2.webp" alt="小车二号的机械臂夹着一只红色货箱，前方是双目视觉模块，底盘装有四个麦克纳姆轮" data-alt="Xiaoche 02 with a red crate in its gripper, a stereo vision unit and four Mecanum wheels" width="1920" height="1920" id="hero-poster" draggable="false" fetchpriority="low">
       </div>
-      <div class="viz-caption" aria-hidden="true"><div class="crosshair"></div><b>TH<span> / </span>VISION</b><span id="azimuth">YAW &nbsp; 0.0°</span></div>
+      <div class="viz-caption" aria-hidden="true"><b><span>02</span> &nbsp;<span class="carrier-class" data-en="Mobile manipulator">智能搬运机器人</span></b><span id="azimuth"></span></div>
       <div class="hero-control">
-        <button id="burst" aria-pressed="false"><svg><use href="#layers"/></svg><span data-en="Explode lens">拆解镜头</span></button>
-        <button id="view3d"><svg><use href="#target"/></svg><span data-en="3D viewer">实时 3D</span></button>
+        <button type="button" id="burst" aria-pressed="false"><svg><use href="#play"/></svg><span>演示搬运</span></button>
+        <button type="button" id="view3d" aria-haspopup="dialog"><svg><use href="#target"/></svg><span data-en="View steps">分步查看</span></button>
       </div>
-      <span class="drag-hint" data-en="Drag to rotate">拖动旋转</span>
+      <span class="drag-hint" id="rotate-note">拖动旋转</span>
     </div>
     </div>
   </div>
@@ -455,18 +455,25 @@
 </dialog>
 <dialog id="scope" aria-labelledby="scope-title">
  <div class="scope-layout">
-  <div class="modal-strip"><div><span class="mono">TH / VISION</span><h2 id="scope-title" data-en="Inside the vision module">视觉装置拆解</h2></div>
+  <div class="modal-strip"><div><span class="mono">SMART_CARS &nbsp;/&nbsp; XIAOCHE2</span>
+    <h2 id="scope-title" data-en="Xiaoche 02 · Mobile manipulator">小车二号 · 智能搬运机器人</h2></div>
    <button class="close-btn" aria-label="关闭三维视图" data-aria="Close 3D viewer"><svg><use href="#cross"/></svg></button>
   </div>
-  <div class="stage-3d" id="stage3d" role="group" tabindex="0" aria-label="拖动改变观察角度，使用方向键也可以转动" data-aria="Drag to orbit, or use the arrow keys">
-    <img id="fallback3d" alt="" width="1536" height="1536" src="assets/art/vision-cover.webp" draggable="false">
-    <div class="stage-corners"></div>
+  <div class="stage-3d" id="stage3d" role="group" tabindex="0" aria-label="拖动或按方向键旋转小车，空格播放或暂停" data-aria="Drag or use arrow keys to rotate, press space to play or pause">
+    <img id="fallback3d" alt="" width="1920" height="1920" src="assets/carrier/xiaoche2.webp" draggable="false">
   </div>
   <div class="viewer-foot">
-    <div class="viewer-row"><p class="smallcap" id="rendererState" data-en="Loading the interactive model…">正在载入三维模型…</p><span data-en="Original design · conceptual model">原创设计 · 概念模型</span></div>
+    <div class="viewer-row"><p id="rendererState" aria-live="polite"></p><span id="mode-note"></span></div>
+    <div class="run-steps" role="group" aria-label="选择搬运阶段" data-aria="Handling stages">
+     <button data-move=".12"><span>01</span><b data-en="Align">对准</b></button>
+     <button data-move=".373"><span>02</span><b data-en="Grip">夹取</b></button>
+     <button data-move=".54"><span>03</span><b data-en="Lift">抬升</b></button>
+     <button data-move=".73"><span>04</span><b data-en="Carry">运送</b></button>
+     <button data-move="1"><span>05</span><b data-en="Release">放下</b></button>
+    </div>
     <div class="sliders">
-      <label class="explosion"><span data-en="Assembly">组装</span><input aria-label="拆解进度" data-aria="Exploded view" id="level" type="range" min="0" max="100" step="1" value="0"><span data-en="Exploded">拆解</span></label>
-      <div class="view-buttons"><button id="wire" aria-pressed="false" data-en="Wireframe">线框</button><button id="recenter" data-en="Reset">复位</button><button id="cycle" data-en="Explode">一键拆解</button></div>
+      <label class="explosion"><span data-en="Pick up">取货点</span><input aria-label="搬运进度" data-aria="Handling progress" id="level" type="range" min="0" max="1000" step="1" value="540"><span data-en="Drop off">交付点</span></label>
+      <div class="view-buttons"><button id="wire" aria-pressed="false" data-en="Wireframe">线框</button><button id="recenter" data-en="Reset">复位</button><button id="cycle">演示搬运</button></div>
     </div>
   </div>
  </div>

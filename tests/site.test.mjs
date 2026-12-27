@@ -176,10 +176,10 @@ test('Atlas links, story anchors and the reduced-motion reading path are present
   assert.match(css,/html\.still #flight[^{]*\{display:none/);
 });
 
-test('Optical cloud has a valid 160 x 96 surface with four materials and depth',()=>{
+test('Carrier cloud has a valid 160 x 96 surface with four materials and depth',()=>{
   const scope={window:{}};
   runInNewContext(read('data/cloud.js'),scope);
-  const samples=Buffer.from(scope.window.OpticalSamples,'base64');
+  const samples=Buffer.from(scope.window.CarrierSamples,'base64');
   function inspect(buffer){
     assert.equal(buffer.length,160*96*7);
     const tones=new Set(),depths=new Set();
@@ -213,8 +213,10 @@ test('The classic homepage resolves locally and keeps its own script and preview
       assert.ok(resolved.href.startsWith(route.href)&&local(resolved.pathname.slice(route.pathname.length)),ref);
     }
   }
+  assert.ok(refs.includes('../src/carrier-player.js'));
+  assert.ok(refs.includes('../assets/carrier/xiaoche2.webp'));
   const js=read('v1/src/site.js');
-  for(const prefix of ['art/frames/','media/film-','media/poster-','lib/optics.js']){
+  for(const prefix of ['media/film-','media/poster-']){
     assert.ok(js.includes('../assets/'+prefix),prefix);
   }
 });
@@ -294,6 +296,109 @@ test('Every exhibit has a direct, bilingual page with working local links and a 
     assert.equal(cover.readUIntLE(24,3)+1,1920);
     assert.equal(cover.readUIntLE(27,3)+1,1280);
   }
+});
+
+test('The portrait, point cloud and mobile viewer share the carrying robot',()=>{
+  for(const f of ['index.html','v1/index.html']){
+    const doc=read(f);
+    assert.match(doc,/小车二号/);
+    assert.match(doc,/assets\/carrier\/xiaoche2\.webp/);
+    assert.match(doc,/src\/carrier-player\.js/);
+    assert.doesNotMatch(doc,/vision-cover|TH \/ VISION|拆解镜头|Explode lens|视觉装置拆解/);
+    assert.equal((doc.match(/data-move=/g)||[]).length,5);
+  }
+  const catalog=read('atlas/arm.html');
+  assert.match(catalog,/github\.com\/TerryHank\/Smart_cars/);
+  assert.match(catalog,/XIAOCHE2/);
+  assert.doesNotMatch(read('atlas/optics.html'),/首页的视觉装置/);
+  const script=read('src/carrier-player.js');
+  const steps=JSON.parse(script.match(/const frames=(\[[^\]]+\])/)[1]);
+  assert.equal(steps[0],0);
+  assert.equal(steps.at(-1),100);
+  for(const name of ['xiaoche2',...steps.map(n=>'step-'+n)]){
+    const raw=readBytes('assets/carrier/'+name+'.webp');
+    assert.equal(raw.subarray(8,12).toString(),'WEBP');
+    assert.equal(raw.readUIntLE(24,3)+1,name==='xiaoche2'?1920:900);
+    assert.equal(raw.readUIntLE(27,3)+1,name==='xiaoche2'?1920:900);
+  }
+  const bundle=buildSync({
+    entryPoints:[resolve(root,'src/carrier-view.mjs')],write:false,bundle:true,platform:'browser',target:['es2020'],
+    format:'iife',sourcemap:false,legalComments:'inline',minify:true,
+    nodePaths:[resolve(dirname(require.resolve('three')),'../..')]
+  });
+  assert.ok(Buffer.from(bundle.outputFiles[0].text.replace(/[ \t]+$/gm,'')).equals(readBytes('assets/lib/carrier.js')));
+});
+
+test('XIAOCHE2 keeps chassis proportions and carries the red box without slipping',async()=>{
+  const {outputFiles}=buildSync({entryPoints:[resolve(root,'src/carrier.mjs')],write:false,bundle:true,platform:'node',format:'esm',
+    nodePaths:[resolve(dirname(require.resolve('three')),'../..')]});
+  const api=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
+  const rig=api.createCarrier();
+  const mm=key=>rig.wheels.map(w=>w.position[key]*60);
+  const span=a=>Math.max(...a)-Math.min(...a);
+  assert.equal(rig.wheels.length,4);
+  assert.ok(Math.abs(span(mm('z'))-140)<1e-8);
+  assert.ok(Math.abs(span(mm('x'))-231.12)<1e-8);
+  const p=rig.block.position.clone();
+  let prev,highest=0;
+  for(let i=0;i<=500;i++){
+    const s=rig.pose({progress:i/500,route:true});
+    assert.ok(s.len>Math.abs(2.28-2.035)&&s.len<2.28+2.035);
+    const tip=rig.link2.localToWorld(p.set(2.035,0,0)).clone();
+    const wrist=rig.wrist.getWorldPosition(p);
+    assert.ok(tip.distanceTo(wrist)<1e-7,'Arm tip lost the wrist at '+i);
+    assert.ok(Math.abs(rig.wheels[0].rotation.x*40/60-s.drive)<1e-9);
+    assert.ok(s.gap>=.42&&s.cargo.y>=.51999);
+    if(s.held){
+      assert.ok(s.cargo.distanceTo(s.jaw)<1e-8);
+      assert.ok(Math.abs(s.gap-.42)<1e-8);
+    }else{
+      const endpoint=api.trajectory(i<250?0:1);
+      assert.ok(s.cargo.distanceTo(endpoint.cargo)<1e-8);
+    }
+    if(prev)assert.ok(s.cargo.distanceTo(prev)<.105,'Discontinuous cargo motion');
+    highest=Math.max(highest,s.cargo.y);prev=s.cargo;
+  }
+  assert.ok(highest>2.5);
+  assert.ok(api.trajectory(0).cargo.distanceTo(api.trajectory(1).cargo)>4);
+  assert.equal(api.trajectory(-1).drive,api.trajectory(0).drive);
+  assert.equal(api.trajectory(2).drive,api.trajectory(1).drive);
+});
+
+test('A missing WebGL context still allows the 18 rendered handling poses',async()=>{
+  // Exercise the controller as a unit with the optional renderer unavailable.
+  const noop=()=>{};
+  const controls=new Map();
+  function get(key){
+    if(!controls.has(key))controls.set(key,{
+      id:key,style:{setProperty:noop},classList:{add:noop,remove:noop,contains:()=>false},
+      querySelector:q=>get(key+q),setAttribute:noop,removeAttribute:noop,
+      addEventListener:noop,showModal(){this.open=true}
+    });
+    return controls.get(key);
+  }
+  class Observer{observe(){}}
+  get('#hero-poster').src='https://example.test/assets/carrier/xiaoche2.webp';
+  const document={
+    documentElement:{lang:'zh-CN'},currentScript:{src:'https://example.test/src/carrier-player.js'},
+    head:{append:el=>el.onerror()},querySelector:get,querySelectorAll:()=>[],
+    createElement:()=>({}),addEventListener:noop
+  };
+  runInNewContext(read('src/carrier-player.js'),{
+    document,window:{},URL,Image:class {},IntersectionObserver:Observer,
+    MutationObserver:Observer,ResizeObserver:Observer,cancelAnimationFrame:noop
+  });
+  get('#view3d').onclick();
+  await Promise.resolve();
+  assert.equal(get('#wire').disabled,true);
+  for(const i of [0,11,18,26,32,38,44,50,55,60,64,68,72,76,82,87,93,100]){
+    get('#level').value=String(i*10);
+    get('#level').oninput();
+    assert.ok(get('#fallback3d').src.endsWith('/step-'+i+'.webp'));
+  }
+  assert.equal(get('#cycle').textContent,'再搬一次');
+  get('#recenter').onclick();
+  assert.ok(get('#fallback3d').src.endsWith('/xiaoche2.webp'));
 });
 test('Each 3D artifact has finite geometry and fits its initial camera',async()=>{
   const {outputFiles}=buildSync({entryPoints:[resolve(root,'src/artifacts.mjs')],write:false,bundle:true,platform:'node',format:'esm',

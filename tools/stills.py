@@ -78,6 +78,8 @@ scene.camera = cam
 def render(src):
     started = time.monotonic()
     raw = json.loads(src.read_text())
+    scene.render.resolution_y = width if raw.get('square') else round(width * 2 / 3)
+    cam.data.ortho_scale = raw.get('width', 6)
     data = np.fromfile(src.with_suffix('.bin'),dtype=np.float32).reshape(-1,3)
     cam.matrix_world = change @ Matrix(np.array(raw['camera']).reshape(4,4).T.tolist())
     models = []

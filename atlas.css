@@ -406,3 +406,5 @@
  .room-tools .demo-action{flex:1}
  .metric b{font-size:1.6rem}.metric small{font-size:.79rem}
 }
+.atlas-site .arm-story{display:inline-flex;align-items:center;gap:.65rem;color:var(--tangerine);border-bottom:1px solid #fd9b7770;margin-top:1.35rem;padding-block:.39rem;font-weight:550}
+.atlas-site .arm-story:hover{color:#ffdec6}
