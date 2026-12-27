@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../atlas.css">
 <script>document.documentElement.className='js'</script>
+<script defer src="../src/find.js"></script>
 <script defer src="../src/atlas.js"></script>
 <script defer src="../assets/lib/showroom.js"></script>
 </head>
@@ -46,7 +47,7 @@
 <article class="bound project" data-kind="systems">
       <header class="case-top">
         <div class="case-heading">
-          <div class="kicker"><i></i>15 / <span  data-en="AI &amp; tools">AI 与工具</span> <em>·</em> ENGINEERING HUB</div>
+          <div class="kicker"><i></i>25 / <span  data-en="AI &amp; tools">AI 与工具</span> <em>·</em> ENGINEERING HUB</div>
           <h1  data-en="A cross-device project index">跨设备工程知识库</h1><p  data-en="Trace a file to its source device, dependent projects and release version.">找到文件以后，继续追问它被哪些工程引用、交付用了哪一版。</p>
           <div class="links"><a class="try-it" href="#demo"><span  data-en="Try the demo">体验演示</span> ↓</a></div>
         </div>
@@ -64,10 +65,10 @@
         <div class="notes"><div class="note-role"><h2  data-en="Design in progress">系统设计中</h2></div>
         <div class="field-note"><span>01</span><div><h3  data-en="The challenge">问题</h3><p  data-en="The most recently edited file may not be the version that shipped. I want to reconstruct a project as it stood at delivery.">同名文件分散在几台电脑上，最近修改的一份未必是交付时用的那份。设计知识库时，我最关心怎样找回当时的工程状态。</p></div></div>
         <div class="field-note"><span>02</span><div><h3  data-en="My approach">我的做法</h3><p  data-en="The design separates device indexes, ownership, versions and dependencies. A release pins code, models and environment details for a later rebuild.">我的方案把设备索引、工程归属、版本和依赖分开记录。交付时固定代码提交、模型版本和环境信息，恢复后再检查能否构建。</p></div></div>
-        <div class="field-note"><span>03</span><div><h3  data-en="Results">结果与验证</h3><p  data-en="File search and document parsing tools already exist. The cross-device dependency manager is still a design. The example uses fictional records.">文件检索和文档解析已有独立工具。跨设备版本与依赖管理仍在设计中。下方使用虚构数据，展示我希望解决的查询。</p></div></div>
+        <div class="field-note"><span>03</span><div><h3  data-en="Results">结果与验证</h3><p  data-en="File search, parsing and versioned note sync are in place. Cross-device dependency tracing remains a design. The example uses fictional records.">文件检索和文档解析已有独立工具，知识文件也能按版本同步。跨设备工程依赖追溯仍在设计中。下方使用虚构数据演示查询。</p></div></div>
         </div>
       </div>
-      <nav class="more-cases"><a class="back" href="index.html#p-knowledge" data-index><span aria-hidden="true">←</span><span  data-en="Back to the atlas">返回作品地图</span></a><a href="gpu.html" data-next><span  data-en="Next in category">同类下一件</span><b><span  data-en="One job, even after a retry">断线后，转码只跑一次</span> ↗</b></a></nav>
+      <nav class="more-cases"><a class="back" href="index.html#p-knowledge" data-index><span aria-hidden="true">←</span><span  data-en="Back to the atlas">返回作品地图</span></a><a href="colab.html" data-next><span  data-en="Next in category">同类下一件</span><b><span  data-en="Keeping track of a cloud job">合上电脑后，任务怎么办？</span> ↗</b></a></nav>
     </article>
 </main>
 <footer class="a-end bound"><a class="identity" href="../index.html" data-home aria-label="Terry Hank"><svg aria-hidden="true"><use href="#logo"/></svg><span>Terry Hank</span></a><small><span  data-en="3D models illustrate the projects. Each case identifies measured and simulated results.">三维模型为作品示意，实测与模拟在各案例中标明。</span></small><a href="../index.html#contact" data-home><span  data-en="Get in touch">联系我</span> ↗</a></footer>

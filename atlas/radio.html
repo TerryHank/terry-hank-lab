@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>用 Wi-Fi 感知人在房间里的位置 · 蒙泰瑞 Terry Hank</title>
+<meta name="description" content="六个固定节点，一间 6 × 4 米的虚拟房间。人不戴标签，能否仅靠无线信号估计他走到了哪里？">
+<meta name="theme-color" content="#071422">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="用 Wi-Fi 感知人在房间里的位置 · Terry Hank">
+<meta property="og:description" content="六个固定节点，一间 6 × 4 米的虚拟房间。人不戴标签，能否仅靠无线信号估计他走到了哪里？">
+<meta property="og:image" content="https://terryhank.github.io/terry-hank-lab/assets/atlas/radio.webp">
+<link rel="canonical" href="https://terryhank.github.io/terry-hank-lab/atlas/radio.html">
+<link rel="icon" href="../assets/art/th.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../atlas.css">
+<script>document.documentElement.className='js'</script>
+<script defer src="../src/find.js"></script>
+<script defer src="../src/atlas.js"></script>
+<script defer src="../assets/lib/showroom.js"></script>
+<script defer src="../src/experiments.js"></script>
+</head>
+<body class="atlas-site detail" data-case="radio">
+<a class="skip" href="#demo"><span  data-en="Skip to demo">跳到演示</span></a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="logo" viewBox="0 0 84 39"><path fill="currentColor" d="M0 2H43L37 12H25V37H14V12H0ZM44 2H55V15H64V2H75V37H64V24H55V37H44Z"/><circle cx="80.5" cy="33.5" r="3.5" fill="#ff571d"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.08c-3.12.67-3.78-1.32-3.78-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.68.08-.68 1.12.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.21 3.26.92.1-.72.39-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.55 0-1.23.43-2.23 1.15-3.03-.12-.29-.5-1.42.11-2.98 0 0 .94-.3 3.08 1.16a10.75 10.75 0 0 1 5.6 0c2.14-1.46 3.08-1.16 3.08-1.16.61 1.56.23 2.69.11 2.98.72.8 1.15 1.8 1.15 3.03 0 4.31-2.62 5.26-5.12 5.54.4.35.76 1.04.76 2.09v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 1Z"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7A1.1 1.1 0 0 1 7.7 4L20 11.1a1.1 1.1 0 0 1 0 1.8L7.7 20A1.1 1.1 0 0 1 6 19.3Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></g></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path stroke="currentColor" fill="none" stroke-width="1.8" d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M8 6.6a10 5.2 0 1 0 8 0M12 3v12m-3-3 3 3 3-3"/></g></symbol>
+ </defs>
+</svg>
+<header class="a-nav"><div class="bound">
+    <a class="identity" href="../index.html" data-home aria-label="Terry Hank"><svg aria-hidden="true"><use href="#logo"/></svg><span>Terry Hank</span></a>
+    <a class="back" href="index.html" data-index><span aria-hidden="true">←</span><span  data-en="Project atlas">作品地图</span></a>
+    <div class="utilities"><a class="contact-short" data-home href="../index.html#contact"><span  data-en="Contact">联系我</span> ↗</a>
+      <button class="lang" id="language" aria-label="Switch to English"><span>中</span><em>/</em><span>EN</span></button>
+      <a class="back" href="../index.html" data-home><span aria-hidden="true">←</span><span  data-en="Home">主页</span></a>
+    </div>
+  </div></header>
+<main>
+<article class="bound project" data-kind="hardware">
+      <header class="case-top">
+        <div class="case-heading">
+          <div class="kicker"><i></i>01 / <span  data-en="Embedded">嵌入式</span> <em>·</em> ESP32-S3 · WI-FI CSI</div>
+          <h1  data-en="Locating a person with Wi-Fi">用 Wi-Fi 感知人在房间里的位置</h1><p  data-en="Six fixed nodes, a virtual 6 × 4 m room and a person wearing no tag. What can changes in the radio signals tell us?">六个固定节点，一间 6 × 4 米的虚拟房间。人不戴标签，能否仅靠无线信号估计他走到了哪里？</p>
+          <div class="links"><a class="try-it" href="#demo"><span  data-en="Try the demo">体验演示</span> ↓</a></div>
+        </div>
+        <div id="viewer" class="cover">
+          <div class="orbit-bed" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div id="lens" data-model="radio" tabindex="0" role="group" aria-label="三维概念模型，拖动或方向键旋转" data-aria="Concept model. Drag or use arrow keys to orbit.">
+            <img src="../assets/atlas/radio.webp" alt="" fetchpriority="high" width="1920" height="1280" id="beauty">
+          </div>
+          <div class="toolrack"><button id="larger" class="circle" aria-label="放大" data-aria="Zoom in">+</button><button id="smaller" class="circle" aria-label="缩小" data-aria="Zoom out">−</button><button id="reset" class="circle" aria-label="恢复初始视角" data-aria="Reset view">⟲</button></div>
+          <div class="orbit-hint"><svg aria-hidden="true"><use href="#rotate"/></svg><span id="cue"></span></div>
+        </div>
+      </header>
+      <div id="demo" class="experience">
+        <div class="interactive"><div class="kicker"><i></i><span  data-en="Interactive">互动演示</span></div><h2  data-en="Move the person to explore the radio links">移动人物，观察信号路径</h2><section class="bench radio-bench">
+      <div class="lab-top"><b>RADIOTWIN</b><span><span  data-en="Geometry only · no live data">几何示意 · 无实时采集</span></span></div>
+      <div class="room-wrap"><canvas id="room" width="960" height="640" tabindex="0" role="group" aria-label="拖动人物或使用方向键移动" data-aria="Drag the person or use arrow keys"></canvas></div>
+      <div class="room-metrics"><span><span  data-en="Position (m)">位置（米）</span><b id="xy"></b></span><span><span  data-en="Directed links">有向链路</span><b id="paths"></b></span><span><span  data-en="Intersecting">穿过人物</span><b id="crossing"></b></span></div>
+      <div class="room-tools"><button class="demo-action" id="walk" aria-pressed="false"><span  data-en="Play sample path">播放示例路线</span></button><button class="demo-action" id="station-test" aria-pressed="false"><span  data-en="Disable a node">关闭一个节点</span></button></div>
+      <p class="bench-hint"><span  data-en="Cyan links connect nodes. Orange links cross the person. The path illustrates geometry, not radio propagation.">青线连接节点，橙线表示直线穿过人物。轨迹是几何示意，不计算真实射频传播。</span></p>
+      <div class="report"><h3><span  data-en="How does the test set change the error?">换一组数据，误差有多大？</span></h3>
+      <div class="toggles"><button class="demo-action" data-score="0"><span  data-en="900 frames">900 帧</span></button><button class="demo-action" data-score="1"><span  data-en="70 frames">70 帧</span></button><button class="demo-action" data-score="2"><span  data-en="Same frames">同帧对照</span></button></div>
+      <div id="scores" aria-live="polite"></div></div>
+    </section></div>
+        <div class="notes"><div class="note-role"><h2  data-en="RadioTwin · Device-free localization">RadioTwin · 无设备定位仿真</h2></div>
+        <div class="field-note"><span>01</span><div><h3  data-en="The challenge">问题</h3><p  data-en="A person walking across a room changes radio propagation. My goal was to recover a 2D track from these changes. In the simulation the person only blocks and scatters signals, without a transmitter or tag.">人走过房间会改变无线信号的传播。我的目标是从这些变化中估计二维轨迹。实验中，人体只遮挡和散射信号，既不发射信号，也不携带定位器。</p></div></div>
+        <div class="field-note"><span>02</span><div><h3  data-en="My approach">我的做法</h3><p  data-en="I simulated 30 directed links between six ESP32-S3 nodes in Sionna RT. Signal strength and channel-state changes feed the position model and temporal filtering smooths the track. Reference coordinates are kept separate for evaluation.">我用 Sionna RT 模拟六个 ESP32-S3 节点间的 30 条有向链路。模型根据 Wi-Fi 信号强度和信道状态信息（CSI）估计位置，再用滤波器平滑轨迹。参考坐标只用来评分和对照。</p></div></div>
+        <div class="field-note"><span>03</span><div><h3  data-en="Results">结果与验证</h3><p  data-en="In the same calibrated virtual room, the lightweight fingerprint model reached a median error of 0.344 m on a held-out route. The second test gave 0.832 m. Neither result establishes hardware accuracy or performance in a different room.">同一间已标定的虚拟房间里，轻量指纹模型在一条未参与训练的轨迹上，中位误差为 0.344 米。另一组测试的中位误差为 0.832 米。实验没有验证实体基站或换房后的精度。</p></div></div>
+        </div>
+      </div>
+      <nav class="more-cases"><a class="back" href="index.html#p-radio" data-index><span aria-hidden="true">←</span><span  data-en="Back to the atlas">返回作品地图</span></a><a href="linux.html" data-next><span  data-en="Next in category">同类下一件</span><b><span  data-en="Booting a phone into Linux">让手机直接启动 Linux</span> ↗</b></a></nav>
+    </article>
+</main>
+<footer class="a-end bound"><a class="identity" href="../index.html" data-home aria-label="Terry Hank"><svg aria-hidden="true"><use href="#logo"/></svg><span>Terry Hank</span></a><small><span  data-en="3D models illustrate the projects. Each case identifies measured and simulated results.">三维模型为作品示意，实测与模拟在各案例中标明。</span></small><a href="../index.html#contact" data-home><span  data-en="Get in touch">联系我</span> ↗</a></footer>
+</body>
+</html>

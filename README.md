@@ -18,7 +18,7 @@
 ## 可以试什么
 
 - 滚动进入山谷，看地形上的光点聚成一台视觉装置。把镜头拆开，再打开实时 3D 查看内部结构。视觉装置采用同一份原创几何，分别用于点云采样、离线渲染和按需加载的 Three.js 查看器。
-- [打开作品地图](https://terryhank.github.io/terry-hank-lab/atlas/index.html)，查看五个领域的 19 个独立案例。拖动展品可以旋转，双击复位。拖动下方刻度或按左右键切换作品，聚焦模型时方向键改变视角。点「总览」查看完整目录。点击「暂停动效」可改为静态阅读，页面也会识别系统的减少动态效果偏好。
+- [打开作品地图](https://terryhank.github.io/terry-hank-lab/atlas/index.html)，查看六个领域的 54 个独立案例。可按技术、项目或能力检索，例如“室内定位”“ESP32”“机械臂”和“知识库”。拖动展品可以旋转，双击复位。拖动下方刻度或按左右键切换作品，聚焦模型时方向键改变视角。点「总览」查看完整目录。点击「暂停动效」可改为静态阅读，页面也会识别系统的减少动态效果偏好。
 - 扫描一间虚拟房间，切换三维点云和俯视栅格。演示用算法生成的场景解释 [OWL RGB-D](https://github.com/TerryHank/owl-rgbd-semantic-slam) 的建图思路。
 - 对照 [阿克曼底盘实测记录](https://github.com/TerryHank/omnifleet-121-ackermann/releases/tag/121-wheel-speed-test-2026-11-15) 的速度指令和反馈。图表只保留相对时间与速度绝对值，指令在采样点之间采用前值保持。
 - 在 [PixDol](https://github.com/TerryHank/PixelDoodle/releases/tag/pixdol-v2.1.0-bear) 的网页画板中画图，保存 PNG。调整贝塞尔曲线，观察小车航向的变化。
@@ -26,6 +26,10 @@
 - 在「多设备协同部署」里，了解远程转码任务如何应对断线、跨设备知识库怎样组织工程资料，以及如何评估板端视觉优化。设备点云为概念示意，网页不会连接真实硬件。
 
 ## 作品地图
+
+[RadioTwin 无线感知](https://terryhank.github.io/terry-hank-lab/atlas/radio.html) 展示 6 个固定 ESP32-S3 节点在 6 × 4 米虚拟房间内的定位实验。拖动人物或关闭一个节点，可观察路径关系。页面把几何示意、离线指纹评估和另一轮同帧算法对照分开标注。没有将仿真误差当作真实住宅里的测量精度。
+
+[全部作品](https://terryhank.github.io/terry-hank-lab/atlas/index.html?view=grid) · [机器人与导航](https://terryhank.github.io/terry-hank-lab/atlas/index.html?set=robotics&view=grid) · [嵌入式与感知](https://terryhank.github.io/terry-hank-lab/atlas/index.html?set=hardware&view=grid) · [AI 与工程工具](https://terryhank.github.io/terry-hank-lab/atlas/index.html?set=systems&view=grid) · [三维交互](https://terryhank.github.io/terry-hank-lab/atlas/index.html?set=studio&view=grid) · [技术影像](https://terryhank.github.io/terry-hank-lab/atlas/index.html?set=films&view=grid) · [实用软件](https://terryhank.github.io/terry-hank-lab/atlas/index.html?set=products&view=grid)
 
 [三维建图](https://terryhank.github.io/terry-hank-lab/atlas/owl.html) · [手机移植](https://terryhank.github.io/terry-hank-lab/atlas/linux.html) · [远程 GPU](https://terryhank.github.io/terry-hank-lab/atlas/gpu.html) · [乐舞胡旋](https://terryhank.github.io/terry-hank-lab/atlas/dance.html) · [重试实验](https://terryhank.github.io/terry-hank-lab/atlas/retry.html)
 
@@ -62,9 +66,9 @@ npm test
 
 ## 维护作品集
 
-编辑 `tools/catalog.mjs` 的中英内容，运行 `npm run build`，由 `tools/atlas.mjs` 生成 `atlas/` 下的目录、案例和站点地图。交互代码在 `src/atlas.js` 与 `src/showroom.mjs` 中。两版主页共用这个目录，历史标签内容保持不变。
+编辑 `tools/catalog.mjs` 和 `tools/studies.mjs` 的中英内容，更新 `tools/keywords.mjs` 中的搜索别名，运行 `npm run build`，由 `tools/atlas.mjs` 生成 `atlas/` 下的目录、案例和站点地图。交互代码在 `src/atlas.js`、`src/experiments.js` 与 `src/showroom.mjs` 中。两版主页共用这个目录，历史标签内容保持不变。
 
-展品几何在 `src/artifacts.mjs` 中。更新几何后，可用 Blender 5.2 重新渲染。以下命令在仓库根目录运行，输出目录请单独建立在仓库外。
+展品几何在 `src/artifacts.mjs` 与 `src/studies.mjs` 中。更新几何后，可用 Blender 5.2 重新渲染。以下命令在仓库根目录运行，输出目录请单独建立在仓库外。
 
 ```sh
 node tools/studio.mjs ../render-work

@@ -1,10 +1,12 @@
+import {addStudies} from './studies.mjs';
 // One entry per public case. Each line is an authored Chinese and English pair.
 export const groups = [
   ['robotics','机器人','Robotics'],
   ['hardware','嵌入式','Embedded'],
   ['systems','AI 与工具','AI & tools'],
   ['studio','三维交互','3D & interaction'],
-  ['films','影像','Films']
+  ['films','影像','Films'],
+  ['products','实用软件','Apps']
 ];
 const entries=[];
 function add(id,group,art,tech,code,copy){
@@ -146,7 +148,7 @@ add('knowledge',2,11,'ENGINEERING HUB','',`
 系统设计中 | Design in progress
 同名文件分散在几台电脑上，最近修改的一份未必是交付时用的那份。设计知识库时，我最关心怎样找回当时的工程状态。 | The most recently edited file may not be the version that shipped. I want to reconstruct a project as it stood at delivery.
 我的方案把设备索引、工程归属、版本和依赖分开记录。交付时固定代码提交、模型版本和环境信息，恢复后再检查能否构建。 | The design separates device indexes, ownership, versions and dependencies. A release pins code, models and environment details for a later rebuild.
-文件检索和文档解析已有独立工具。跨设备版本与依赖管理仍在设计中。下方使用虚构数据，展示我希望解决的查询。 | File search and document parsing tools already exist. The cross-device dependency manager is still a design. The example uses fictional records.
+文件检索和文档解析已有独立工具，知识文件也能按版本同步。跨设备工程依赖追溯仍在设计中。下方使用虚构数据演示查询。 | File search, parsing and versioned note sync are in place. Cross-device dependency tracing remains a design. The example uses fictional records.
 切换交付版本，追溯同名文件 | Trace a file across releases
 `);
 add('optics',3,15,'WEBGL · THREE.JS','',`
@@ -185,4 +187,8 @@ add('retry',4,18,'FILM 03 · 00:30','',`
 使用新编号时队列里有两份任务，沿用原编号并检查重复后只保留一份。短片使用本地实验和合成讲解。 | Fresh IDs left two jobs in the queue. A stable key and a duplicate check kept just one. This is a local experiment with synthetic narration.
 看看队列里多了什么 | Watch the queue
 `);
-export const cases=entries;
+addStudies((...args)=>{add(...args);entries.at(-1).study=true});
+// Open with a cross-section. Stable URLs do not depend on the display order.
+const featured=['radio','owl','linux','packing','gpu','dance','cattle','pixdol','body','vesc','engineering','pattern','wing','follow','multiview'];
+const index=new Map(entries.map(c=>[c.id,c]));
+export const cases=[...featured.map(key=>index.get(key)),...entries.filter(c=>!featured.includes(c.id))];

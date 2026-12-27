@@ -11,7 +11,9 @@ if(!path)throw Error('Specify a scratch directory');
 mkdirSync(path,{recursive:true});
 const result=buildSync({entryPoints:[resolve(root,'src/artifacts.mjs')],bundle:true,platform:'node',format:'esm',write:false,nodePaths:[resolve(dirname(load.resolve('three')),'../..')]});
 const {rigFor}=await import('data:text/javascript;base64,'+Buffer.from(result.outputFiles[0].text).toString('base64'));
-for(const {id} of cases){
+const names=process.argv.slice(3);
+for(const id of (names.length?names:cases.map(c=>c.id))){
+ if(!/^[a-z][a-z0-9-]+$/.test(id))throw Error('Invalid exhibit name');
  const {obj,camera}=rigFor(id);
  const buffers=[];
  const parts=obj.children.map(({geometry,material:m})=>{

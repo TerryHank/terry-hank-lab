@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>作品地图 · 蒙泰瑞 Terry Hank</title>
-<meta name="description" content="蒙泰瑞的机器人、系统移植、AI 工具、三维交互与影像作品。选择感兴趣的领域，查看作品和演示。">
+<meta name="description" content="蒙泰瑞的机器人、无线感知、系统移植、AI、三维交互、实用软件与影像作品。选择感兴趣的领域，查看作品和演示。">
 <meta name="theme-color" content="#071422">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="作品地图 · Terry Hank">
-<meta property="og:description" content="蒙泰瑞的机器人、系统移植、AI 工具、三维交互与影像作品。选择感兴趣的领域，查看作品和演示。">
+<meta property="og:description" content="蒙泰瑞的机器人、无线感知、系统移植、AI、三维交互、实用软件与影像作品。选择感兴趣的领域，查看作品和演示。">
 <meta property="og:image" content="https://terryhank.github.io/terry-hank-lab/assets/atlas/owl.webp">
 <link rel="canonical" href="https://terryhank.github.io/terry-hank-lab/atlas/index.html">
 <link rel="icon" href="../assets/art/th.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../atlas.css">
 <script>document.documentElement.className='js'</script>
+<script defer src="../src/find.js"></script>
 <script defer src="../src/atlas.js"></script>
 <script defer src="../assets/lib/showroom.js"></script>
 </head>
@@ -44,21 +45,22 @@
   </div></header>
 <main>
 <div class="bar-frame"><div class="bound browser-bar">
-    <div class="filters" role="group" aria-label="作品分类" data-aria="Categories"><button type="button" data-filter="all" aria-pressed="true"><span  data-en="All">全部</span><sup>19</sup></button>
-<button type="button" data-filter="robotics" aria-pressed="false"><span  data-en="Robotics">机器人</span><sup>4</sup></button>
-<button type="button" data-filter="hardware" aria-pressed="false"><span  data-en="Embedded">嵌入式</span><sup>3</sup></button>
-<button type="button" data-filter="systems" aria-pressed="false"><span  data-en="AI &amp; tools">AI 与工具</span><sup>5</sup></button>
-<button type="button" data-filter="studio" aria-pressed="false"><span  data-en="3D &amp; interaction">三维交互</span><sup>4</sup></button>
-<button type="button" data-filter="films" aria-pressed="false"><span  data-en="Films">影像</span><sup>3</sup></button></div>
+    <div class="filters" role="group" aria-label="作品分类" data-aria="Categories"><button type="button" data-filter="all" aria-pressed="true"><span  data-en="All">全部</span><sup>54</sup></button>
+<button type="button" data-filter="robotics" aria-pressed="false"><span  data-en="Robotics">机器人</span><sup>11</sup></button>
+<button type="button" data-filter="hardware" aria-pressed="false"><span  data-en="Embedded">嵌入式</span><sup>11</sup></button>
+<button type="button" data-filter="systems" aria-pressed="false"><span  data-en="AI &amp; tools">AI 与工具</span><sup>14</sup></button>
+<button type="button" data-filter="studio" aria-pressed="false"><span  data-en="3D &amp; interaction">三维交互</span><sup>10</sup></button>
+<button type="button" data-filter="films" aria-pressed="false"><span  data-en="Films">影像</span><sup>3</sup></button>
+<button type="button" data-filter="products" aria-pressed="false"><span  data-en="Apps">实用软件</span><sup>5</sup></button></div>
     <button type="button" class="view" id="layout" aria-pressed="false"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg><span  data-en="Grid">总览</span></button>
   </div></div>
   <section class="exhibit" aria-label="三维展台" data-aria="3D showcase">
       <div class="stage-inner bound">
         <div class="stage-intro">
-          <div class="kicker"><i></i><span id="case-index">01</span><em>/</em><span id="case-count">19</span><span id="case-type">RGB-D · SLAM</span></div>
-          <h1 id="case-title" aria-live="polite">一间房，两张地图</h1>
-          <p id="case-pitch">让机器人既看清椅子的形状，也能判断从哪一侧绕过去。</p>
-          <div class="links"><a class="try-it" id="case-link" href="owl.html"><span  data-en="Open case">进入案例</span> <b>↗</b></a>
+          <div class="kicker"><i></i><span id="case-index">01</span><em>/</em><span id="case-count">54</span><span id="case-type">ESP32-S3 · WI-FI CSI</span></div>
+          <h1 id="case-title" aria-live="polite">用 Wi-Fi 感知人在房间里的位置</h1>
+          <p id="case-pitch">六个固定节点，一间 6 × 4 米的虚拟房间。人不戴标签，能否仅靠无线信号估计他走到了哪里？</p>
+          <div class="links"><a class="try-it" id="case-link" href="radio.html"><span  data-en="Open case">进入案例</span> <b>↗</b></a>
             <button id="prev" class="circle" aria-label="上一件作品" data-aria="Previous project">←</button>
             <button id="next" class="circle" aria-label="下一件作品" data-aria="Next project">→</button>
           </div>
@@ -66,130 +68,343 @@
         <div id="viewer" class="">
           <div class="orbit-bed" aria-hidden="true"><i></i><i></i><i></i></div>
           <div id="lens" data-model="" tabindex="0" role="group" aria-label="三维概念模型，拖动或方向键旋转" data-aria="Concept model. Drag or use arrow keys to orbit.">
-            <img src="../assets/atlas/owl.webp" alt="" fetchpriority="high" width="1920" height="1280" id="beauty">
+            <img src="../assets/atlas/radio.webp" alt="" fetchpriority="high" width="1920" height="1280" id="beauty">
           </div>
           <div class="toolrack"><button id="larger" class="circle" aria-label="放大" data-aria="Zoom in">+</button><button id="smaller" class="circle" aria-label="缩小" data-aria="Zoom out">−</button><button id="reset" class="circle" aria-label="恢复初始视角" data-aria="Reset view">⟲</button></div>
           <div class="orbit-hint"><svg aria-hidden="true"><use href="#rotate"/></svg><span id="cue"></span></div>
         </div>
       </div>
     </section>
-  <section id="projects" class="bound"><div class="shelf-caption"><h2><span  data-en="Project index">作品索引</span><small id="count" aria-live="polite">19</small></h2>
-    <div class="scrub-line"><div id="ticks" aria-hidden="true"></div><input type="range" id="browse" min="1" step="1" value="1" max="19" aria-label="拖动浏览作品" data-aria="Scrub through projects"><output id="scrub-text" for="browse"></output></div>
+  <section id="projects" class="bound"><div class="shelf-caption"><h2><span  data-en="Project index">作品索引</span><small id="count" aria-live="polite">54</small></h2>
+    <div class="scrub-line"><div id="ticks" aria-hidden="true"></div><input type="range" id="browse" min="1" step="1" value="1" max="54" aria-label="拖动浏览作品" data-aria="Scrub through projects"><output id="scrub-text" for="browse"></output></div>
     <div class="rail-controls"><button class="circle" id="slide-left" aria-label="向左浏览" data-aria="Scroll left">←</button><button class="circle" id="slide-right" aria-label="向右浏览" data-aria="Scroll right">→</button></div>
   </div>
-  <div class="shelves"><a id="p-owl" class="work-card" href="owl.html" data-project="owl" data-group="robotics">
+  <div class="find-project"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="find" type="search" maxlength="80" autocomplete="off" aria-label="搜索作品或技能" data-aria="Find a project or skill" placeholder="按项目、技术或能力搜索"></label><span><span  data-en="Try">试试</span></span>
+  <button data-term="ESP32">ESP32</button><button data-term="ROS">ROS</button><button data-term="MCP">MCP</button><button data-term="Linux">Linux</button><button id="erase" hidden><span  data-en="Reset">重置</span></button></div>
+  <p id="no-hits" hidden role="status"><span  data-en="No match. Try a shorter term or reset the search.">没有匹配的作品。试试更短的关键字，或重置搜索。</span></p>
+  <div class="shelves"><a id="p-radio" class="work-card" href="radio.html" data-project="radio" data-keywords="radio ESP32 WiFi CSI RadioTwin 射频感知 室内定位 室内人体定位 人体定位 人员定位 无线定位 无源定位 无设备定位 WiFi定位 DFL 实验仿真 Indoor localization Sionna ESP32-S3 · WI-FI CSI 嵌入式 Embedded 用 Wi-Fi 感知人在房间里的位置 Locating a person with Wi-Fi 六个固定节点，一间 6 × 4 米的虚拟房间。人不戴标签，能否仅靠无线信号估计他走到了哪里？ Six fixed nodes, a virtual 6 × 4 m room and a person wearing no tag. What can changes in the radio signals tell us? RadioTwin · 无设备定位仿真 RadioTwin · Device-free localization 我用 Sionna RT 模拟六个 ESP32-S3 节点间的 30 条有向链路。模型根据 Wi-Fi 信号强度和信道状态信息（CSI）估计位置，再用滤波器平滑轨迹。参考坐标只用来评分和对照。 I simulated 30 directed links between six ESP32-S3 nodes in Sionna RT. Signal strength and channel-state changes feed the position model and temporal filtering smooths the track. Reference coordinates are kept separate for evaluation." data-group="hardware">
+    <div class="cover"><img alt="" loading="eager" width="1920" height="1280" src="../assets/atlas/radio.webp"></div>
+    <div class="meta-line"><span>01 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>ESP32-S3 · WI-FI CSI</small></div>
+    <div class="card-name"><h3  data-en="Locating a person with Wi-Fi">用 Wi-Fi 感知人在房间里的位置</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Six fixed nodes, a virtual 6 × 4 m room and a person wearing no tag. What can changes in the radio signals tell us?">六个固定节点，一间 6 × 4 米的虚拟房间。人不戴标签，能否仅靠无线信号估计他走到了哪里？</p>
+  </a>
+<a id="p-owl" class="work-card" href="owl.html" data-project="owl" data-keywords="owl 室内建图 地图 SLAM 点云 机器人 RGB-D · SLAM 机器人 Robotics 一间房，两张地图 One room, two maps 让机器人既看清椅子的形状，也能判断从哪一侧绕过去。 Give a robot both the shape of a chair and a way around it. 三维建图与导航 Mapping and navigation 在 OWL 里，我从同一批彩色图像和深度关键帧生成三维点云与俯视栅格。点云保留高度，栅格把地面分成小格子，方便对照障碍物的位置。 In OWL I built a point cloud and a floor grid from the same RGB-D keyframes. One preserves height, the other lays out the obstacles on the floor." data-group="robotics">
     <div class="cover"><img alt="" loading="eager" width="1920" height="1280" src="../assets/atlas/owl.webp"></div>
-    <div class="meta-line"><span>01 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>RGB-D · SLAM</small></div>
+    <div class="meta-line"><span>02 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>RGB-D · SLAM</small></div>
     <div class="card-name"><h3  data-en="One room, two maps">一间房，两张地图</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Give a robot both the shape of a chair and a way around it.">让机器人既看清椅子的形状，也能判断从哪一侧绕过去。</p>
   </a>
-<a id="p-linux" class="work-card" href="linux.html" data-project="linux" data-group="hardware">
+<a id="p-linux" class="work-card" href="linux.html" data-project="linux" data-keywords="linux K30 红米 手机刷机 ROM逆向 Kali 系统移植 ARM64 · LINUX 嵌入式 Embedded 让手机直接启动 Linux Booting a phone into Linux 没有现成刷机包，我从 Redmi K30 至尊纪念版的原厂 ROM 开始。 With no ready-made image for my Redmi K30 Ultra, I started from its stock ROM. 原厂 ROM 逆向与系统移植 Firmware analysis and Linux porting 我手动逆向分析原厂启动镜像，对照设备树及机型叠加层梳理驱动和固件。参考社区的机型适配代码，我独立完成 ARM64 内核编译和启动镜像制作。 I manually analyzed the stock boot image and matched device tree entries and overlays to drivers and firmware. Building on community work, I compiled the ARM64 kernel and packaged the boot image myself." data-group="hardware">
     <div class="cover"><img alt="" loading="eager" width="1920" height="1280" src="../assets/atlas/linux.webp"></div>
-    <div class="meta-line"><span>02 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>ARM64 · LINUX</small></div>
+    <div class="meta-line"><span>03 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>ARM64 · LINUX</small></div>
     <div class="card-name"><h3  data-en="Booting a phone into Linux">让手机直接启动 Linux</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="With no ready-made image for my Redmi K30 Ultra, I started from its stock ROM.">没有现成刷机包，我从 Redmi K30 至尊纪念版的原厂 ROM 开始。</p>
   </a>
-<a id="p-gpu" class="work-card" href="gpu.html" data-project="gpu" data-group="systems">
+<a id="p-packing" class="work-card" href="packing.html" data-project="packing" data-keywords="packing SCARA Delta 蜘蛛手 机械臂 鸡蛋装箱 码垛 机器人 仿真 ROS2 GAZEBO · ROS 2 机器人 Robotics 第八箱去哪了？ Where did the eighth carton go? 在一条虚拟装箱线上，夹具松开的那一刻，计数器仍然停在七。 On a simulated packing line, the counter still reads seven when the gripper lets go. 机器人产线仿真 Robotic workcell simulation 我在 Gazebo 里把 SCARA 和并联机械臂的装箱工位与贴标、龙门码垛流程接起来，用位置和姿态判断箱子是否真正落座。 In Gazebo I connected SCARA and parallel-arm packing stations to a shared labeling and palletizing workflow. Position and orientation determine whether a carton has settled." data-group="robotics">
+    <div class="cover"><img alt="" loading="eager" width="1920" height="1280" src="../assets/atlas/packing.webp"></div>
+    <div class="meta-line"><span>04 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>GAZEBO · ROS 2</small></div>
+    <div class="card-name"><h3  data-en="Where did the eighth carton go?">第八箱去哪了？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="On a simulated packing line, the counter still reads seven when the gripper lets go.">在一条虚拟装箱线上，夹具松开的那一刻，计数器仍然停在七。</p>
+  </a>
+<a id="p-gpu" class="work-card" href="gpu.html" data-project="gpu" data-keywords="gpu 服务器部署 分布式 远程 GPU 任务调度 PREFECT · NVENC AI 与工具 AI &amp; tools 断线后，转码只跑一次 One job, even after a retry 把视频交给远程 GPU，网络恢复后还能找回同一个任务。 Keep a remote GPU job traceable through a network outage. 服务部署与任务调度 Deployment and orchestration 我把调度和 GPU 执行分开，重试时沿用原请求编号。原片保留在服务器，工作端只接收预览，调度端先核对文件再同步。 I separated scheduling from GPU execution and kept the request ID stable across retries. Originals stay on the server. The scheduler verifies previews before sending them back." data-group="systems">
     <div class="cover"><img alt="" loading="eager" width="1920" height="1280" src="../assets/atlas/gpu.webp"></div>
-    <div class="meta-line"><span>03 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>PREFECT · NVENC</small></div>
+    <div class="meta-line"><span>05 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>PREFECT · NVENC</small></div>
     <div class="card-name"><h3  data-en="One job, even after a retry">断线后，转码只跑一次</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Keep a remote GPU job traceable through a network outage.">把视频交给远程 GPU，网络恢复后还能找回同一个任务。</p>
   </a>
-<a id="p-dance" class="work-card" href="dance.html" data-project="dance" data-group="studio">
-    <div class="cover"><img alt="" loading="eager" width="1920" height="1280" src="../assets/atlas/dance.webp"></div>
-    <div class="meta-line"><span>04 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>KINECT · WEB</small></div>
+<a id="p-dance" class="work-card" href="dance.html" data-project="dance" data-keywords="dance 体感互动 唐三彩 舞蹈 互动装置 KINECT · WEB 三维交互 3D &amp; interaction 乐舞胡旋 Dance of the figurines 观众走到展台前，衣服的颜色决定哪一位唐俑登场。 The visitor’s clothing helps cast the next dancer in an offline exhibit. 体感交互与展项集成 Exhibit integration 我用 Kinect 获取骨骼位置，在浏览器里结合服装分割，只统计肩膀和髋部之间的衣物颜色。开场时锁定角色，再按角色表播放入场、舞蹈与谢幕片段。 I used Kinect joints and a clothing mask to sample the torso. The character is locked at showtime and a cue list selects the entrance, dance and bow clips." data-group="studio">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/dance.webp"></div>
+    <div class="meta-line"><span>06 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>KINECT · WEB</small></div>
     <div class="card-name"><h3  data-en="Dance of the figurines">乐舞胡旋</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="The visitor’s clothing helps cast the next dancer in an offline exhibit.">观众走到展台前，衣服的颜色决定哪一位唐俑登场。</p>
   </a>
-<a id="p-chassis" class="work-card" href="chassis.html" data-project="chassis" data-group="robotics">
-    <div class="cover"><img alt="" loading="eager" width="1920" height="1280" src="../assets/atlas/chassis.webp"></div>
-    <div class="meta-line"><span>05 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>STM32 · ROS</small></div>
-    <div class="card-name"><h3  data-en="What held the rover back?">车速为什么上不去？</h3><span aria-hidden="true">↗</span></div>
-    <p  data-en="Line up seven seconds of commands and measured wheel speeds.">对齐七秒实车数据，追踪速度指令和车轮反馈之间的差距。</p>
+<a id="p-cattle" class="work-card" href="cattle.html" data-project="cattle" data-keywords="cattle 牛只称重 点云估重 机器学习 回归 数据集 POINTNET · 3D AI 与工具 AI &amp; tools 从三维点云估算牛只体重 Estimating weight from point clouds 合并两套记录，先去掉 103 条重复项，再从头比较三种估重方法。 I removed 103 duplicate records before comparing three weight estimation methods. 数据治理与模型复测 Dataset curation and benchmarking 我把 257 条记录整理成 154 头牛，保留编号映射和不同视角。用每头牛的人工测量值对照 PointNet、DeepCowNet 和几何回归预测。 I reconciled 257 records into 154 animals, retained ID mappings and views, and checked three methods against measured weights." data-group="systems">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/cattle.webp"></div>
+    <div class="meta-line"><span>07 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>POINTNET · 3D</small></div>
+    <div class="card-name"><h3  data-en="Estimating weight from point clouds">从三维点云估算牛只体重</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="I removed 103 duplicate records before comparing three weight estimation methods.">合并两套记录，先去掉 103 条重复项，再从头比较三种估重方法。</p>
   </a>
-<a id="p-pixdol" class="work-card" href="pixdol.html" data-project="pixdol" data-group="hardware">
+<a id="p-pixdol" class="work-card" href="pixdol.html" data-project="pixdol" data-keywords="pixdol PixelDoodle 拼豆 手机 蓝牙 H5 JAVA · BLE 嵌入式 Embedded 从手机到拼豆板 From phone to bead board 图纸发出后，怎样确认实体拼豆板收到了正确的任务？ How do you know a design made it to a physical board? 软硬件集成与验收 Hardware and software integration 我参与联调 H5、Java 后台和蓝牙网关，逐张核对设备回执。订单测试单独检查超时退款、结束锁屏和重复投屏计费。 I integrated the H5 client, Java service and Bluetooth gateway, checking board acknowledgements for each design. Order tests covered refunds, locking and retries." data-group="hardware">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/pixdol.webp"></div>
-    <div class="meta-line"><span>06 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>JAVA · BLE</small></div>
+    <div class="meta-line"><span>08 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>JAVA · BLE</small></div>
     <div class="card-name"><h3  data-en="From phone to bead board">从手机到拼豆板</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="How do you know a design made it to a physical board?">图纸发出后，怎样确认实体拼豆板收到了正确的任务？</p>
   </a>
-<a id="p-blender" class="work-card" href="blender.html" data-project="blender" data-group="studio">
+<a id="p-body" class="work-card" href="body.html" data-project="body" data-keywords="body Kinect 人体姿态 骨骼识别 动作捕捉 KINECT · 3D POSE 三维交互 3D &amp; interaction 把每一帧骨架对齐 Matching a skeleton frame by frame 24 帧、每帧 32 个关节。把整段动作拆开，定位偏差从哪一帧开始。 Compare 32 joints on each of 24 frames to isolate where a difference starts. 离线人体骨骼拟合 Offline body fitting 我用同步深度、主动红外和标定数据做单人离线拟合，与原厂程序在同一录像上的三维关节输出逐项比较。 I used synchronized depth, active infrared and calibration data for offline fitting, then compared joint positions with the vendor program on the same recording." data-group="studio">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/body.webp"></div>
+    <div class="meta-line"><span>09 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>KINECT · 3D POSE</small></div>
+    <div class="card-name"><h3  data-en="Matching a skeleton frame by frame">把每一帧骨架对齐</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Compare 32 joints on each of 24 frames to isolate where a difference starts.">24 帧、每帧 32 个关节。把整段动作拆开，定位偏差从哪一帧开始。</p>
+  </a>
+<a id="p-vesc" class="work-card" href="vesc.html" data-project="vesc" data-keywords="vesc ESP32 小智语音 智能仪表 CarCYD Waveshare ESP32-S3 · VESC 嵌入式 Embedded 一块屏，语音和仪表一起跑 A talking dashboard 在 3.5 英寸触屏上同时运行小智语音助手、中文仪表和只读遥测。 Run a voice assistant, a Chinese dashboard and read-only telemetry on a 3.5-inch display. 嵌入式界面与性能调优 Embedded UI optimization 我把小智和 CarCYD 仪表集成到 ESP32-S3 上，分别测试全屏重绘、圆环和聊天滚动，还对齐了旋转后的触摸坐标。 I integrated the voice assistant and CarCYD on ESP32-S3, tested full repaints, gauges and chat scrolling separately, and aligned touch after rotation." data-group="hardware">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/vesc.webp"></div>
+    <div class="meta-line"><span>10 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>ESP32-S3 · VESC</small></div>
+    <div class="card-name"><h3  data-en="A talking dashboard">一块屏，语音和仪表一起跑</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Run a voice assistant, a Chinese dashboard and read-only telemetry on a 3.5-inch display.">在 3.5 英寸触屏上同时运行小智语音助手、中文仪表和只读遥测。</p>
+  </a>
+<a id="p-engineering" class="work-card" href="engineering.html" data-project="engineering" data-keywords="engineering 工程站 多机部署 任务调度 分布式 服务器 PREFECT · GIT AI 与工具 AI &amp; tools 让几台电脑分工协作 One workspace across machines 把知识文件、任务记录和远程 GPU 回执放进一个工程站。 Bring notes, job records and remote GPU receipts into one workstation view. 多机部署与工程管理 Multi-host deployment 我把运行台、任务调度、GPU 执行和文件回传接起来。知识文件按 Git 版本同步，任务按编号核对时间、执行状态与产物。 I integrated the dashboard, scheduler, GPU worker and verified delivery. Git tracks notes while job IDs connect timestamps, status and outputs." data-group="systems">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/engineering.webp"></div>
+    <div class="meta-line"><span>11 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>PREFECT · GIT</small></div>
+    <div class="card-name"><h3  data-en="One workspace across machines">让几台电脑分工协作</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Bring notes, job records and remote GPU receipts into one workstation view.">把知识文件、任务记录和远程 GPU 回执放进一个工程站。</p>
+  </a>
+<a id="p-pattern" class="work-card" href="pattern.html" data-project="pattern" data-keywords="pattern 格格拼 拼豆 图纸 生成 CANVAS · PATTERN 实用软件 Apps 把一张图片变成拼豆图纸 Turning a picture into a bead pattern 一张 29 × 29 的图纸有 841 个格子，真正需要的豆子取决于图案。 A 29 × 29 pattern has 841 cells. How many actually need beads? 格格拼 · 离线制图工具 Offline pattern design 我把图片采样、颜色归类、分色用量和打印图纸放进一个离线网页，让设计结果直接变成备料输入。 My offline page links image sampling, palette assignment, bead counts and printable patterns. Its output feeds the inventory tool." data-group="products">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/pattern.webp"></div>
+    <div class="meta-line"><span>12 <em>/</em> <span  data-en="Apps">实用软件</span></span><small>CANVAS · PATTERN</small></div>
+    <div class="card-name"><h3  data-en="Turning a picture into a bead pattern">把一张图片变成拼豆图纸</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="A 29 × 29 pattern has 841 cells. How many actually need beads?">一张 29 × 29 的图纸有 841 个格子，真正需要的豆子取决于图案。</p>
+  </a>
+<a id="p-wing" class="work-card" href="wing.html" data-project="wing" data-keywords="wing 鸟 Blender 动画 角色绑定 GLB · ANIMATION 三维交互 3D &amp; interaction 小羽的前脚藏在哪？ Where is the bird’s front foot? 骨骼名字叫 FrontFoot，沿着层级追过去，它竟然在翅膀里。 A bone called FrontFoot turns out to belong to the wing. 角色绑定与科普影像 Rig inspection and visual storytelling 我核对 GLB 里的 35 根骨骼和 16 段动作，把模型表面、顶点点云和骨骼连线放在同一动画时间轴上，跟踪收翼动作。 I examined 35 bones and 16 clips in the GLB, aligning the surface, vertices and joint connections to inspect wing folding." data-group="studio">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/wing.webp"></div>
+    <div class="meta-line"><span>13 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>GLB · ANIMATION</small></div>
+    <div class="card-name"><h3  data-en="Where is the bird’s front foot?">小羽的前脚藏在哪？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="A bone called FrontFoot turns out to belong to the wing.">骨骼名字叫 FrontFoot，沿着层级追过去，它竟然在翅膀里。</p>
+  </a>
+<a id="p-follow" class="work-card" href="follow.html" data-project="follow" data-keywords="follow YOLO 人体跟随 人体追踪 手势识别 NanoTrack ROS 2 ROS2 POSE · TENSORRT 机器人 Robotics 小车跟丢了人，应该怎么办？ When a rover loses its target 让跟随系统记住选中的人，在目标消失时暂停，避免转而跟随旁人。 Preserve the selected person’s identity through occlusion instead of following a bystander. 视觉跟随与手势联调 Visual tracking and gestures 我将姿态检测、深度测距、位置预测和外观匹配接到跟随逻辑里。目标消失时停止输出运动指令，保留绑定，重新匹配后才恢复跟随。 I integrated pose estimation, depth, position prediction and appearance matching. Losing the target stops motion requests but preserves the selection for reacquisition." data-group="robotics">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/follow.webp"></div>
+    <div class="meta-line"><span>14 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>POSE · TENSORRT</small></div>
+    <div class="card-name"><h3  data-en="When a rover loses its target">小车跟丢了人，应该怎么办？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Preserve the selected person’s identity through occlusion instead of following a bystander.">让跟随系统记住选中的人，在目标消失时暂停，避免转而跟随旁人。</p>
+  </a>
+<a id="p-multiview" class="work-card" href="multiview.html" data-project="multiview" data-keywords="multiview Pixal3D 三维重建 图生3D 材质 PBR · BLENDER 三维交互 3D &amp; interaction 从几张照片到可编辑模型 From multiple views to a 3D asset 把外形重建和表面着色拆开，方便从不同阶段继续制作。 Separate geometry reconstruction from surface work so each can be revised independently. 三维资产制作流程 3D asset production 我将 Pixal3D 多视图重建、SUPRA-Tex 材质生成与 Blender 复查连起来。已有网格时直接进入材质环节，保留独立检查几何的机会。 I linked Pixal3D reconstruction, SUPRA-Tex material generation and Blender inspection. Existing meshes can enter at the material stage." data-group="studio">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/multiview.webp"></div>
+    <div class="meta-line"><span>15 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>PBR · BLENDER</small></div>
+    <div class="card-name"><h3  data-en="From multiple views to a 3D asset">从几张照片到可编辑模型</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Separate geometry reconstruction from surface work so each can be revised independently.">把外形重建和表面着色拆开，方便从不同阶段继续制作。</p>
+  </a>
+<a id="p-chassis" class="work-card" href="chassis.html" data-project="chassis" data-keywords="chassis 阿克曼 底盘 遥控车 ROS 2 ROS2 STM32 · ROS 机器人 Robotics 车速为什么上不去？ What held the rover back? 对齐七秒实车数据，追踪速度指令和车轮反馈之间的差距。 Line up seven seconds of commands and measured wheel speeds. 底盘联调与实车诊断 Chassis integration and diagnostics 我沿遥控器、ROS 驱动和 STM32 逐段核对，把指令和编码器数据对齐到同一时间轴。图表使用速度绝对值，两次指令之间保持前一个值。 I traced the controller, ROS driver and STM32, then aligned commands with encoder samples. The chart uses absolute speed and holds the last command between updates." data-group="robotics">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/chassis.webp"></div>
+    <div class="meta-line"><span>16 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>STM32 · ROS</small></div>
+    <div class="card-name"><h3  data-en="What held the rover back?">车速为什么上不去？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Line up seven seconds of commands and measured wheel speeds.">对齐七秒实车数据，追踪速度指令和车轮反馈之间的差距。</p>
+  </a>
+<a id="p-blender" class="work-card" href="blender.html" data-project="blender" data-keywords="blender 篮球 三维重建 Omniverse 视频还原 USD BLENDER · USD 三维交互 3D &amp; interaction 把比赛搬进三维空间 Rebuilding a basketball shot 从固定机位画面恢复球场、相机与运动轨迹，让镜头可以重新摆放。 Reconstruct a court, camera and motion from a fixed broadcast shot. 三维重建与镜头设计 Reconstruction and camera layout 我以场地标线约束相机，把场地、人物动作和篮球轨迹放到同一时间轴，在 Blender 里逐项检查投影与原片是否吻合。 I use court markings to constrain the camera, align the court, players and ball in time, then compare their projections against the original footage." data-group="studio">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/blender.webp"></div>
-    <div class="meta-line"><span>07 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>BLENDER · USD</small></div>
+    <div class="meta-line"><span>17 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>BLENDER · USD</small></div>
     <div class="card-name"><h3  data-en="Rebuilding a basketball shot">把比赛搬进三维空间</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Reconstruct a court, camera and motion from a fixed broadcast shot.">从固定机位画面恢复球场、相机与运动轨迹，让镜头可以重新摆放。</p>
   </a>
-<a id="p-mineru" class="work-card" href="mineru.html" data-project="mineru" data-group="systems">
+<a id="p-mineru" class="work-card" href="mineru.html" data-project="mineru" data-keywords="mineru 文档解析 知识库 MCP · PYTHON AI 与工具 AI &amp; tools 让 AI 读懂长文档 Long documents for AI 把上传、校验和解析做成 AI 助手可以调用的一项工具。 Give an assistant a reliable way to transfer and parse long documents. 文档处理工具开发 Document tooling 我将分块传输、完整性校验和 MinerU 解析封装为 MCP 服务。远程解析不可用时，可以切换到本地解析路径。 I packaged chunked transfer, integrity checks and MinerU parsing as an MCP service with a local parsing fallback." data-group="systems">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/mineru.webp"></div>
-    <div class="meta-line"><span>08 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>MCP · PYTHON</small></div>
+    <div class="meta-line"><span>18 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>MCP · PYTHON</small></div>
     <div class="card-name"><h3  data-en="Long documents for AI">让 AI 读懂长文档</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Give an assistant a reliable way to transfer and parse long documents.">把上传、校验和解析做成 AI 助手可以调用的一项工具。</p>
   </a>
-<a id="p-nyx" class="work-card" href="nyx.html" data-project="nyx" data-group="hardware">
+<a id="p-nyx" class="work-card" href="nyx.html" data-project="nyx" data-keywords="nyx 板端 SLAM NYX320 ARM · OPENCV 嵌入式 Embedded 更快的视觉跟踪 Faster visual tracking 单帧跟踪耗时减少 25.9%，整段建图能快多少？ Tracking time fell 25.9%. How much faster was the complete mapping run? 板端性能优化 Embedded performance 我复用光流图像金字塔，用滑动求和计算角点响应。两版 C++ 实现都回放同一段 2,047 帧数据，分别测量单帧耗时和整段吞吐量。 I reused optical flow pyramids and optimized corner responses with sliding sums. I replayed the same 2,047 frames through both C++ builds, measuring latency and throughput separately." data-group="hardware">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/nyx.webp"></div>
-    <div class="meta-line"><span>09 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>ARM · OPENCV</small></div>
+    <div class="meta-line"><span>19 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>ARM · OPENCV</small></div>
     <div class="card-name"><h3  data-en="Faster visual tracking">更快的视觉跟踪</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Tracking time fell 25.9%. How much faster was the complete mapping run?">单帧跟踪耗时减少 25.9%，整段建图能快多少？</p>
   </a>
-<a id="p-curve" class="work-card" href="curve.html" data-project="curve" data-group="robotics">
+<a id="p-curve" class="work-card" href="curve.html" data-project="curve" data-keywords="curve 贝塞尔 贝赛尔 路径规划 BÉZIER · SVG 机器人 Robotics 让小车平稳过弯 Steering through a curve 拖动两个控制点，观察路线长度和车头方向怎样一起变化。 Move two control points and watch the path length and heading change. 可交互的数学演示 Interactive mathematics 我用三次贝塞尔曲线表示路线，用曲线切线决定车头朝向，并按累计路径长度推进小车。 A cubic Bézier defines the route. Its tangent sets the heading and cumulative distance determines the rover’s progress." data-group="robotics">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/curve.webp"></div>
-    <div class="meta-line"><span>10 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>BÉZIER · SVG</small></div>
+    <div class="meta-line"><span>20 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>BÉZIER · SVG</small></div>
     <div class="card-name"><h3  data-en="Steering through a curve">让小车平稳过弯</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Move two control points and watch the path length and heading change.">拖动两个控制点，观察路线长度和车头方向怎样一起变化。</p>
   </a>
-<a id="p-everything" class="work-card" href="everything.html" data-project="everything" data-group="systems">
+<a id="p-everything" class="work-card" href="everything.html" data-project="everything" data-keywords="everything Windows 文件搜索 MCP · WINDOWS AI 与工具 AI &amp; tools 帮 AI 找到工程文件 Finding project files 让助手在 Windows 本地索引里找到文件，先确认搜索服务是否正常。 Search a local Windows index and tell an empty result from a service failure. 本地检索服务 Local search service 我把 Everything SDK 封装为独立 MCP 服务，分别提供文件检索和健康检查。后者检查 SDK 加载和索引数据库状态。 I wrapped the Everything SDK in a standalone MCP service with separate search and health checks for the SDK and database." data-group="systems">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/everything.webp"></div>
-    <div class="meta-line"><span>11 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>MCP · WINDOWS</small></div>
+    <div class="meta-line"><span>21 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>MCP · WINDOWS</small></div>
     <div class="card-name"><h3  data-en="Finding project files">帮 AI 找到工程文件</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Search a local Windows index and tell an empty result from a service failure.">让助手在 Windows 本地索引里找到文件，先确认搜索服务是否正常。</p>
   </a>
-<a id="p-avatar" class="work-card" href="avatar.html" data-project="avatar" data-group="studio">
+<a id="p-avatar" class="work-card" href="avatar.html" data-project="avatar" data-keywords="avatar 虚拟人 数字人 语音识别 对话 UNITY · SPEECH 三维交互 3D &amp; interaction 让虚拟人接得上话 A voice for a virtual character 从听清一句话到开口回答，把语音、对话和角色接进 Unity。 Connect listening, dialogue and speech to a character in Unity. 校级大创项目负责人 University project lead 我主持校级大创项目，带队把语音识别、对话管理和语音合成接入 Unity，并围绕一轮问答联调各个模块。 I led a university project to integrate speech recognition, dialogue and synthesis with Unity, testing the handoffs through a full exchange." data-group="studio">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/avatar.webp"></div>
-    <div class="meta-line"><span>12 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>UNITY · SPEECH</small></div>
+    <div class="meta-line"><span>22 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>UNITY · SPEECH</small></div>
     <div class="card-name"><h3  data-en="A voice for a virtual character">让虚拟人接得上话</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Connect listening, dialogue and speech to a character in Unity.">从听清一句话到开口回答，把语音、对话和角色接进 Unity。</p>
   </a>
-<a id="p-arm" class="work-card" href="arm.html" data-project="arm" data-group="robotics">
+<a id="p-arm" class="work-card" href="arm.html" data-project="arm" data-keywords="arm 搬运机器人 工创赛 机械臂 物联网 ROBOTICS · SLAM 机器人 Robotics 从识别到抓取 From sight to grasp 让镜头里的一个坐标，变成机械臂能够抓住的位置。 Turn a point in an image into a target an arm can reach. 智能搬运队队长 Robotics team lead 我连续三年带队参加智能搬运比赛，联调底盘驱动、SLAM 导航、视觉识别和机械臂，按完整的搬运过程检查模块之间的配合。 I led the team for three competition seasons and integrated chassis control, SLAM, vision and arm motion around a full handling cycle." data-group="robotics">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/arm.webp"></div>
-    <div class="meta-line"><span>13 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>ROBOTICS · SLAM</small></div>
+    <div class="meta-line"><span>23 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>ROBOTICS · SLAM</small></div>
     <div class="card-name"><h3  data-en="From sight to grasp">从识别到抓取</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Turn a point in an image into a target an arm can reach.">让镜头里的一个坐标，变成机械臂能够抓住的位置。</p>
   </a>
-<a id="p-lora" class="work-card" href="lora.html" data-project="lora" data-group="systems">
+<a id="p-lora" class="work-card" href="lora.html" data-project="lora" data-keywords="lora 大模型 微调 私有化部署 VUE · FLASK · PEFT AI 与工具 AI &amp; tools 从微调到模型发布 From fine-tuning to release 把训练、试用、审核和发布放进同一套局域网平台。 Bring training, evaluation, review and release into one local platform. 独立开发 Independent development 我用 Flask 和 Vue 3 搭建管理界面，接入 Transformers 与 PEFT，把 LoRA 任务、训练日志和推理验证关联到模型版本。 I built the interface in Flask and Vue 3, connected Transformers and PEFT, and linked LoRA jobs, logs and inference tests to model versions." data-group="systems">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/lora.webp"></div>
-    <div class="meta-line"><span>14 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>VUE · FLASK · PEFT</small></div>
+    <div class="meta-line"><span>24 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>VUE · FLASK · PEFT</small></div>
     <div class="card-name"><h3  data-en="From fine-tuning to release">从微调到模型发布</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Bring training, evaluation, review and release into one local platform.">把训练、试用、审核和发布放进同一套局域网平台。</p>
   </a>
-<a id="p-knowledge" class="work-card" href="knowledge.html" data-project="knowledge" data-group="systems">
+<a id="p-knowledge" class="work-card" href="knowledge.html" data-project="knowledge" data-keywords="knowledge EngineeringHub 知识库 工程管理 文件索引 ENGINEERING HUB AI 与工具 AI &amp; tools 跨设备工程知识库 A cross-device project index 找到文件以后，继续追问它被哪些工程引用、交付用了哪一版。 Trace a file to its source device, dependent projects and release version. 系统设计中 Design in progress 我的方案把设备索引、工程归属、版本和依赖分开记录。交付时固定代码提交、模型版本和环境信息，恢复后再检查能否构建。 The design separates device indexes, ownership, versions and dependencies. A release pins code, models and environment details for a later rebuild." data-group="systems">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/knowledge.webp"></div>
-    <div class="meta-line"><span>15 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>ENGINEERING HUB</small></div>
+    <div class="meta-line"><span>25 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>ENGINEERING HUB</small></div>
     <div class="card-name"><h3  data-en="A cross-device project index">跨设备工程知识库</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Trace a file to its source device, dependent projects and release version.">找到文件以后，继续追问它被哪些工程引用、交付用了哪一版。</p>
   </a>
-<a id="p-optics" class="work-card" href="optics.html" data-project="optics" data-group="studio">
+<a id="p-optics" class="work-card" href="optics.html" data-project="optics" data-keywords="optics WebGL Three.js 三维 视觉装置 WEBGL · THREE.JS 三维交互 3D &amp; interaction 一枚会拆开的镜头 Inside the vision module 把首页的视觉装置拆成镜组，让访客亲手了解光学结构。 Pull the portfolio’s optical assembly apart, one lens at a time. 三维交互设计 3D interaction 同一份概念模型生成旋转视图、拆解序列和点云。主页先显示离线渲染，打开实时查看器时再加载 Three.js。 A single concept model drives rotation frames, exploded views and the point cloud. The home page loads Three.js on demand." data-group="studio">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/optics.webp"></div>
-    <div class="meta-line"><span>16 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>WEBGL · THREE.JS</small></div>
+    <div class="meta-line"><span>26 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>WEBGL · THREE.JS</small></div>
     <div class="card-name"><h3  data-en="Inside the vision module">一枚会拆开的镜头</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Pull the portfolio’s optical assembly apart, one lens at a time.">把首页的视觉装置拆成镜组，让访客亲手了解光学结构。</p>
   </a>
-<a id="p-portrait" class="work-card" href="portrait.html" data-project="portrait" data-group="films">
+<a id="p-portrait" class="work-card" href="portrait.html" data-project="portrait" data-keywords="portrait 短片 自我介绍 FILM 01 · 00:30 影像 Films 三十秒，认识蒙泰瑞 Meet Tairui Meng 用三个可以核对的工程片段介绍我的工作。 Three engineering moments tell the story of my work. 个人短片 Personal reel 从点云切到地面栅格，再对照速度曲线，最后让图案落到实体拼豆板上。三个镜头分别讲感知、反馈和交付。 A point cloud becomes a floor grid, followed by speed traces and a physical bead board. Each shot focuses on perception, feedback or delivery." data-group="films">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/portrait.webp"><span>▶ 00:30</span></div>
-    <div class="meta-line"><span>17 <em>/</em> <span  data-en="Films">影像</span></span><small>FILM 01 · 00:30</small></div>
+    <div class="meta-line"><span>27 <em>/</em> <span  data-en="Films">影像</span></span><small>FILM 01 · 00:30</small></div>
     <div class="card-name"><h3  data-en="Meet Tairui Meng">三十秒，认识蒙泰瑞</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="Three engineering moments tell the story of my work.">用三个可以核对的工程片段介绍我的工作。</p>
   </a>
-<a id="p-receipts" class="work-card" href="receipts.html" data-project="receipts" data-group="films">
+<a id="p-receipts" class="work-card" href="receipts.html" data-project="receipts" data-keywords="receipts 短片 对账 订单 FILM 02 · 00:30 影像 Films 两张表都是 146 元 Two totals of ¥146 行数一样，金额也一样，究竟是哪一单出了错？ The row count and total match. Which order went missing? 数据核对实验 Reconciliation experiment 短片先展示两张看似平衡的表，再按订单编号逐项检查。检查重复与遗漏后，才对照金额。 The film starts with two balanced-looking tables, then compares IDs before amounts." data-group="films">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/receipts.webp"><span>▶ 00:30</span></div>
-    <div class="meta-line"><span>18 <em>/</em> <span  data-en="Films">影像</span></span><small>FILM 02 · 00:30</small></div>
+    <div class="meta-line"><span>28 <em>/</em> <span  data-en="Films">影像</span></span><small>FILM 02 · 00:30</small></div>
     <div class="card-name"><h3  data-en="Two totals of ¥146">两张表都是 146 元</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="The row count and total match. Which order went missing?">行数一样，金额也一样，究竟是哪一单出了错？</p>
   </a>
-<a id="p-retry" class="work-card" href="retry.html" data-project="retry" data-group="films">
+<a id="p-retry" class="work-card" href="retry.html" data-project="retry" data-keywords="retry 短片 重试 幂等 FILM 03 · 00:30 影像 Films 一次重试，两张贴纸 One retry, two stickers 我故意丢掉一条确认消息，观察队列里多出的那份任务。 I dropped an acknowledgement to see how a job could run twice. 软件可靠性实验 Reliability experiment 我用本地队列重现两种重试方式。第一次给每次提交生成新编号，第二次让同一个请求始终沿用原编号。 I replayed the retry twice with a local queue, first assigning a fresh ID on each attempt, then keeping one ID across attempts." data-group="films">
     <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/retry.webp"><span>▶ 00:30</span></div>
-    <div class="meta-line"><span>19 <em>/</em> <span  data-en="Films">影像</span></span><small>FILM 03 · 00:30</small></div>
+    <div class="meta-line"><span>29 <em>/</em> <span  data-en="Films">影像</span></span><small>FILM 03 · 00:30</small></div>
     <div class="card-name"><h3  data-en="One retry, two stickers">一次重试，两张贴纸</h3><span aria-hidden="true">↗</span></div>
     <p  data-en="I dropped an acknowledgement to see how a job could run twice.">我故意丢掉一条确认消息，观察队列里多出的那份任务。</p>
+  </a>
+<a id="p-fleet" class="work-card" href="fleet.html" data-project="fleet" data-keywords="fleet ROS2 ROS 2 激光雷达 SLAM 导航 GLIM Orin 移动机器人 JETSON · NAV2 机器人 Robotics 让移动机器人沿地图行驶 From a 3D map to a driving route 把激光雷达、惯性测量和轮速反馈接到同一套导航系统里。 Connect lidar, inertial measurements and wheel feedback to a navigation stack. ROS 2 导航系统集成 ROS 2 navigation integration 我在 Jetson 上集成激光与惯性里程计，将三维地图投影给 Nav2，再把深度相机点云接入近场障碍物图层。STM32 提供底盘反馈。 I integrated lidar-inertial odometry on Jetson, projected a map for Nav2 and used RGB-D points for nearby obstacles. An STM32 provided chassis feedback." data-group="robotics">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/fleet.webp"></div>
+    <div class="meta-line"><span>30 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>JETSON · NAV2</small></div>
+    <div class="card-name"><h3  data-en="From a 3D map to a driving route">让移动机器人沿地图行驶</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Connect lidar, inertial measurements and wheel feedback to a navigation stack.">把激光雷达、惯性测量和轮速反馈接到同一套导航系统里。</p>
+  </a>
+<a id="p-sixaxis" class="work-card" href="sixaxis.html" data-project="sixaxis" data-keywords="sixaxis G12 机械臂 关节 六自由度 仿真 ROS2 ROS 2 · FOXGLOVE 机器人 Robotics 让六轴机械臂动起来 Bringing a six-axis arm to life 从 CAD 模型到关节反馈，把一次动作同时画成三维姿态和角度曲线。 Follow a joint command from CAD geometry to an animated arm and angle traces. 机械臂运动仿真 Manipulator simulation 我整理六轴结构，在仿真中接入控制器与坐标变换，再让 Foxglove 把关节数据和模型姿态放到同一时间轴。 I organized the six-axis model and integrated controllers and coordinate transforms. Foxglove shows joint positions and movement on one timeline." data-group="robotics">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/sixaxis.webp"></div>
+    <div class="meta-line"><span>31 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>ROS 2 · FOXGLOVE</small></div>
+    <div class="card-name"><h3  data-en="Bringing a six-axis arm to life">让六轴机械臂动起来</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Follow a joint command from CAD geometry to an animated arm and angle traces.">从 CAD 模型到关节反馈，把一次动作同时画成三维姿态和角度曲线。</p>
+  </a>
+<a id="p-cart" class="work-card" href="cart.html" data-project="cart" data-keywords="cart 送餐机器人 运动学 ROS2 URDF URDF · RVIZ 机器人 Robotics 从送餐车到关节树 Turning a service cart into a joint tree 拆开一台服务机器人，检查每个轮子和托盘如何连接到车体。 Trace each tray and wheel back to the frame of a service robot. 机器人结构建模 Robot modeling 我用基本几何体重建服务车，分别核对轮轴、连接关系、根节点和惯性参数，并把检查结果留在工程内。 I modeled the cart with geometric primitives and checked wheel axes, connectivity, root links and inertia. The report stays with the model." data-group="robotics">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/cart.webp"></div>
+    <div class="meta-line"><span>32 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>URDF · RVIZ</small></div>
+    <div class="card-name"><h3  data-en="Turning a service cart into a joint tree">从送餐车到关节树</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Trace each tray and wheel back to the frame of a service robot.">拆开一台服务机器人，检查每个轮子和托盘如何连接到车体。</p>
+  </a>
+<a id="p-visualimu" class="work-card" href="visualimu.html" data-project="visualimu" data-keywords="visualimu 惯性导航 多传感器融合 RGB-D ROS2 RTAB-Map SLAM RGB-D · IMU 机器人 Robotics 转弯时，地图为什么会漂？ When a map drifts in a turn 把实时定位和地图去噪拆成两条处理路径，分别检查延迟与建图质量。 Separate live localization from map cleanup and measure each on its own terms. 多传感器融合实验 Multisensor integration study 我让定位先使用配准深度，地图分支在自己的副本上做去噪，再用轮速和惯性数据辅助状态估计。 I sent registered depth to localization first. A separate map branch cleans its own copy, with wheel and inertial data supporting pose estimation." data-group="robotics">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/visualimu.webp"></div>
+    <div class="meta-line"><span>33 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>RGB-D · IMU</small></div>
+    <div class="card-name"><h3  data-en="When a map drifts in a turn">转弯时，地图为什么会漂？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Separate live localization from map cleanup and measure each on its own terms.">把实时定位和地图去噪拆成两条处理路径，分别检查延迟与建图质量。</p>
+  </a>
+<a id="p-foxglove" class="work-card" href="foxglove.html" data-project="foxglove" data-keywords="foxglove ROS2 可视化 汉化 仪表盘 ARM64 · ROS 2 机器人 Robotics 一屏读懂机器人状态 Robot telemetry at a glance 在 ARM64 桌面和网页上，让操作者看懂地图、点云和车体反馈。 Make maps, point clouds and vehicle feedback readable on ARM64 and the web. Foxglove 中文适配与可视化 Foxglove localization and visualization 我基于 Foxglove Studio 适配简体中文，补齐 374 个资源键，并处理常用面板中的硬编码文案。网页端把点云、地图和遥测安排在同一视图。 I adapted Foxglove Studio for Simplified Chinese, filling 374 resource keys and translating strings in commonly used panels. The web layout combines maps, point clouds and telemetry." data-group="robotics">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/foxglove.webp"></div>
+    <div class="meta-line"><span>34 <em>/</em> <span  data-en="Robotics">机器人</span></span><small>ARM64 · ROS 2</small></div>
+    <div class="card-name"><h3  data-en="Robot telemetry at a glance">一屏读懂机器人状态</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Make maps, point clouds and vehicle feedback readable on ARM64 and the web.">在 ARM64 桌面和网页上，让操作者看懂地图、点云和车体反馈。</p>
+  </a>
+<a id="p-uvc" class="work-card" href="uvc.html" data-project="uvc" data-keywords="uvc ESP32 网络摄像头 摄像头 视频流 MJPEG USB HOST · W5500 嵌入式 Embedded 把 USB 相机接上网线 A USB camera over Ethernet 用 ESP32-S3 采集相机画面，通过有线网络送到浏览器。 Carry frames from a USB camera through an ESP32-S3 to a browser. 视频采集与传输 Video capture and transport 我让 ESP32-S3 做 USB 主机，读取 UVC 相机的 MJPEG 帧，经 W5500 转发到 Python 接收端。接收端提供浏览器预览和视频流。 I used the ESP32-S3 as the USB host, forwarding MJPEG frames over W5500 Ethernet to a Python receiver with a browser preview and stream." data-group="hardware">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/uvc.webp"></div>
+    <div class="meta-line"><span>35 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>USB HOST · W5500</small></div>
+    <div class="card-name"><h3  data-en="A USB camera over Ethernet">把 USB 相机接上网线</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Carry frames from a USB camera through an ESP32-S3 to a browser.">用 ESP32-S3 采集相机画面，通过有线网络送到浏览器。</p>
+  </a>
+<a id="p-palm" class="work-card" href="palm.html" data-project="palm" data-keywords="palm 深度摄像头 手势识别 手部追踪 NYX310 ONNX · TOF 嵌入式 Embedded 从手势到掌心距离 Giving gestures depth 捏合和握拳之外，怎样知道手离镜头有多远？ Beyond classifying a pinch or grip, how far is the hand from the camera? 手势识别与深度融合 Hand pose and depth fusion 我在电脑端接入手掌检测和手部关键点模型，用掌内区域的 ToF 深度中位数估距，结合单手跟踪和状态规则区分张开、捏合与握拳。 I integrated palm and landmark models on the host, took median ToF depth inside the palm and applied tracking and pose rules for open, pinch and grip." data-group="hardware">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/palm.webp"></div>
+    <div class="meta-line"><span>36 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>ONNX · TOF</small></div>
+    <div class="card-name"><h3  data-en="Giving gestures depth">从手势到掌心距离</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Beyond classifying a pinch or grip, how far is the hand from the camera?">捏合和握拳之外，怎样知道手离镜头有多远？</p>
+  </a>
+<a id="p-teaching" class="work-card" href="teaching.html" data-project="teaching" data-keywords="teaching 开发板 单片机 三维教学 SolidCraft STEP 3MF STM32 · GLB 嵌入式 Embedded 让电路板成为三维教材 An interactive board for teaching 学生点到一个元件时，网页应该指向电路板上真正的那一颗。 A lesson hotspot should point to the actual component on the board. CAD 模型与课程交付 CAD assets for interactive lessons 我把 STEP、3MF 或 GLB 板卡接入教学网页的流程整理成工具，保留独立几何，更新课程热点和分解视图，再检查网页构建与部署。 I packaged a workflow for STEP, 3MF and GLB boards, keeping geometry separate and updating hotspots, exploded views and deployment checks." data-group="hardware">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/teaching.webp"></div>
+    <div class="meta-line"><span>37 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>STM32 · GLB</small></div>
+    <div class="card-name"><h3  data-en="An interactive board for teaching">让电路板成为三维教材</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="A lesson hotspot should point to the actual component on the board.">学生点到一个元件时，网页应该指向电路板上真正的那一颗。</p>
+  </a>
+<a id="p-espclass" class="work-card" href="espclass.html" data-project="espclass" data-keywords="espclass ESP32 单片机 物联网 蓝牙 读卡 音频 WiFi ESP32 · BLE · RFID 嵌入式 Embedded 从点亮屏幕到读卡 Embedded labs, one signal at a time 把一块 ESP 开发板拆成可逐个验证的接口实验。 Break an ESP board into small experiments with observable outputs. 嵌入式实验设计 Embedded lab design 我按外设组织实验，先做引脚和显示检查，再分别验证蓝牙、RFID、声音和无线通信，保留每个环节可单独运行的入口。 I organized the labs by peripheral, beginning with pin and display checks before separating Bluetooth, RFID, audio and wireless communication." data-group="hardware">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/espclass.webp"></div>
+    <div class="meta-line"><span>38 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>ESP32 · BLE · RFID</small></div>
+    <div class="card-name"><h3  data-en="Embedded labs, one signal at a time">从点亮屏幕到读卡</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Break an ESP board into small experiments with observable outputs.">把一块 ESP 开发板拆成可逐个验证的接口实验。</p>
+  </a>
+<a id="p-prism" class="work-card" href="prism.html" data-project="prism" data-keywords="prism PrismCamera 安卓 拍照 影像 Linux CAMERA2 · GTK 4 嵌入式 Embedded 同一台相机，两套系统 A camera across two systems 在 Android 和 ARM64 Linux 上，分别走通取景、拍摄和文件回读。 Follow capture from preview to saved file on Android and ARM64 Linux. 移动影像开发 · 离线测试 Mobile camera development · offline tests 我在 Android 上使用 Camera2，在 Linux 端用 GTK4、PipeWire 和 V4L2 组织采集与界面。两侧都检查取景、拍摄和回读。 I used Camera2 on Android and GTK4, PipeWire and V4L2 on Linux. Both paths check preview, capture and readback." data-group="hardware">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/prism.webp"></div>
+    <div class="meta-line"><span>39 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>CAMERA2 · GTK 4</small></div>
+    <div class="card-name"><h3  data-en="A camera across two systems">同一台相机，两套系统</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Follow capture from preview to saved file on Android and ARM64 Linux.">在 Android 和 ARM64 Linux 上，分别走通取景、拍摄和文件回读。</p>
+  </a>
+<a id="p-mi8" class="work-card" href="mi8.html" data-project="mi8" data-keywords="mi8 小米8 小米8Pro Linux 移植 equuleus SDM845 · LINUX 嵌入式 Embedded 第二台手机的 Linux 适配 Porting Linux to a second phone 换到小米 8 屏幕指纹版，哪些移植经验还可以沿用？ Which parts of a phone port transfer to the Mi 8 Pro? 移动 Linux 与硬件适配 Mobile Linux integration 我整理小米 8 屏幕指纹版的内核与根文件系统适配，把蜂窝、定位和传感器相关的服务与固件分别记录，方便换版本时逐项检查。 I organized the kernel and root filesystem work for the Mi 8 Pro, tracking cellular, positioning and sensor services separately for later checks." data-group="hardware">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/mi8.webp"></div>
+    <div class="meta-line"><span>40 <em>/</em> <span  data-en="Embedded">嵌入式</span></span><small>SDM845 · LINUX</small></div>
+    <div class="card-name"><h3  data-en="Porting Linux to a second phone">第二台手机的 Linux 适配</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Which parts of a phone port transfer to the Mi 8 Pro?">换到小米 8 屏幕指纹版，哪些移植经验还可以沿用？</p>
+  </a>
+<a id="p-notch" class="work-card" href="notch.html" data-project="notch" data-keywords="notch Kinect 体感控制 舞台视觉 数字艺术 NOTCH · OSC 三维交互 3D &amp; interaction 动作怎样变成舞台信号 Motion as a stage signal 把 Kinect 的骨骼变化送进 Notch，让画面参数跟着表演动作变化。 Feed Kinect motion into Notch to drive a scene parameter. 舞台交互与数据联调 Live interaction and signal routing 我梳理 Kinect 骨骼、OSC 消息与 Notch 参数之间的对应关系，并把工程素材和数据流说明放在一起，便于复查现场效果。 I mapped skeletal inputs to OSC messages and Notch controls, keeping the signal diagram alongside the scene assets." data-group="studio">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/notch.webp"></div>
+    <div class="meta-line"><span>41 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>NOTCH · OSC</small></div>
+    <div class="card-name"><h3  data-en="Motion as a stage signal">动作怎样变成舞台信号</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Feed Kinect motion into Notch to drive a scene parameter.">把 Kinect 的骨骼变化送进 Notch，让画面参数跟着表演动作变化。</p>
+  </a>
+<a id="p-leap" class="work-card" href="leap.html" data-project="leap" data-keywords="leap Ultraleap 手部追踪 双目 LMC2 · ONNX 三维交互 3D &amp; interaction 让手部追踪可以重复验证 Repeatable hand-tracking tests 同一对双目图像，多跑一次会不会得到相同输出？ Does replaying the same stereo input give the same result? 双目手部追踪研究 Stereo hand-tracking research 我分别保留初始状态、回放输入和逐值对照结果，用相同图像比较不同运行模式，并检查冷启动和连续回放。 I kept initial state, stereo inputs and value-level comparisons together, testing startup and continuous replay under multiple modes." data-group="studio">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/leap.webp"></div>
+    <div class="meta-line"><span>42 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>LMC2 · ONNX</small></div>
+    <div class="card-name"><h3  data-en="Repeatable hand-tracking tests">让手部追踪可以重复验证</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Does replaying the same stereo input give the same result?">同一对双目图像，多跑一次会不会得到相同输出？</p>
+  </a>
+<a id="p-colab" class="work-card" href="colab.html" data-project="colab" data-keywords="colab 远程 GPU 任务调度 云计算 COLAB · PYTHON AI 与工具 AI &amp; tools 合上电脑后，任务怎么办？ Keeping track of a cloud job 为远程计算记录任务状态，让重新打开的客户端知道该从哪里继续。 Preserve job state so a returning client can pick up a cloud workflow. 云端任务管理 Cloud jobs 我在 Colab 接入层保存请求和运行环境标识，用后台任务定期同步状态，重连时先查原任务，再处理结果回传。 I retained request and runtime IDs in a Colab integration. A background worker syncs state, checks the existing job and collects results after reconnecting." data-group="systems">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/colab.webp"></div>
+    <div class="meta-line"><span>43 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>COLAB · PYTHON</small></div>
+    <div class="card-name"><h3  data-en="Keeping track of a cloud job">合上电脑后，任务怎么办？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Preserve job state so a returning client can pick up a cloud workflow.">为远程计算记录任务状态，让重新打开的客户端知道该从哪里继续。</p>
+  </a>
+<a id="p-graph" class="work-card" href="graph.html" data-project="graph" data-keywords="graph Fireworks 架构图 流程图 MCP MCP · SVG AI 与工具 AI &amp; tools 让技术图能自动检查 Checking diagrams before rendering 先检查节点位置和连线，再把一份结构数据输出成多种图。 Check a graph’s layout before producing a family of diagrams. 技术图形服务 Diagram service 我把图数据接收、几何校验和渲染封装为 MCP 服务，支持 SVG、PNG 和离线 HTML，并为大文件提供分块下载与校验。 My MCP service joins graph input, geometry checks and export to SVG, PNG and standalone HTML. Large outputs support chunked retrieval and verification." data-group="systems">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/graph.webp"></div>
+    <div class="meta-line"><span>44 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>MCP · SVG</small></div>
+    <div class="card-name"><h3  data-en="Checking diagrams before rendering">让技术图能自动检查</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Check a graph’s layout before producing a family of diagrams.">先检查节点位置和连线，再把一份结构数据输出成多种图。</p>
+  </a>
+<a id="p-disk" class="work-card" href="disk.html" data-project="disk" data-keywords="disk WizTree 存储分析 GDU · WIZTREE AI 与工具 AI &amp; tools 空间被什么占了？ What filled the drive? 让目录体积、文件类型和磁盘使用情况能在同一份报告里核对。 Compare directory sizes and file types in a single storage report. 跨平台工具封装 Cross-platform tooling 我用 MCP 统一调用 gdu 目录扫描和 Windows 上可选的 WizTree 导出，给助手提供结构化结果，便于按目录与类型比较。 I wrapped gdu directory scans and optional WizTree exports on Windows, exposing structured results for comparison by folder and type." data-group="systems">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/disk.webp"></div>
+    <div class="meta-line"><span>45 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>GDU · WIZTREE</small></div>
+    <div class="card-name"><h3  data-en="What filled the drive?">空间被什么占了？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Compare directory sizes and file types in a single storage report.">让目录体积、文件类型和磁盘使用情况能在同一份报告里核对。</p>
+  </a>
+<a id="p-docsite" class="work-card" href="docsite.html" data-project="docsite" data-keywords="docsite Docsify 技术文档 知识库 MARKDOWN · MCP AI 与工具 AI &amp; tools 把技术文档带到离线环境 Taking documentation offline 识别文档站的目录和 Markdown 源文，保留页面之间的阅读顺序。 Identify a documentation tree and preserve its reading order offline. 文档采集与整理 Documentation tooling 我为公开提供 Markdown 的站点做了 Docsify 优先的检测与采集工具，按目录遍历源文。另一个服务封装网页采集流程。 I built a Docsify-first tool that follows public Markdown sources through the navigation tree. A separate service wraps general page collection." data-group="systems">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/docsite.webp"></div>
+    <div class="meta-line"><span>46 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>MARKDOWN · MCP</small></div>
+    <div class="card-name"><h3  data-en="Taking documentation offline">把技术文档带到离线环境</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Identify a documentation tree and preserve its reading order offline.">识别文档站的目录和 Markdown 源文，保留页面之间的阅读顺序。</p>
+  </a>
+<a id="p-agent" class="work-card" href="agent.html" data-project="agent" data-keywords="agent Agent Orchestrator 多智能体协作 汉化 DESKTOP · I18N AI 与工具 AI &amp; tools 让协作面板说中文 A Chinese workspace for agents 把任务进度、消息和待决事项放在同一套中文界面里。 Put task progress, messages and pending decisions in one Chinese interface. 开源软件本地化 Open-source localization 我在上游 Agent Orchestrator 的基础上制作中文监控面板，保留项目、计划、审查和用量视图，区分执行细节与需要用户决定的问题。 I localized the upstream Agent Orchestrator dashboard while keeping its projects, plans, reviews and usage views. It distinguishes routine details from decisions for the user." data-group="systems">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/agent.webp"></div>
+    <div class="meta-line"><span>47 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>DESKTOP · I18N</small></div>
+    <div class="card-name"><h3  data-en="A Chinese workspace for agents">让协作面板说中文</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Put task progress, messages and pending decisions in one Chinese interface.">把任务进度、消息和待决事项放在同一套中文界面里。</p>
+  </a>
+<a id="p-thermal" class="work-card" href="thermal.html" data-project="thermal" data-keywords="thermal 传感器诊断 笔记本 功耗 风扇 TELEMETRY · POWER AI 与工具 AI &amp; tools 读懂电脑的功耗曲线 Reading a laptop power trace 同一个数字，可能是上限、驱动请求，也可能是当下真正消耗的功率。 A power figure may be a limit, a request or an actual measurement. 系统性能诊断 Systems diagnostics 我把供电、温度、限频和风扇采样整理成诊断工具，区分物理主机和子系统，再将不同来源的数据按时间对齐。 I built a sampling workflow for power, temperature, throttling and fans. It distinguishes physical hosts from subsystems and aligns observations by time." data-group="systems">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/thermal.webp"></div>
+    <div class="meta-line"><span>48 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>TELEMETRY · POWER</small></div>
+    <div class="card-name"><h3  data-en="Reading a laptop power trace">读懂电脑的功耗曲线</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="A power figure may be a limit, a request or an actual measurement.">同一个数字，可能是上限、驱动请求，也可能是当下真正消耗的功率。</p>
+  </a>
+<a id="p-localai" class="work-card" href="localai.html" data-project="localai" data-keywords="localai 本地大模型 本地推理 笔记本 CPU · GPU · NPU AI 与工具 AI &amp; tools 本地模型究竟跑在哪里？ Where is inference running? 在同一台笔记本上比较不同推理后端，先弄清是哪一个模型在回答。 Before comparing accelerators, confirm which model actually served the request. 本地推理与环境验证 Local inference checks 我用相同的中文短题比较 CPU、核显和 NPU 方案，同时检查服务返回的模型编号和关闭后的端口释放情况。 I compared CPU, integrated GPU and NPU options on the same Chinese prompts, checking the returned model ID and port release at shutdown." data-group="systems">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/localai.webp"></div>
+    <div class="meta-line"><span>49 <em>/</em> <span  data-en="AI &amp; tools">AI 与工具</span></span><small>CPU · GPU · NPU</small></div>
+    <div class="card-name"><h3  data-en="Where is inference running?">本地模型究竟跑在哪里？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Before comparing accelerators, confirm which model actually served the request.">在同一台笔记本上比较不同推理后端，先弄清是哪一个模型在回答。</p>
+  </a>
+<a id="p-letters" class="work-card" href="letters.html" data-project="letters" data-keywords="letters 原生文字 SVG 海报 排版 SVG · TYPOGRAPHY 三维交互 3D &amp; interaction 让中文海报保留可改的字 Keeping poster text editable 把文字作为独立排版层，改一个字时保留底图和布局。 Keep type on an editable layer so a correction preserves the artwork. 图形排版与导出 Typography and export 我把原生文字保留在 SVG 中，再导出 PNG，借助独立的文字层调整字号、间距和换行。 I keep native SVG text editable and export PNGs after adjusting type size, spacing and line breaks." data-group="studio">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/letters.webp"></div>
+    <div class="meta-line"><span>50 <em>/</em> <span  data-en="3D &amp; interaction">三维交互</span></span><small>SVG · TYPOGRAPHY</small></div>
+    <div class="card-name"><h3  data-en="Keeping poster text editable">让中文海报保留可改的字</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Keep type on an editable layer so a correction preserves the artwork.">把文字作为独立排版层，改一个字时保留底图和布局。</p>
+  </a>
+<a id="p-fit" class="work-card" href="fit.html" data-project="fit" data-keywords="fit 打印校准 拼豆 A4 · PDF 实用软件 Apps 图纸为什么越拼越偏？ Why the last peg drifts 第一个孔对齐后，最后一个孔偏了一格。差别藏在打印比例里。 The first hole lines up but the last one misses a peg. Print scale explains the drift. 打印校准与教学设计 Print calibration 我用 5 毫米间距的拼豆板做例子，按首尾中心距生成对照标尺，把打印缩放换算成毫米偏移。 For a 5 mm peg pitch I used the end-to-end center distance to convert print scaling into millimeters of drift." data-group="products">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/fit.webp"></div>
+    <div class="meta-line"><span>51 <em>/</em> <span  data-en="Apps">实用软件</span></span><small>A4 · PDF</small></div>
+    <div class="card-name"><h3  data-en="Why the last peg drifts">图纸为什么越拼越偏？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="The first hole lines up but the last one misses a peg. Print scale explains the drift.">第一个孔对齐后，最后一个孔偏了一格。差别藏在打印比例里。</p>
+  </a>
+<a id="p-stock" class="work-card" href="stock.html" data-project="stock" data-keywords="stock 豆量单 拼豆 补货 库存 CSV · INVENTORY 实用软件 Apps 少一百颗，为什么多买一包？ When 100 beads cost a whole bag 把一张图纸换算成一堂手工课的采购清单。 Turn a pattern into a shopping list for a craft class. 豆量单 · 分色库存与补货 Inventory planning 我让工具导入用豆表，按颜色算出需求、缺口和整包采购量。小芽鸟图纸里，每份需要 148 颗 F11。 My tool imports a bead table and calculates demand, shortage and whole bags per color. Each bird pattern needs 148 beads of F11." data-group="products">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/stock.webp"></div>
+    <div class="meta-line"><span>52 <em>/</em> <span  data-en="Apps">实用软件</span></span><small>CSV · INVENTORY</small></div>
+    <div class="card-name"><h3  data-en="When 100 beads cost a whole bag">少一百颗，为什么多买一包？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Turn a pattern into a shopping list for a craft class.">把一张图纸换算成一堂手工课的采购清单。</p>
+  </a>
+<a id="p-photo" class="work-card" href="photo.html" data-project="photo" data-keywords="photo 小照尺 证件照 换底 压缩 CANVAS · JPEG 实用软件 Apps 尺寸不变，照片能压到多小？ Fitting a photo into a file limit 宽高合规，文件却太大。怎样分别处理像素、背景色和文件体积？ A photo can meet the pixel dimensions but miss the file-size limit. 小照尺 · 浏览器图像工具 Browser photo utility 我做了一个在浏览器本地处理的工具，把尺寸设置、底色精调、压缩和导出检查分开。 I separated dimensions, background adjustment, compression and export checks in a local browser tool." data-group="products">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/photo.webp"></div>
+    <div class="meta-line"><span>53 <em>/</em> <span  data-en="Apps">实用软件</span></span><small>CANVAS · JPEG</small></div>
+    <div class="card-name"><h3  data-en="Fitting a photo into a file limit">尺寸不变，照片能压到多小？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="A photo can meet the pixel dimensions but miss the file-size limit.">宽高合规，文件却太大。怎样分别处理像素、背景色和文件体积？</p>
+  </a>
+<a id="p-pixops" class="work-card" href="pixops.html" data-project="pixops" data-keywords="pixops PixDol 拼豆 门店 看板 性能 JAVA · RUST 实用软件 Apps 门店看板为什么会变慢？ Speeding up a shop dashboard 从重复请求追到利用率计算，用录制用例核对新旧版本的结果。 Trace repeated requests and compare two implementations on replayed inputs. 门店运营系统与性能优化 Shop software and performance 我合并请求、减少查询字段，把利用率计算迁到 Rust，保留 Java 回退路径，再逐组核对结果。 I consolidated requests, trimmed returned fields and moved utilization calculations to Rust with a Java fallback. I compared both outputs case by case." data-group="products">
+    <div class="cover"><img alt="" loading="lazy" width="1920" height="1280" src="../assets/atlas/pixops.webp"></div>
+    <div class="meta-line"><span>54 <em>/</em> <span  data-en="Apps">实用软件</span></span><small>JAVA · RUST</small></div>
+    <div class="card-name"><h3  data-en="Speeding up a shop dashboard">门店看板为什么会变慢？</h3><span aria-hidden="true">↗</span></div>
+    <p  data-en="Trace repeated requests and compare two implementations on replayed inputs.">从重复请求追到利用率计算，用录制用例核对新旧版本的结果。</p>
   </a></div></section>
 </main>
 <footer class="a-end bound"><a class="identity" href="../index.html" data-home aria-label="Terry Hank"><svg aria-hidden="true"><use href="#logo"/></svg><span>Terry Hank</span></a><small><span  data-en="3D models illustrate the projects. Each case identifies measured and simulated results.">三维模型为作品示意，实测与模拟在各案例中标明。</span></small><a href="../index.html#contact" data-home><span  data-en="Get in touch">联系我</span> ↗</a></footer>

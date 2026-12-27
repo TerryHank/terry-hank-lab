@@ -32,7 +32,7 @@
    $('#language').setAttribute('aria-label',say('Switch to English','切换为中文'));
    for(const a of all('[data-home]'))a.href=(classic?'../v1/index.html':'../index.html')+(params.has('lang')?'?lang='+root.lang.slice(0,2):'')+a.hash;
    const view=params.get('view')==='grid'?'grid':'';
-   for(const a of all('[data-index]'))a.href=path('index.html',{set:params.get('set'),focus:current,view})+(view?'#p-'+current:'');
+   for(const a of all('[data-index]'))a.href=path('index.html',{set:params.get('set'),focus:current,view,search:params.get('search')==='1'?'1':''})+(view?'#p-'+current:'');
    for(const a of all('[data-next]'))a.href=path(a.href.split('/').pop().split('?')[0],{set:params.get('set'),view});
    document.title=(current?$('h1').textContent:say('作品地图','Project Atlas'))+say(' · 蒙泰瑞 Terry Hank',' · Terry Hank');
    for(const fn of listeners)fn();
@@ -46,6 +46,11 @@
  window.addEventListener('atlas-flat',hint);
  if(!current){
    const items=all('[data-project]'),filters=all('[data-filter]');
+   const find=$('#find'),clear=$('#erase');
+   const lastQuery=()=>{
+     try{return sessionStorage.getItem('atlas-find')||''}catch{return ''}
+   };
+   if(params.has('focus')&&params.get('search')==='1')find.value=lastQuery();
    let set=filters.some(b=>b.dataset.filter===params.get('set'))?params.get('set'):'all';
    let active=items.find(a=>a.dataset.project===params.get('focus'));
    let list=items,grid=params.get('view')==='grid';
@@ -53,12 +58,12 @@
    const fmt=n=>String(n).padStart(2,'0');
 
    function scrollToActive(instant){
-     if(grid)return;
+     if(grid||!active||!list.length)return;
      const left=active.offsetLeft-rail.offsetLeft-(rail.clientWidth-active.offsetWidth)/2;
      rail.scrollTo({left,behavior:instant||still?'instant':'smooth'});
    }
    function book(){
-     for(const [key,value] of [['focus',active.dataset.project],['set',set==='all'?'':set],['view',grid?'grid':'']]){
+     for(const [key,value] of [['focus',active?.dataset.project||''],['search',find.value.trim()?'1':''],['set',set==='all'?'':set],['view',grid?'grid':'']]){
        if(value)params.set(key,value);else params.delete(key);
      }
      if(!grid)url.hash='';
@@ -66,10 +71,11 @@
    }
    const browse=$('#browse'),ticks=$('#ticks');
    const cueAt=index=>{
+     if(!list.length)return;
      const value=Math.max(0,Math.min(list.length-1,Math.round(index*(list.length-1))));
      const hint=$('#scrub-text');
      const inset=Math.min(50,100*(Math.min(innerWidth*.56,288)/2+4)/Math.max(browse.clientWidth,1));
-     hint.style.left=Math.min(100-inset,Math.max(inset,100*value/(list.length-1)))+'%';
+     hint.style.left=Math.min(100-inset,Math.max(inset,100*value/Math.max(1,list.length-1)))+'%';
      hint.textContent=fmt(value+1)+'   '+list[value].querySelector('h3').textContent;
    };
    browse.addEventListener('pointermove',e=>{
@@ -78,14 +84,14 @@
    });
    browse.oninput=()=>{
      choose(list[Number(browse.value)-1],true);
-     cueAt((Number(browse.value)-1)/(list.length-1));
+     cueAt((Number(browse.value)-1)/Math.max(1,list.length-1));
    };
    function choose(item,instant=false,update=true){
      const id=item.dataset.project,changed=id!==lens.dataset.model;
      active=item;
      lens.dataset.model=id;
      for(const a of items){
-       a.href=path(a.dataset.project+'.html',{set,view:grid?'grid':''});
+       a.href=path(a.dataset.project+'.html',{set,view:grid?'grid':'',search:find.value.trim()?'1':''});
        if(a===item)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');
      }
      $('#case-index').textContent=fmt(list.indexOf(active)+1);
@@ -102,8 +108,8 @@
        tick.className=itemAtTick===active?'present':i<point?'visited':'';
        return tick;
      }));
-     ticks.style.setProperty('--pos',point/(list.length-1)*100+'%');
-     cueAt(point/(list.length-1));
+     ticks.style.setProperty('--pos',point/Math.max(1,list.length-1)*100+'%');
+     cueAt(point/Math.max(1,list.length-1));
      if(changed){
        lens.dispatchEvent(new Event('replace-artifact'));
        photo.src=item.querySelector('img').src;
@@ -117,22 +123,40 @@
      hint();
    }
    function paint(instant=false,update=true){
-     list=items.filter(a=>set==='all'||set===a.dataset.group);
+     find.placeholder=say('搜索技术、作品或能力','Find a project or skill');
+     const terms=find.value.trim();
+     list=items.filter(a=>(set==='all'||set===a.dataset.group)&&window.ProjectFinder.match(a.dataset.keywords,find.value));
+     clear.hidden=!terms.length;
+     $('#no-hits').hidden=!!list.length;
+     document.body.classList.toggle('empty',!list.length);
+     document.body.classList.toggle('one',list.length===1);
+     for(const b of all('[data-term]'))b.setAttribute('aria-pressed',String(b.dataset.term.toLowerCase()===find.value.trim().toLowerCase()));
+     for(const b of all('#prev,#next,#slide-left,#slide-right,#browse'))b.disabled=list.length<2;
      for(const a of items)a.hidden=!list.includes(a);
      for(const b of filters)b.setAttribute('aria-pressed',String(b.dataset.filter===set));
      $('#count').textContent=fmt(list.length);
      document.body.classList.toggle('grid',grid);
      $('#layout').setAttribute('aria-pressed',String(grid));
      $('#layout span').textContent=grid?say('三维展台','3D stage'):say('总览','Grid');
+     if(!list.length){active=null;if(update)book();return}
      choose(list.includes(active)?active:list[0],instant,update);
    }
-   function step(n){choose(list[(list.indexOf(active)+n+list.length)%list.length])}
-   for(const b of filters)b.onclick=()=>{set=b.dataset.filter;active=null;url.hash='';paint();window.scrollTo({top:0,behavior:'instant'})};
+   function search(){
+     try{sessionStorage.setItem('atlas-find',find.value.slice(0,80))}catch{}
+     url.hash='';paint(true);
+   }
+   find.addEventListener('input',search);
+   for(const term of all('[data-term]'))term.onclick=()=>{
+     set='all';find.value=find.value===term.dataset.term?'':term.dataset.term;search();
+   };
+   clear.onclick=()=>{find.value='';set='all';search();find.focus({preventScroll:true})};
+   function step(n){if(list.length<2)return;choose(list[(list.indexOf(active)+n+list.length)%list.length])}
+   for(const b of filters)b.onclick=()=>{set=b.dataset.filter;active=null;find.value='';url.hash='';paint();window.scrollTo({top:0,behavior:'instant'})};
    $('#layout').onclick=()=>{grid=!grid;url.hash='';paint(true);window.scrollTo({top:0,behavior:'instant'})};
    for(const id of ['#prev','#slide-left'])$(id).onclick=()=>step(-1);
    for(const id of ['#next','#slide-right'])$(id).onclick=()=>step(1);
    document.addEventListener('keydown',e=>{
-     if(e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||grid||(e.target===lens||e.target===browse))return;
+     if(e.defaultPrevented||e.altKey||e.metaKey||e.ctrlKey||grid||(e.target===lens||e.target===browse||e.target===find))return;
      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
    });
    for(const item of items){

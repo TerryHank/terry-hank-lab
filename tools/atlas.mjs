@@ -1,3 +1,4 @@
+import {keywords} from './keywords.mjs';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {groups,cases} from './catalog.mjs';
 const root=new URL('../',import.meta.url);
@@ -33,7 +34,7 @@ function render(home){
   const footer=`<footer class="a-end bound">${brand}<small>${label('三维模型为作品示意，实测与模拟在各案例中标明。','3D models illustrate the projects. Each case identifies measured and simulated results.')}</small><a href="../index.html#contact" data-home>${label('联系我','Get in touch')} ↗</a></footer>`;
   function page(item,content,extra=''){
     const title=item?.title??['作品地图','Project atlas'];
-    const summary=item?.summary?.[0]??'蒙泰瑞的机器人、系统移植、AI 工具、三维交互与影像作品。选择感兴趣的领域，查看作品和演示。';
+    const summary=item?.summary?.[0]??'蒙泰瑞的机器人、无线感知、系统移植、AI、三维交互、实用软件与影像作品。选择感兴趣的领域，查看作品和演示。';
     const path=item?item.id+'.html':'index.html';
     return `<!doctype html>
 <html lang="zh-CN" class="no-js">
@@ -52,6 +53,7 @@ function render(home){
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../atlas.css">
 <script>document.documentElement.className='js'</script>
+<script defer src="../src/find.js"></script>
 <script defer src="../src/atlas.js"></script>
 ${extra}
 </head>
@@ -67,7 +69,7 @@ ${footer}
 </html>\n`
   }
   const cover=(c,eager=false)=>`<div class="cover"><img alt="" loading="${eager?'eager':'lazy'}" width="1920" height="1280" src="../assets/atlas/${c.id}.webp">${c.group===4?'<span>▶ 00:30</span>':''}</div>`;
-  const card=(c,i)=>`<a id="p-${c.id}" class="work-card" href="${c.id}.html" data-project="${c.id}" data-group="${groups[c.group][0]}">
+  const card=(c,i)=>`<a id="p-${c.id}" class="work-card" href="${c.id}.html" data-project="${c.id}" data-keywords="${safe([c.id,keywords[c.id],c.tech,...groupName(c.group),...c.title,...c.summary,...c.role,...c.method].join(' '))}" data-group="${groups[c.group][0]}">
     ${cover(c,i<5)}
     <div class="meta-line"><span>${num(i+1)} <em>/</em> ${tr(groupName(c.group))}</span><small>${safe(c.tech)}</small></div>
     <div class="card-name">${tr(c.title,'h3')}<span aria-hidden="true">↗</span></div>
@@ -109,6 +111,9 @@ ${footer}
     <div class="scrub-line"><div id="ticks" aria-hidden="true"></div><input type="range" id="browse" min="1" step="1" value="1" max="${cases.length}" aria-label="拖动浏览作品" data-aria="Scrub through projects"><output id="scrub-text" for="browse"></output></div>
     <div class="rail-controls"><button class="circle" id="slide-left" aria-label="向左浏览" data-aria="Scroll left">←</button><button class="circle" id="slide-right" aria-label="向右浏览" data-aria="Scroll right">→</button></div>
   </div>
+  <div class="find-project"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg><input id="find" type="search" maxlength="80" autocomplete="off" aria-label="搜索作品或技能" data-aria="Find a project or skill" placeholder="按项目、技术或能力搜索"></label><span>${label('试试','Try')}</span>
+  <button data-term="ESP32">ESP32</button><button data-term="ROS">ROS</button><button data-term="MCP">MCP</button><button data-term="Linux">Linux</button><button id="erase" hidden>${label('重置','Reset')}</button></div>
+  <p id="no-hits" hidden role="status">${label('没有匹配的作品。试试更短的关键字，或重置搜索。','No match. Try a shorter term or reset the search.')}</p>
   <div class="shelves">${cases.map(card).join('\n')}</div></section>`,'<script defer src="../assets/lib/showroom.js"></script>');
   function snippet(start,end){
     const x=home.indexOf(start),y=home.indexOf(end,x);
@@ -117,8 +122,26 @@ ${footer}
   }
   const sample=(title,body)=>`<div class="demo-box"><div class="demo-tag">${title}</div>${body}</div>`;
   const button=(zh,en,data='')=>`<button type="button" class="demo-action" ${data}>${label(zh,en)}</button>`;
+  function experiment(id,label){
+    if(id==='radio')return `<section class="bench radio-bench">
+      <div class="lab-top"><b>RADIOTWIN</b><span>${label('几何示意 · 无实时采集','Geometry only · no live data')}</span></div>
+      <div class="room-wrap"><canvas id="room" width="960" height="640" tabindex="0" role="group" aria-label="拖动人物或使用方向键移动" data-aria="Drag the person or use arrow keys"></canvas></div>
+      <div class="room-metrics"><span>${label('位置（米）','Position (m)')}<b id="xy"></b></span><span>${label('有向链路','Directed links')}<b id="paths"></b></span><span>${label('穿过人物','Intersecting')}<b id="crossing"></b></span></div>
+      <div class="room-tools"><button class="demo-action" id="walk" aria-pressed="false">${label('播放示例路线','Play sample path')}</button><button class="demo-action" id="station-test" aria-pressed="false">${label('关闭一个节点','Disable a node')}</button></div>
+      <p class="bench-hint">${label('青线连接节点，橙线表示直线穿过人物。轨迹是几何示意，不计算真实射频传播。','Cyan links connect nodes. Orange links cross the person. The path illustrates geometry, not radio propagation.')}</p>
+      <div class="report"><h3>${label('换一组数据，误差有多大？','How does the test set change the error?')}</h3>
+      <div class="toggles"><button class="demo-action" data-score="0">${label('900 帧','900 frames')}</button><button class="demo-action" data-score="1">${label('70 帧','70 frames')}</button><button class="demo-action" data-score="2">${label('同帧对照','Same frames')}</button></div>
+      <div id="scores" aria-live="polite"></div></div>
+    </section>`;
+    return `<section class="bench study-bench">
+       <div class="lab-top"><b>${label('交互实验','Experiment')}</b><span id="scope-text"></span></div>
+       <div id="readout"></div>
+       <div id="controls"><label><span id="unit-label"></span><input id="parameter" type="range" step="1"></label><div class="toggles"></div></div>
+       <p class="bench-hint" id="explain" aria-live="polite"></p></section>`;
+  }
   function exhibit(c){
     const id=c.id;
+    if(c.study)return experiment(id,label);
     if(['owl','chassis','pixdol','linux'].includes(id)){
       const kind={owl:'station',chassis:'trace',pixdol:'pixels',linux:'port-demo'}[id];
       let result=snippet(`<div class="work-media ${kind}"`,id==='linux'?'\n    </article>\n    </div>':'\n    </article>');
@@ -146,6 +169,7 @@ ${footer}
     const related=cases.filter(other=>other.group===c.group);
     const next=related[(related.indexOf(c)+1)%related.length];
     const scripts=['assets/lib/showroom.js'];
+    if(c.study)scripts.push('src/experiments.js');
     if(c.id==='chassis')scripts.push('data/observations.js');
     if(c.id==='owl')scripts.push('src/scan.js');
     if(['chassis','curve','pixdol'].includes(c.id))scripts.push('src/site.js');

@@ -670,3 +670,43 @@ body:has(dialog[open]){overflow:hidden}
 .utilities .classic-map:hover{background:#ffc7a4}
 @media(max-width:1210px){.utilities .classic-map+.gh{display:none}}
 @media(max-width:540px){.utilities .classic-map{padding-inline:.68rem;height:34px;font-size:.84rem}}
+
+/* Radio experiment and the discipline index are shared by both portfolios. */
+.rf-case,.disciplines{color:#f8f5ee;background:#091725;position:relative}
+.rf-case{background:radial-gradient(ellipse at 73% 50%,#174055 0%,transparent 51%),linear-gradient(#05101d,#0c273a 56%,#05101d);isolation:isolate}
+.rf-inner{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.26fr);gap:4vw;padding:clamp(70px,8vw,153px) 0}
+.rf-case .section-cap,.disciplines .section-cap{color:#ffac86}
+.rf-case h2,.disciplines h2{color:#fff7ec;font-weight:570;letter-spacing:-.045em;font-size:clamp(2.18rem,3.9vw,4.8rem);line-height:1.2;margin:1.41rem 0;text-wrap:balance}
+.rf-info>p{font-size:clamp(1rem,1.18vw,1.3rem);line-height:1.91;color:#bed0dc}
+.rf-stats{display:flex;gap:clamp(18px,3.24vw,64px);margin:2.18rem 0;align-items:flex-start}
+.rf-stats strong,.rf-stats small{display:block}
+.rf-stats strong{font:500 clamp(1.31rem,2.14vw,2.73rem) Space,sans-serif;white-space:nowrap;letter-spacing:-.03em}
+.rf-stats small{color:#aac2d1;margin-top:.35rem;font-size:clamp(.78rem,1vw,1rem)}
+.rf-link,.skills-head>a{display:inline-flex;align-items:center;gap:1.27rem;color:#ffb994;font-weight:590;line-height:1.5}
+.rf-link{background:#fff2e1;color:#102139;border-radius:34px;padding:.88rem 1.48rem}
+.rf-link:hover{background:#ffad78;transform:translateY(-2px)}
+.rf-render{position:relative;text-align:center;isolation:isolate}
+.rf-render img{height:auto;width:100%;filter:drop-shadow(0 23px 20px #020b1488)}
+.rf-grid{position:absolute;inset:-7% 0;z-index:-1;background-image:radial-gradient(#78c0c955 .88px,transparent 1px);background-size:18px 18px;mask-image:radial-gradient(ellipse,black,transparent 70%)}
+.rf-render small{display:inline-block;margin-top:1.15rem;color:#b8d9df;font:500 .825rem/1.5 var(--type);letter-spacing:.08em}
+.disciplines{padding:clamp(64px,8vw,128px) 0;background:linear-gradient(#0d1013,#0e1c27 55%,#0d1013)}
+.skills-head{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:2.4rem}
+.skills-head h2{margin-bottom:0}
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 4vw}
+.skills-grid a{display:grid;grid-template-columns:23% 1fr auto;gap:1.12rem;align-items:center;padding:1.45rem 0;border-top:1px solid #eef6ff2b;transition:color .22s}
+.skills-grid img{width:100%;height:auto;transition:transform .4s}
+.skills-grid :is(a:hover,a:focus-visible) img{transform:translateY(-5%) scale(1.07)}
+.skills-grid b{display:block;font-size:clamp(1.14rem,1.51vw,1.74rem);font-weight:560}
+.skills-grid small{display:block;color:#aebfca;font-size:clamp(.888rem,1.03vw,1.11rem);line-height:1.75;margin-top:.3rem}
+.skills-go{font-size:1.5rem;color:#ffac7f}
+.skills-grid a:hover{color:#ffac7f}
+@media(max-width:900px){
+ .rf-inner{grid-template-columns:1fr;gap:2rem}
+ .rf-info{max-width:41rem}
+ .rf-render img{max-width:570px;margin:auto}
+ .rf-render small{margin-top:.4rem}
+ .skills-grid{grid-template-columns:minmax(0,1fr)}
+ .skills-head{flex-wrap:wrap;margin-bottom:1.65rem}
+ .skills-grid a{grid-template-columns:min(24%,130px) minmax(0,1fr) auto;gap:.9rem}
+}
+@media(max-width:480px){.rf-case h2{font-size:1.982rem}.rf-inner{padding:55px 0}.rf-stats{gap:1rem;justify-content:space-between}.skills-head>a{font-size:.925rem}.skills-grid a{gap:.65rem}.skills-grid small{font-size:.82rem}}

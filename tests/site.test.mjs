@@ -33,7 +33,7 @@ test('Navigation, images, symbol IDs and local assets resolve',()=>{
   for(const href of links){
     if(href.startsWith('#'))assert.ok(tags.includes(href.slice(1)),href);
     else if(/^https:/.test(href))assert.ok(['terryhank.github.io','github.com','gitee.com'].includes(new URL(href).hostname),href);
-    else assert.ok(local(href),href);
+    else assert.ok(local(href.split('?')[0]),href);
   }
   for(const m of css.matchAll(/url\(["']?([^)"']+)/g))assert.ok(local(m[1]),m[1]);
   for(const bad of ['../outside.txt','/private','.env','https://invalid.invalid','assets/no-such-file.js'])assert.equal(local(bad),false);
@@ -121,6 +121,37 @@ test('English subtitle timings, posters and playable media are paired',()=>{
     }
     assert.ok(last>29);
   }
+});
+
+test('RadioTwin claims and navigation stay connected to the simulation',()=>{
+  const landing=read('atlas/radio.html'),experiment=read('src/experiments.js');
+  for(const file of ['index.html','v1/index.html']){
+    const html=read(file);
+    assert.ok(html.includes('id="radiotwin"')&&html.includes('atlas/radio.html'));
+    for(const [group] of groups)assert.ok(html.includes('set='+group+'&amp;view=grid'));
+  }
+  assert.match(landing,/没有验证实体基站/);
+  assert.match(landing,/仿真/);
+  assert.match(landing,/0\.344/);
+  assert.match(experiment,/\[\.344,\.615\],\[\.832,2\.217\],\[1\.622,2\.073\]/);
+  assert.match(experiment,/live\*\(live-1\)/);
+  assert.doesNotMatch(experiment,/getUserMedia|navigator\.bluetooth|WebSocket|fetch\s*\(/);
+});
+
+test('Search covers Chinese aliases and avoids accidental substring matches',()=>{
+  const env={window:{}};
+  runInNewContext(read('src/find.js'),env);
+  const {match}=env.window.ProjectFinder;
+  const items=[...read('atlas/index.html').matchAll(/data-project="([^"]+)" data-keywords="([^"]+)"/g)];
+  assert.equal(items.length,cases.length);
+  const query=q=>items.filter(m=>match(m[2],q)).map(m=>m[1]);
+  for(const term of ['人体定位','室内定位','WiFi','Wi-Fi CSI','wifi定位','ESP32 S3','RadioTwin','indoor localization'])assert.ok(query(term).includes('radio'),term);
+  assert.ok(query('ROS 2').includes('fleet'));
+  assert.deepEqual(query('ROS'),query('ros'));
+  assert.equal(match('across projects','ros'),false);
+  assert.equal(match('project','ect'),false);
+  assert.deepEqual(query('___totallyUnknownTag___'),[]);
+  assert.equal(query('').length,cases.length);
 });
 test('Public package contains no private runtime state or camera/microphone hooks',()=>{
   const ids=relativeFiles(root);
@@ -211,8 +242,9 @@ test('Both editions include an accessible three-stage phone port with a public t
 
 test('Every exhibit has a direct, bilingual page with working local links and a demo',()=>{
   const atlas=read('atlas/index.html'), sitemap=read('sitemap.xml');
-  assert.equal(new Set(cases.map(c=>c.id)).size,19);
-  assert.equal(groups.length,5);
+  assert.equal(cases.length,54);
+  assert.equal(new Set(cases.map(c=>c.id)).size,cases.length);
+  assert.equal(groups.length,6);
   assert.ok(atlas.includes('<h1 id="case-title" aria-live="polite">'+cases[0].title[0]+'</h1>'));
   assert.ok(atlas.includes('id="browse"'));
   assert.deepEqual([...atlas.matchAll(/data-project="([^"]+)"/g)].map(a=>a[1]),cases.map(c=>c.id));
@@ -249,7 +281,13 @@ test('Every exhibit has a direct, bilingual page with working local links and a 
     for(const label of [c.title,c.summary,c.role,c.challenge,c.method,c.outcome,c.activity]){
       assert.ok(label.every(v=>s.includes(v.replaceAll('&','&amp;'))),name+' '+label[0]);
     }
-    assert.match(s,/<(?:button|input|video|canvas)\b[^>]*\b(?:id="(?:advance|cloud|geometry|lock|pattern|chartSlider|curvePlay)"|controls|type="(?:search|radio|range)"|class="demo-action")/);
+    const demo=s.split('<div id="demo"')[1].split('<div class="notes">')[0];
+    assert.match(demo,/<(?:button|input|video|canvas)\b/);
+    if(c.study){
+      assert.ok(s.includes('../src/experiments.js'));
+      const code=read('src/experiments.js');
+      assert.ok(code.includes("case '"+c.id+"':")||c.id==='radio',name);
+    }
     const cover=readBytes('assets/atlas/'+c.id+'.webp');
     assert.equal(cover.subarray(8,12).toString(),'WEBP');
     assert.equal(cover.subarray(12,16).toString(),'VP8X');

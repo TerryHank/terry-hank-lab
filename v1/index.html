@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>蒙泰瑞 Terry Hank — 机器人视觉与 AI 工具</title>
-  <meta name="description" content="蒙泰瑞（Terry Hank），广州机器人视觉与 AI 系统开发者。通过三维建图、底盘诊断、跨设备知识管理和 GPU 任务调度案例，了解我的系统集成和部署经验。">
+  <meta name="description" content="蒙泰瑞（Terry Hank），广州机器人视觉与 AI 系统开发者。通过 ESP32 室内定位仿真、三维建图、嵌入式开发、跨设备知识管理和 GPU 调度案例，了解我的系统集成和部署经验。">
   <meta name="theme-color" content="#101113">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
@@ -224,6 +224,26 @@
   </div>
 </section>
 
+<section class="rf-case" id="radiotwin">
+ <div class="frame rf-inner">
+  <div class="rf-info">
+   <div class="section-cap"><i></i>RADIOTWIN &nbsp; / &nbsp; ESP32-S3</div>
+   <h2 data-en="Can Wi-Fi locate a person?">Wi-Fi 能看见人走到哪儿吗？</h2>
+   <p data-en="I modeled six ESP32-S3 nodes in a virtual room. As a person walks past, the radio channels change. I use those changes to estimate a path without a camera or a wearable tag.">我在虚拟房间里布置了六个 ESP32-S3 节点。人从中间走过，无线信号就会变化。我试着只靠这些变化还原行走轨迹，全程不用摄像头，也不需要人佩戴标签。</p>
+   <div class="rf-stats">
+    <span><strong>6 × 4 m</strong><small data-en="Simulated room">仿真房间</small></span>
+    <span><strong>30</strong><small data-en="Directed links">有向链路</small></span>
+    <span><strong>900</strong><small data-en="Held-out frames">留出测试帧</small></span>
+   </div>
+   <a class="rf-link" href="../atlas/radio.html?from=v1"><span data-en="Explore the localization demo">体验室内定位实验</span> ↗</a>
+  </div>
+  <div class="rf-render">
+   <div class="rf-grid"></div>
+   <img loading="lazy" decoding="async" width="1920" height="1280" src="../assets/atlas/radio.webp" alt="六节点无线定位仿真房间的三维示意" data-alt="Concept model of a six-node radio localization room">
+   <small data-en="SIMULATION · Device-free localization">仿真研究 · 无设备人体定位</small>
+  </div>
+ </div>
+</section>
 <section class="lab-area" id="lab">
  <div class="frame">
   <div class="lab-grid">
@@ -317,13 +337,53 @@
     </article>
     <article data-system-copy="laptop" hidden>
       <h3 data-en="Project knowledge across devices">跨设备知识库与工程管理</h3>
-      <p data-en="Finding a file is only the start. Which device holds it, which project uses it, and which version shipped? I built file search and document parsing tools for AI assistants. I’m designing a shared project index that connects sources, versions and dependencies across devices.">找到文件只是第一步。它在哪台设备上，哪个工程在用，交付时用了哪一版？我为 AI 助手开发了文件检索和文档解析工具，也在设计跨设备的工程知识库，把资料来源、版本和依赖关系串起来。</p>
+      <p data-en="I built tools to find files and parse documents. Git now syncs knowledge files across machines. I’m designing an index that records which version each project used, which device holds it and what else depends on it.">我做了文件检索和文档解析工具，也把知识文件接入 Git，在不同电脑之间同步。现在我正设计工程依赖索引，让团队可以查出一份文件在哪台设备上、哪个工程引用了它、交付时用了哪一版。</p>
     </article>
     <article data-system-copy="board" hidden>
       <h3 data-en="Optimizing vision on the edge">板端视觉性能优化</h3>
       <p data-en="I reused optical flow pyramids and optimized corner detection on an ARM board. On the same 2,047 frames, tracking time fell 25.9%, from 22.72 to 16.84 ms per frame. Mapping rose from 16.38 to 16.83 FPS. That gap is why I benchmark the full pipeline too.">我在 ARM 板上复用光流金字塔，优化角点计算。回放相同的 2,047 帧，单帧跟踪耗时从 22.72 降到 16.84 毫秒，缩短了 25.9%。整段建图只从 16.38 提升到 16.83 FPS。这个差距提醒我，评估优化还得看整套系统。</p>
     </article>
    </div>
+  </div>
+ </div>
+</section>
+<section class="disciplines" id="capabilities">
+ <div class="frame">
+  <div class="skills-head"><div>
+   <p class="section-cap"><i></i>SELECTED CAPABILITIES</p>
+   <h2 data-en="What I build">我能做什么</h2>
+  </div><a href="../atlas/index.html?view=grid&amp;from=v1"><span data-en="Explore all 54 cases">浏览全部 54 个案例</span> ↗</a></div>
+  <div class="skills-grid">
+   <a href="../atlas/index.html?set=robotics&amp;view=grid&amp;from=v1">
+    <img loading="lazy" width="1920" height="1280" src="../assets/atlas/packing.webp" alt="">
+    <span><b data-en="Robotics">机器人与导航</b><small data-en="Drive systems, sensor fusion, navigation and workcells">底盘驱动、传感器融合、路径规划、产线仿真</small></span>
+    <span class="skills-go" aria-hidden="true">↗</span>
+   </a>
+   <a href="../atlas/index.html?set=hardware&amp;view=grid&amp;from=v1">
+    <img loading="lazy" width="1920" height="1280" src="../assets/atlas/linux.webp" alt="">
+    <span><b data-en="Embedded systems">嵌入式与感知</b><small data-en="Wireless sensing, mobile Linux, depth cameras and firmware">无线定位、移动 Linux、深度相机、固件与硬件联调</small></span>
+    <span class="skills-go" aria-hidden="true">↗</span>
+   </a>
+   <a href="../atlas/index.html?set=systems&amp;view=grid&amp;from=v1">
+    <img loading="lazy" width="1920" height="1280" src="../assets/atlas/engineering.webp" alt="">
+    <span><b data-en="AI and engineering">AI 与工程工具</b><small data-en="Fine-tuning, inference checks and remote job orchestration">模型微调、推理验证、多设备部署与任务调度</small></span>
+    <span class="skills-go" aria-hidden="true">↗</span>
+   </a>
+   <a href="../atlas/index.html?set=studio&amp;view=grid&amp;from=v1">
+    <img loading="lazy" width="1920" height="1280" src="../assets/atlas/body.webp" alt="">
+    <span><b data-en="3D and interaction">三维与交互</b><small data-en="Pose estimation, character rigs, reconstruction and exhibits">人体骨骼、角色绑定、空间重建、体感展项</small></span>
+    <span class="skills-go" aria-hidden="true">↗</span>
+   </a>
+   <a href="../atlas/index.html?set=products&amp;view=grid&amp;from=v1">
+    <img loading="lazy" width="1920" height="1280" src="../assets/atlas/pixops.webp" alt="">
+    <span><b data-en="Applications">实用软件</b><small data-en="Retail operations, data checks, patterns and image tools">门店运营、数据核对、自动制图与离线图像处理</small></span>
+    <span class="skills-go" aria-hidden="true">↗</span>
+   </a>
+   <a href="../atlas/index.html?set=films&amp;view=grid&amp;from=v1">
+    <img loading="lazy" width="1920" height="1280" src="../assets/atlas/portrait.webp" alt="">
+    <span><b data-en="Technical films">技术影像</b><small data-en="Short visual experiments explaining engineering failures">用三十秒短片复现工程故障，把排查过程讲清楚</small></span>
+    <span class="skills-go" aria-hidden="true">↗</span>
+   </a>
   </div>
  </div>
 </section>

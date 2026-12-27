@@ -1,4 +1,5 @@
 /* Original scale studies for a WebGL collection. All coordinates Y-up, front at +Z. */
+import {buildStudy} from './studies.mjs';
 import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -374,7 +375,7 @@ export function artifact(id){
    case 'nyx':case 'lora':case 'knowledge':computer(id);break;
    case 'optics':{box(root,ivory,0,0,-.3,3.27,2.308,1.455,.338);box(root,dark,0,0,.354,3.144,2.087,.54,.20);lens(root,0,0,.625,1.112);disc(root,orange,1.302,.682,.677,.126,.108);break}
    case 'portrait':case 'receipts':case 'retry':cinema(id);break;
-   default:throw Error('Unknown artifact '+id);
+   default:buildStudy(id,{T,root,node,box,bar,part,disc,hoop,sphere,cable,lens,chip,board,fastener,ivory,silver,dark,black,ink,orange,gold,mint,teal,blue,red,amber,led,white});
  }
  // Bake part transforms and batch by material for mobile renderers.
  const groups=new Map(),result=new T.Group();
@@ -398,7 +399,7 @@ export function artifact(id){
 }
 export function rigFor(id){
  const obj=artifact(id),camera=new T.OrthographicCamera(-3,3,2,-2,.01,100);
- const direction=new T.Vector3(...({linux:[-8.3,2.15,5.44],pixdol:[2.1,2.5,8],owl:[5.4,3.13,6],chassis:[6.15,3.06,5],gpu:[3,2.1,7.4],arm:[3.1,2.7,8],dance:[1.1,1.8,8],blender:[4.8,5,8],knowledge:[-.8,5.3,8]}[id]||[3.3,2.9,8]));
+ const direction=new T.Vector3(...({radio:[3.9,7.7,9],packing:[3.25,3.79,8],fleet:[4,3.62,7],follow:[3,3,8],sixaxis:[2,2.4,8],notch:[2,1.5,8],graph:[2.2,1.6,8],body:[1,1,8],linux:[-8.3,2.15,5.44],pixdol:[2.1,2.5,8],owl:[5.4,3.13,6],chassis:[6.15,3.06,5],gpu:[3,2.1,7.4],arm:[3.1,2.7,8],dance:[1.1,1.8,8],blender:[4.8,5,8],knowledge:[-.8,5.3,8]}[id]||[3.3,2.9,8]));
  camera.position.copy(direction);camera.lookAt(0,0,0);camera.updateMatrixWorld();
  const bounds=new T.Box3(),v=new T.Vector3();
  for(const child of obj.children){
