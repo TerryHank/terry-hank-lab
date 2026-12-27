@@ -22,6 +22,23 @@
    const ob=new IntersectionObserver(entries=>callback(entries[0].isIntersecting),{rootMargin:margin});
    ob.observe(el);
  }
+ // Standalone exhibits reuse the same chart, drawing board and path editor.
+ if(document.body.hasAttribute('data-case')){
+   if(byId('chartSlider'))trial();
+   if(byId('pixel'))beadBoard();
+   if(byId('track'))bezier();
+   const sync=()=>{
+     en=root.lang==='en';
+     still=root.classList.contains('still');
+     languages.forEach(f=>f());
+     if(still)animationState.forEach(f=>f());
+   };
+   new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['lang','class']});
+   const popup=byId('download-pixels');
+   if(popup)popup.querySelector('.close-btn').onclick=()=>popup.close();
+   sync();
+   return;
+ }
  function motionLabel(){
    root.classList.toggle('still',still);
    const el=$('#motion');

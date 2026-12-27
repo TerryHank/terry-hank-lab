@@ -1,3 +1,4 @@
+import {cases,groups} from '../tools/catalog.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,readdirSync,statSync} from 'node:fs';
@@ -9,7 +10,7 @@ import {runInNewContext} from 'node:vm';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>readFileSync(resolve(root,f),'utf8');
 const readBytes=f=>readFileSync(resolve(root,f));
-const page=read('index.html'), css=read('style.css')+'\n'+read('voyage.css');
+const page=read('index.html'), css=read('style.css')+'\n'+read('voyage.css')+'\n'+read('atlas.css');
 const require=createRequire(import.meta.url);
 const {buildSync}=require('esbuild');
 const links=[...page.matchAll(/\s(?:href|src|srcset|poster)="([^"]+)"/g)].map(m=>m[1]);
@@ -126,7 +127,7 @@ test('Public package contains no private runtime state or camera/microphone hook
   const safe=n=>!/(^|\/)(?:\.env(?:\.|$)|cookies?|credentials?|secret|private|identity|node_modules)(?:\/|\.|$)|\.(?:key|pem|dat|csv|zip|wav|db|blend|log|map)$/i.test(n);
   for(const n of ids)assert.ok(safe(n),n);
   assert.ok(['.env','files/secret.txt','data/cookies.json','source.pem','test.dat'].every(k=>!safe(k)));
-  const all=ids.filter(n=>/^(src|data)\//.test(n)||['index.html','style.css','voyage.css'].includes(n)).map(read).join('\n');
+  const all=ids.filter(n=>/^(src|data)\//.test(n)||['index.html','style.css','voyage.css','atlas.css'].includes(n)||n.startsWith('atlas/')).map(read).join('\n');
   assert.doesNotMatch(all,/getUserMedia|mediaDevices|document\.cookie|sendBeacon\(|\b(?:[c-f]:[\\/]|localhost|127\.0\.0\.1|192\.168\.)|gh[pousr]_[A-Za-z0-9]{32}|github_pat_|GITEE_TOKEN|BEGIN (?:RSA )?PRIVATE KEY/i);
   assert.ok(page.includes('aria-pressed="false"'));
   assert.ok(page.includes('data-en='));
@@ -134,10 +135,10 @@ test('Public package contains no private runtime state or camera/microphone hook
 });
 
 test('Atlas links, story anchors and the reduced-motion reading path are present',()=>{
-  const atlas=page.match(/<dialog id="atlas"[\s\S]*?<\/dialog>/)?.[0]||'';
-  const entries=[...atlas.matchAll(/<a\b[^>]*\bhref="#([^"]+)"/g)].map(m=>m[1]);
-  assert.deepEqual(entries,['about','work','chassis','pixels','lab','code','films','systems','contact','linux']);
-  for(const id of entries)assert.ok(tags.includes(id));
+  assert.ok(links.includes('atlas/index.html'));
+  assert.ok(read('v1/index.html').includes('../atlas/index.html?from=v1'));
+  assert.doesNotMatch(page,/id="star-net"|id="atlas"/);
+  assert.doesNotMatch(read('src/voyage.js'),/drawNet|star-net/);
   assert.ok(page.indexOf('class="greeting"')<page.indexOf('id="work"'));
   assert.ok(links.indexOf('data/cloud.js')>=0&&links.indexOf('data/cloud.js')<links.indexOf('src/voyage.js'));
   assert.match(css,/html\.still \.pin-scene[^{]*\{position:relative/);
@@ -178,7 +179,7 @@ test('The classic homepage resolves locally and keeps its own script and preview
     if(ref.startsWith('#'))assert.ok(classicTags.has(ref.slice(1)),ref);
     else if(!ref.startsWith('https://')){
       const resolved=new URL(ref,doc);
-      assert.ok(resolved.href.startsWith(route.href)&&local(resolved.href.slice(route.href.length)),ref);
+      assert.ok(resolved.href.startsWith(route.href)&&local(resolved.pathname.slice(route.pathname.length)),ref);
     }
   }
   const js=read('v1/src/site.js');
@@ -206,4 +207,73 @@ test('Both editions include an accessible three-stage phone port with a public t
   const cards=[...page.matchAll(/<article class="story(?: flip)?"/g)].length;
   assert.equal(cards,4);
   assert.ok(css.includes('grid-row:1/'+(cards+1)+';'));
+});
+
+test('Every exhibit has a direct, bilingual page with working local links and a demo',()=>{
+  const atlas=read('atlas/index.html'), sitemap=read('sitemap.xml');
+  assert.equal(new Set(cases.map(c=>c.id)).size,19);
+  assert.equal(groups.length,5);
+  assert.ok(atlas.includes('<h1 id="case-title" aria-live="polite">'+cases[0].title[0]+'</h1>'));
+  assert.ok(atlas.includes('id="browse"'));
+  assert.deepEqual([...atlas.matchAll(/data-project="([^"]+)"/g)].map(a=>a[1]),cases.map(c=>c.id));
+  const site=new URL('https://terryhank.github.io/terry-hank-lab/');
+  const validate=(html,name)=>{
+    const doc=new URL('atlas/'+name,site);
+    assert.ok(sitemap.includes(doc.href));
+    const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(ids.length,new Set(ids).size,name+' duplicate id');
+    assert.doesNotMatch(html,/undefined|\\n<|islands\.webp/);
+    for(const m of html.matchAll(/\s(?:src|href|poster)="([^"]+)"/g)){
+      const ref=m[1];
+      if(ref.startsWith('#'))assert.ok(ids.includes(ref.slice(1)),ref);
+      else {
+        const url=new URL(ref,doc);
+        if(url.href.startsWith(site.href)){
+          const file=url.pathname.slice(site.pathname.length);
+          assert.ok(local(file),file);
+          if(url.hash)assert.ok(read(file).includes('id="'+url.hash.slice(1)+'"'),ref);
+        }else assert.ok(['github.com','gitee.com'].includes(url.host),ref);
+      }
+    }
+  };
+  validate(atlas,'index.html');
+  assert.throws(()=>validate(atlas.replace('owl.html','missing.html'),'index.html'),assert.AssertionError);
+  for(const c of cases){
+    const name=c.id+'.html',s=read('atlas/'+name);
+    validate(s,name);
+    assert.ok(s.includes('data-case="'+c.id+'"'));
+    assert.ok(s.includes('id="demo"'));
+    assert.ok(s.includes('data-model="'+c.id+'"'));
+    assert.ok(s.includes('../assets/lib/showroom.js'));
+    assert.equal((s.match(/class="field-note"/g)||[]).length,3);
+    for(const label of [c.title,c.summary,c.role,c.challenge,c.method,c.outcome,c.activity]){
+      assert.ok(label.every(v=>s.includes(v.replaceAll('&','&amp;'))),name+' '+label[0]);
+    }
+    assert.match(s,/<(?:button|input|video|canvas)\b[^>]*\b(?:id="(?:advance|cloud|geometry|lock|pattern|chartSlider|curvePlay)"|controls|type="(?:search|radio|range)"|class="demo-action")/);
+    const cover=readBytes('assets/atlas/'+c.id+'.webp');
+    assert.equal(cover.subarray(8,12).toString(),'WEBP');
+    assert.equal(cover.subarray(12,16).toString(),'VP8X');
+    assert.equal(cover.readUIntLE(24,3)+1,1920);
+    assert.equal(cover.readUIntLE(27,3)+1,1280);
+  }
+});
+test('Each 3D artifact has finite geometry and fits its initial camera',async()=>{
+  const {outputFiles}=buildSync({entryPoints:[resolve(root,'src/artifacts.mjs')],write:false,bundle:true,platform:'node',format:'esm',
+    nodePaths:[resolve(dirname(require.resolve('three')),'../..')]});
+  const api=await import('data:text/javascript;base64,'+Buffer.from(outputFiles[0].text).toString('base64'));
+  assert.throws(()=>api.rigFor('missing'),/Unknown artifact/);
+  for(const item of cases){
+    const {obj,camera}=api.rigFor(item.id);
+    obj.updateMatrixWorld(true);
+    assert.ok(obj.children.length>2&&obj.children.length<25);
+    const v=camera.position.clone();
+    for(const mesh of obj.children){
+      const points=mesh.geometry.attributes.position;
+      assert.ok(points.count>0&&points.array.every(Number.isFinite));
+      for(let i=0;i<points.count;i+=103){
+        v.fromBufferAttribute(points,i).applyMatrix4(mesh.matrixWorld).project(camera);
+        assert.ok(Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))<=1,item.id);
+      }
+    }
+  }
 });

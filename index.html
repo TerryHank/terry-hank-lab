@@ -56,7 +56,7 @@
   </nav>
   <div class="utilities">
     <button id="language" class="lang" aria-label="Switch to English"><span>中</span><em>/</em><span>EN</span></button>
-    <button class="map-open" aria-haspopup="dialog"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 16 10 5l11 5-4 11zM10 5l7 16"/><g fill="currentColor"><circle cx="4" cy="16" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="21" cy="10" r="2"/><circle cx="17" cy="21" r="2"/></g></svg><span data-en="Index">作品地图</span></button>
+    <a class="map-open" href="atlas/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 5 6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15" stroke-linejoin="round"/></svg><span data-en="Atlas">作品地图</span></a>
     <button class="menutoggle" aria-label="打开菜单" data-aria="Toggle menu" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
   </div>
  </div>
@@ -386,27 +386,6 @@
   <div class="end"><span>© 2026 TERRY HANK</span><a href="#home" data-en="Back to top">回到顶部</a></div>
  </div>
 </footer>
-<dialog id="atlas" aria-labelledby="atlas-title">
- <div class="galaxy">
-  <div class="modal-strip"><div><p class="section-cap"><i></i>PROJECT ATLAS</p><h2 id="atlas-title" data-en="Pick a destination">作品地图</h2></div><button class="close-btn" aria-label="关闭地图" data-aria="Close index"><svg><use href="#cross"/></svg></button></div>
-  <div class="chart-world">
-    <canvas id="star-net" aria-hidden="true"></canvas>
-    <nav class="destinations" aria-label="选择章节" data-aria="Explore chapters">
-      <a href="#about" style="--x:18%;--y:29%"><b data-en="My story">我的故事</b><small>THE BEGINNING</small></a>
-      <a href="#work" style="--x:47%;--y:15%"><b data-en="Robot vision">机器人视觉</b><small>RGB-D / SLAM</small></a>
-      <a href="#chassis" style="--x:76%;--y:25%"><b data-en="Diagnostics">底盘诊断</b><small>ACKERMANN</small></a>
-      <a href="#pixels" style="--x:31%;--y:50%"><b data-en="Integration">软硬件联调</b><small>PIXDOL</small></a>
-      <a href="#lab" style="--x:61%;--y:47%"><b data-en="Path planning">路径规划</b><small>BÉZIER</small></a>
-      <a href="#code" style="--x:14%;--y:78%"><b data-en="Open source">开源工具</b><small>OPEN SOURCE</small></a>
-      <a href="#films" style="--x:47%;--y:76%"><b data-en="Short films">影像手记</b><small>FILMS</small></a>
-      <a href="#systems" style="--x:82%;--y:64%"><b data-en="Deployment">协同部署</b><small>SYSTEMS</small></a>
-      <a href="#contact" style="--x:73%;--y:87%"><b data-en="Contact">和我交流</b><small>CONTACT</small></a>
-      <a href="#linux" style="--x:87%;--y:44%"><b data-en="Linux port">系统移植</b><small>K30 / LINUX</small></a>
-    </nav>
-  </div>
-  <div class="map-foot"><span>TERRY HANK</span><span data-en="Choose a node to visit a chapter">点选星图上的位置，跳到对应章节</span></div>
- </div>
-</dialog>
 <dialog id="film-modal" aria-labelledby="film-title">
  <div class="cinema">
   <div class="modal-strip"><strong id="film-title"></strong><button class="close-btn" type="button" aria-label="关闭视频" data-aria="Close video"><svg><use href="#cross"/></svg></button></div>

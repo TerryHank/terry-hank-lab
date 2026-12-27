@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>让手机直接启动 Linux · 蒙泰瑞 Terry Hank</title>
+<meta name="description" content="没有现成刷机包，我从 Redmi K30 至尊纪念版的原厂 ROM 开始。">
+<meta name="theme-color" content="#071422">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="让手机直接启动 Linux · Terry Hank">
+<meta property="og:description" content="没有现成刷机包，我从 Redmi K30 至尊纪念版的原厂 ROM 开始。">
+<meta property="og:image" content="https://terryhank.github.io/terry-hank-lab/assets/atlas/linux.webp">
+<link rel="canonical" href="https://terryhank.github.io/terry-hank-lab/atlas/linux.html">
+<link rel="icon" href="../assets/art/th.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../atlas.css">
+<script>document.documentElement.className='js'</script>
+<script defer src="../src/atlas.js"></script>
+<script defer src="../assets/lib/showroom.js"></script>
+</head>
+<body class="atlas-site detail" data-case="linux">
+<a class="skip" href="#demo"><span  data-en="Skip to demo">跳到演示</span></a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="logo" viewBox="0 0 84 39"><path fill="currentColor" d="M0 2H43L37 12H25V37H14V12H0ZM44 2H55V15H64V2H75V37H64V24H55V37H44Z"/><circle cx="80.5" cy="33.5" r="3.5" fill="#ff571d"/></symbol>
+  <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1a11.2 11.2 0 0 0-3.54 21.82c.56.1.76-.24.76-.54v-2.08c-3.12.67-3.78-1.32-3.78-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.02-.7.08-.68.08-.68 1.12.08 1.72 1.16 1.72 1.16 1 1.71 2.62 1.21 3.26.92.1-.72.39-1.22.71-1.5-2.49-.29-5.1-1.25-5.1-5.55 0-1.23.43-2.23 1.15-3.03-.12-.29-.5-1.42.11-2.98 0 0 .94-.3 3.08 1.16a10.75 10.75 0 0 1 5.6 0c2.14-1.46 3.08-1.16 3.08-1.16.61 1.56.23 2.69.11 2.98.72.8 1.15 1.8 1.15 3.03 0 4.31-2.62 5.26-5.12 5.54.4.35.76 1.04.76 2.09v3.05c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 1Z"/></symbol>
+  <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7A1.1 1.1 0 0 1 7.7 4L20 11.1a1.1 1.1 0 0 1 0 1.8L7.7 20A1.1 1.1 0 0 1 6 19.3Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+  <symbol id="target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="4"/></g></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path stroke="currentColor" fill="none" stroke-width="1.8" d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="rotate" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M8 6.6a10 5.2 0 1 0 8 0M12 3v12m-3-3 3 3 3-3"/></g></symbol>
+ </defs>
+</svg>
+<header class="a-nav"><div class="bound">
+    <a class="identity" href="../index.html" data-home aria-label="Terry Hank"><svg aria-hidden="true"><use href="#logo"/></svg><span>Terry Hank</span></a>
+    <a class="back" href="index.html" data-index><span aria-hidden="true">←</span><span  data-en="Project atlas">作品地图</span></a>
+    <div class="utilities"><a class="contact-short" data-home href="../index.html#contact"><span  data-en="Contact">联系我</span> ↗</a>
+      <button class="lang" id="language" aria-label="Switch to English"><span>中</span><em>/</em><span>EN</span></button>
+      <a class="back" href="../index.html" data-home><span aria-hidden="true">←</span><span  data-en="Home">主页</span></a>
+    </div>
+  </div></header>
+<main>
+<article class="bound project" data-kind="hardware">
+      <header class="case-top">
+        <div class="case-heading">
+          <div class="kicker"><i></i>02 / <span  data-en="Embedded">嵌入式</span> <em>·</em> ARM64 · LINUX</div>
+          <h1  data-en="Booting a phone into Linux">让手机直接启动 Linux</h1><p  data-en="With no ready-made image for my Redmi K30 Ultra, I started from its stock ROM.">没有现成刷机包，我从 Redmi K30 至尊纪念版的原厂 ROM 开始。</p>
+          <div class="links"><a class="try-it" href="#demo"><span  data-en="Try the demo">体验演示</span> ↓</a><a class="source" target="_blank" rel="noopener noreferrer" href="https://github.com/TerryHank/nethunter-pro-skills"><svg aria-hidden="true"><use href="#git"/></svg><span  data-en="Porting toolkit">移植工具集</span> ↗</a></div>
+        </div>
+        <div id="viewer" class="cover">
+          <div class="orbit-bed" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div id="lens" data-model="linux" tabindex="0" role="group" aria-label="三维概念模型，拖动或方向键旋转" data-aria="Concept model. Drag or use arrow keys to orbit.">
+            <img src="../assets/atlas/linux.webp" alt="" fetchpriority="high" width="1920" height="1280" id="beauty">
+          </div>
+          <div class="toolrack"><button id="larger" class="circle" aria-label="放大" data-aria="Zoom in">+</button><button id="smaller" class="circle" aria-label="缩小" data-aria="Zoom out">−</button><button id="reset" class="circle" aria-label="恢复初始视角" data-aria="Reset view">⟲</button></div>
+          <div class="orbit-hint"><svg aria-hidden="true"><use href="#rotate"/></svg><span id="cue"></span></div>
+        </div>
+      </header>
+      <div id="demo" class="experience">
+        <div class="interactive"><div class="kicker"><i></i><span  data-en="Interactive">互动演示</span></div><h2  data-en="Explore three stages of the port">切换图层，看移植的三个阶段</h2><div class="work-media port-demo">
+        <div class="instrument-top"><span class="mono">K30 ULTRA<span class="sep">/</span>ARM64</span><span class="smallcap" data-en="Illustration">移植过程示意</span></div>
+        <div class="port-body">
+          <div class="port-stage" aria-hidden="true">
+            <div class="handset">
+              <div class="shell-plane">
+                <div class="camera-plate"></div>
+                <div class="power-cell"><span>ROM</span></div>
+                <i></i>
+              </div>
+              <div class="board-plane">
+                <svg viewBox="0 0 140 300" fill="none" stroke="currentColor" stroke-width="1.1">
+                  <path d="M17 8V45L48 76V105 M25 8V42L54 71V105 M34 8V38L60 64V105 M42 8V34L66 58V105 M98 105V84L122 60V39 M92 105V80L115 57V39 M86 105V76L108 54V39 M80 105V72L101 51V39 M38 111H25L14 100V78 M38 118H21L8 105V90 M38 126H16L6 116 M38 134H7 M102 111H117L131 97 M102 119H119L132 106 M102 126H122L132 118 M102 134H132 M102 142H129 M38 144H21L9 156V209 M38 151H25L16 161V209 M38 158H29L23 166V209 M102 150H119L133 164V196 M102 157H116L126 167V198 M100 166H110L118 173V194"/>
+                  <path d="M45 169V205L75 235V279 M52 169V202L82 232V279 M59 169V199L89 229V279 M66 169V197L96 226V279 M73 169V194L103 223V279 M80 169V191L110 220V279 M87 169V188L117 217V279"/>
+                  <path d="M18 239H41V262H18z M18 219H40V230H18z M18 270H61V284H18z M70 15H119V32H70z" fill="#172c3a"/>
+                  <circle cx="70" cy="137" r="47" stroke-dasharray="1 6" stroke-width="3"/>
+                </svg>
+                <b>ARM64</b>
+              </div>
+              <div class="glass-plane">
+                <div class="phone-face">
+                  <div class="phone-bar"><i></i><i></i><i></i></div>
+                  <span>Linux</span><small>PHOSH</small>
+                  <div class="phone-sun"></div><i class="ridge-back"></i><i class="ridge-front"></i>
+                  <div class="phone-prompt">&gt;_</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <fieldset class="port-steps">
+            <legend class="port-legend" data-en="View each stage">切换移植阶段</legend>
+            <label><input type="radio" name="port" value="rom"><span><small>01 / ROM</small><b data-en="Firmware analysis">原厂 ROM 逆向</b></span></label>
+            <label><input type="radio" name="port" value="kernel"><span><small>02 / KERNEL</small><b data-en="Driver support">内核与驱动适配</b></span></label>
+            <label><input type="radio" name="port" value="boot" checked><span><small>03 / BOOT</small><b data-en="Device tests">实机启动验证</b></span></label>
+          </fieldset>
+        </div>
+        <div class="port-notes" aria-live="polite">
+          <p data-en="Compared the base device tree with its overlay to identify the phone’s hardware.">对照基础设备树和机型叠加层，核实这台手机的硬件配置。</p>
+          <p data-en="Checked kernel module versions and dependencies before building the boot image.">核对内核模块的版本和依赖关系，再打包启动镜像。</p>
+          <p data-en="Verified on the phone · Linux 7.3.1 / Phosh in Chinese / 64 GiB root filesystem">实机验证 · Linux 7.3.1 内核、Phosh 中文桌面、64 GiB 根文件系统。</p>
+        </div>
+      </div></div>
+        <div class="notes"><div class="note-role"><h2  data-en="Firmware analysis and Linux porting">原厂 ROM 逆向与系统移植</h2></div>
+        <div class="field-note"><span>01</span><div><h3  data-en="The challenge">问题</h3><p  data-en="I wanted the power button to take me straight to a Linux desktop. With no suitable NetHunter Pro image, I first had to understand the board and its peripherals.">我想让这台手机按下电源键就进入 Linux 桌面。当时找不到适用于它的 NetHunter Pro 刷机包，先得弄清这块主板怎样启动、外设依赖哪些固件。</p></div></div>
+        <div class="field-note"><span>02</span><div><h3  data-en="My approach">我的做法</h3><p  data-en="I manually analyzed the stock boot image and matched device tree entries and overlays to drivers and firmware. Building on community work, I compiled the ARM64 kernel and packaged the boot image myself.">我手动逆向分析原厂启动镜像，对照设备树及机型叠加层梳理驱动和固件。参考社区的机型适配代码，我独立完成 ARM64 内核编译和启动镜像制作。</p></div></div>
+        <div class="field-note"><span>03</span><div><h3  data-en="Results">结果与验证</h3><p  data-en="The phone booted into Phosh in Chinese on Linux 7.3.1 with a 64 GiB root filesystem. I verified touch, speaker output and Bluetooth audio on the device. The layered view is an illustration.">实机正常开机进入 Phosh 中文桌面，运行 Linux 7.3.1，根文件系统为 64 GiB。触控、扬声器和蓝牙音频均通过了实机验证。下方展示的是移植过程示意。</p></div></div>
+        </div>
+      </div>
+      <nav class="more-cases"><a class="back" href="index.html#p-linux" data-index><span aria-hidden="true">←</span><span  data-en="Back to the atlas">返回作品地图</span></a><a href="pixdol.html" data-next><span  data-en="Next in category">同类下一件</span><b><span  data-en="From phone to bead board">从手机到拼豆板</span> ↗</b></a></nav>
+    </article>
+</main>
+<footer class="a-end bound"><a class="identity" href="../index.html" data-home aria-label="Terry Hank"><svg aria-hidden="true"><use href="#logo"/></svg><span>Terry Hank</span></a><small><span  data-en="3D models illustrate the projects. Each case identifies measured and simulated results.">三维模型为作品示意，实测与模拟在各案例中标明。</span></small><a href="../index.html#contact" data-home><span  data-en="Get in touch">联系我</span> ↗</a></footer>
+</body>
+</html>

@@ -1,2 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://terryhank.github.io/terry-hank-lab/</loc></url><url><loc>https://terryhank.github.io/terry-hank-lab/v1/</loc></url></urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://terryhank.github.io/terry-hank-lab/</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/v1/</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/index.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/owl.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/linux.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/gpu.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/dance.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/chassis.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/pixdol.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/blender.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/mineru.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/nyx.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/curve.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/everything.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/avatar.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/arm.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/lora.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/knowledge.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/optics.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/portrait.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/receipts.html</loc></url>
+  <url><loc>https://terryhank.github.io/terry-hank-lab/atlas/retry.html</loc></url>
+</urlset>

@@ -666,3 +666,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){.handset,.handset>div,.port-steps span{transition:none}}
 @container (width < 365px){.port-demo .smallcap{font-size:.71rem}.port-steps span{padding:1.7cqw}.port-steps b{font-size:clamp(.75rem,3.86cqw,.86rem)}.port-steps small{font-size:.625rem}}
 @media print{.port-steps input{display:none}}
+.utilities .classic-map{display:inline-flex;align-items:center;gap:.4rem;background:#f7f2e8;color:#101219;white-space:nowrap;padding:0 1rem;height:40px;border-radius:24px}
+.utilities .classic-map:hover{background:#ffc7a4}
+@media(max-width:1210px){.utilities .classic-map+.gh{display:none}}
+@media(max-width:540px){.utilities .classic-map{padding-inline:.68rem;height:34px;font-size:.84rem}}

@@ -18,12 +18,18 @@
 ## 可以试什么
 
 - 滚动进入山谷，看地形上的光点聚成一台视觉装置。把镜头拆开，再打开实时 3D 查看内部结构。视觉装置采用同一份原创几何，分别用于点云采样、离线渲染和按需加载的 Three.js 查看器。
-- 点击「作品地图」直达十处内容。电脑横屏可以边读项目经历边操作右侧演示，窄屏按项目依次排列。点击「暂停动效」可改为静态阅读，页面也会识别系统的减少动态效果偏好。
+- [打开作品地图](https://terryhank.github.io/terry-hank-lab/atlas/index.html)，查看五个领域的 19 个独立案例。拖动展品可以旋转，双击复位。拖动下方刻度或按左右键切换作品，聚焦模型时方向键改变视角。点「总览」查看完整目录。点击「暂停动效」可改为静态阅读，页面也会识别系统的减少动态效果偏好。
 - 扫描一间虚拟房间，切换三维点云和俯视栅格。演示用算法生成的场景解释 [OWL RGB-D](https://github.com/TerryHank/owl-rgbd-semantic-slam) 的建图思路。
 - 对照 [阿克曼底盘实测记录](https://github.com/TerryHank/omnifleet-121-ackermann/releases/tag/121-wheel-speed-test-2026-11-15) 的速度指令和反馈。图表只保留相对时间与速度绝对值，指令在采样点之间采用前值保持。
 - 在 [PixDol](https://github.com/TerryHank/PixelDoodle/releases/tag/pixdol-v2.1.0-bear) 的网页画板中画图，保存 PNG。调整贝塞尔曲线，观察小车航向的变化。
 - [手机 Linux 移植](https://terryhank.github.io/terry-hank-lab/#linux) 记录了我从原厂 ROM 手动分析 Redmi K30 至尊纪念版的启动镜像、对照设备树整理驱动依赖，再结合社区代码编译内核并验证实机启动的过程。三维分层图是示意，另附[我整理的移植工具集](https://github.com/TerryHank/nethunter-pro-skills)。
 - 在「多设备协同部署」里，了解远程转码任务如何应对断线、跨设备知识库怎样组织工程资料，以及如何评估板端视觉优化。设备点云为概念示意，网页不会连接真实硬件。
+
+## 作品地图
+
+[三维建图](https://terryhank.github.io/terry-hank-lab/atlas/owl.html) · [手机移植](https://terryhank.github.io/terry-hank-lab/atlas/linux.html) · [远程 GPU](https://terryhank.github.io/terry-hank-lab/atlas/gpu.html) · [乐舞胡旋](https://terryhank.github.io/terry-hank-lab/atlas/dance.html) · [重试实验](https://terryhank.github.io/terry-hank-lab/atlas/retry.html)
+
+每个案例都可以单独转发，含项目背景、我的工作、结果和一个可操作的演示或短片。三维展品是按项目主题设计的概念模型。没有 WebGL 2 的浏览器仍可通过高清渲染图和分类目录访问案例。
 
 ## 本地运行
 
@@ -46,10 +52,23 @@ npm test
 ```
 
 - `index.html`、`style.css` 与 `voyage.css` 包含页面结构、双语文本和响应式布局。开场的山谷和结尾的工作室使用 AI 生成的场景插画，人物与机器人是故事中的形象。
-- `src/voyage.js` 驱动山谷、光学扫描、项目转场和星图导航。`npm run build` 会执行 `tools/sample.mjs`，从可见模型表面取 15,360 个点写入 `data/cloud.js`。手机使用隔点采样，减少绘制负担。
+- `src/voyage.js` 驱动山谷、光学扫描和项目转场。`npm run build` 会执行 `tools/sample.mjs`，从可见模型表面取 15,360 个点写入 `data/cloud.js`。手机使用隔点采样，减少绘制负担。
 - `src/instrument.mjs` 为原创机械结构与光学镜头，`src/viewer.mjs` 生成摄影棚灯光和实时视图。预渲染帧单独保存在 `assets/art/frames/`。
 - `src/scan.js` 与 `src/machines.js` 生成房间扫描和设备点云。前者只做原理演示，后者使用程序构造的尺寸和材质。
 - `src/site.js` 处理其余交互，`data/observations.js` 包含小车测试的精简数据。
 - `assets/media/` 是网页短片、封面和英文字幕。短片含原创三维动画、AI 配乐，以及两场带有合成讲解的软件实验。
 
 网站不需要登录或云密钥，不收集相机、麦克风或访客联系方式。语言和动效偏好仅保存在浏览器本地。开源库与字体许可见 [licenses](licenses/)。
+
+## 维护作品集
+
+编辑 `tools/catalog.mjs` 的中英内容，运行 `npm run build`，由 `tools/atlas.mjs` 生成 `atlas/` 下的目录、案例和站点地图。交互代码在 `src/atlas.js` 与 `src/showroom.mjs` 中。两版主页共用这个目录，历史标签内容保持不变。
+
+展品几何在 `src/artifacts.mjs` 中。更新几何后，可用 Blender 5.2 重新渲染。以下命令在仓库根目录运行，输出目录请单独建立在仓库外。
+
+```sh
+node tools/studio.mjs ../render-work
+blender --factory-startup -b --python-exit-code 1 -P tools/stills.py -- ../render-work 1920 32
+```
+
+核对预览后，将带 `-1920.webp` 后缀的成图按项目编号存为 `assets/atlas/<id>.webp`。日常构建直接使用随仓库提供的图片，不依赖 Blender。

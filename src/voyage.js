@@ -244,7 +244,6 @@
  dock.className='dock';
  const reelShape=window.matchMedia('(min-width: 981px) and (min-height: 620px)');
  let pinned=false,frame=0;
- const jump=all('.map-open');
  function relocate(){
    const enabled=reelShape.matches&&!stop();
    if(enabled!==pinned){
@@ -291,61 +290,7 @@
  new MutationObserver(relocate).observe(root,{attributes:true,attributeFilter:['class','lang']});
  relocate();
 
- // Draw a star atlas over semantic links. Every visible destination is keyboard accessible.
- const atlas=$('#atlas'),net=$('#star-net'),skyCtx=net.getContext('2d');
- const nodes=all('.destinations a'),edges=[[0,1],[0,3],[1,2],[1,4],[2,4],[2,7],[3,4],[3,5],[3,6],[4,6],[4,7],[5,6],[6,8],[6,7],[7,8],[2,9],[4,9],[7,9]];
- const dots=Array.from({length:57},()=>[random()*tau,random(),random(),random()*1.5+.4]);
- const stars=Array.from({length:213},()=>[random(),random(),random()+.25]);
- let network=0,chosen=-1,centres=[],width=1,height=1,stamp=0;
- function mapWidth(){
-   if(!atlas.open)return;
-   const box=net.getBoundingClientRect();width=box.width;height=box.height;
-   net.width=width*ratio;net.height=height*ratio;
-   skyCtx.setTransform(ratio,0,0,ratio,0,0);
-   centres=nodes.map((a)=>{
-     const r=a.getBoundingClientRect();
-     return [r.x-box.left+r.width/2,r.y-box.top+9];
-   });
-   drawNet(performance.now());
- }
- function drawNet(t){
-   cancelAnimationFrame(network);network=0;
-   if(!atlas.open||document.hidden)return;
-   if(!stop()&&t-stamp<32){network=requestAnimationFrame(drawNet);return}
-   stamp=t;
-   const time=stop()?0:t*.0004;
-   skyCtx.clearRect(0,0,width,height);
-   for(const [x,y,r] of stars){
-     skyCtx.fillStyle='#8bc0ff99';skyCtx.fillRect(x*width,y*height,r,r);
-   }
-   for(const [i,j] of edges){
-     const high=chosen===i||chosen===j;
-     skyCtx.strokeStyle=high?'#ffa271':'#638ee47f';skyCtx.lineWidth=high?1.5:.95;
-     skyCtx.beginPath();skyCtx.moveTo(...centres[i]);skyCtx.lineTo(...centres[j]);skyCtx.stroke();
-     const tt=(time*.65+i*.29+j*.518)%1;
-     skyCtx.fillStyle=high?'#ffd4ab':'#aacdff';
-     skyCtx.fillRect(lerp(centres[i][0],centres[j][0],tt)-1.5,lerp(centres[i][1],centres[j][1],tt)-1.5,3,3);
-   }
-   for(const [i,[cx,cy]] of centres.entries()){
-     for(let k=0;k<dots.length;k++){
-       const [a,range,vel,size]=dots[(k*7+i*3)%dots.length];
-       const rad=range*Math.min(width*.144,height*.233)*(chosen===i?1.19:.86);
-       const theta=a+time*vel*.36+i*6.21,x=cx+Math.cos(theta)*rad,y=cy+Math.sin(theta)*rad*.82;
-       skyCtx.beginPath();skyCtx.moveTo(cx,cy);skyCtx.lineTo(x,y);skyCtx.strokeStyle=chosen===i?'#ff814967':'#5580ce54';skyCtx.lineWidth=.7;skyCtx.stroke();
-       skyCtx.fillStyle=chosen===i?'#ffcdad':k%3===0?'#9de3ff':'#739efa';
-       skyCtx.fillRect(x-size/2,y-size/2,size,size);
-     }
-   }
-   if(!stop())network=requestAnimationFrame(drawNet);
- }
- jump.forEach(b=>b.onclick=()=>{chosen=-1;atlas.showModal();mapWidth()});
- for(const [i,node] of nodes.entries()){
-   const focus=()=>{chosen=i;drawNet(performance.now())};
-   node.addEventListener('pointerenter',focus);node.addEventListener('focus',focus);
-   node.addEventListener('pointerleave',()=>{chosen=-1;drawNet(performance.now())});
-   node.addEventListener('click',()=>{atlas.close()});
- }
- for(const el of all('.nav a,.destinations a,a[href="#about"],a[href="#work"],a[href="#home"]')){
+ for(const el of all('.nav a,a[href="#about"],a[href="#work"],a[href="#home"]')){
    el.addEventListener('click',e=>{
      const node=$(el.hash);if(!node||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
      e.preventDefault();
@@ -355,7 +300,4 @@
      window.scrollTo({top:Math.max(0,y),behavior:stop()?'instant':'smooth'});
    });
  }
- atlas.addEventListener('close',()=>{cancelAnimationFrame(network);network=0});
- window.addEventListener('resize',mapWidth);
- document.addEventListener('visibilitychange',mapWidth);
 })();
