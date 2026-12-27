@@ -17,3 +17,4 @@ const result=await build({
 // Shader text is embedded as template strings. Keep the generated file LF-clean.
 const output=result.outputFiles[0];
 await writeFile(output.path,output.text.replace(/[ \t]+$/gm,''),'utf8');
+await import('./sample.mjs');

@@ -4,24 +4,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>蒙泰瑞 Terry Hank — 机器人视觉与 AI 工具</title>
-  <meta name="description" content="蒙泰瑞的个人作品站。动手拆开一台三维视觉装置，体验机器人建图、查看实车速度曲线，了解我的 AI 与软硬件项目。">
-  <meta name="theme-color" content="#101113">
+  <meta name="description" content="蒙泰瑞的个人作品站。从智能搬运队到机器人视觉与 AI 工具开发，跟随蒙泰瑞的经历，探索能亲手操作的机器人与软件项目。">
+  <meta name="theme-color" content="#061524">
   <meta name="referrer" content="no-referrer">
   <meta property="og:type" content="website">
   <meta property="og:title" content="蒙泰瑞 · Terry Hank">
-  <meta property="og:description" content="机器人、计算机视觉与 AI 工具开发。看得见，也能动手试的工程作品。">
+  <meta property="og:description" content="从智能搬运队到机器人视觉与 AI 工具开发。一段可以亲手探索的工程旅程。">
   <meta property="og:image" content="https://terryhank.github.io/terry-hank-lab/assets/art/social.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/art/th.svg" type="image/svg+xml">
   <link rel="canonical" href="https://terryhank.github.io/terry-hank-lab/">
-  <link rel="preload" as="font" type="font/woff2" href="assets/type/display.woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/art/vision-cover.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="assets/type/italic.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/type/text.woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="voyage.css">
   <script>document.documentElement.className='js'</script>
   <script src="data/observations.js" defer></script>
+  <script src="data/cloud.js" defer></script>
   <script src="src/site.js" defer></script>
+  <script src="src/voyage.js" defer></script>
   <script src="src/scan.js" defer></script>
   <script src="src/machines.js" defer></script>
 </head>
@@ -42,43 +45,66 @@
  </defs>
 </svg>
 <header id="masthead">
-  <div class="frame bar">
-    <a class="brand" href="#home" aria-label="Terry Hank"><svg><use href="#logo"/></svg></a>
-    <nav class="nav" id="navigation" aria-label="主导航" data-aria="Navigation">
-      <a href="#work" data-en="Work">精选项目</a>
-      <a href="#lab" data-en="Playground">交互实验</a>
-      <a href="#films" data-en="Films">影像</a>
-      <a href="#about" data-en="About">关于我</a>
-    </nav>
-    <div class="utilities">
-      <button id="language" class="lang" aria-label="Switch to English"><span>中</span><em>/</em><span>EN</span></button>
-      <a class="gh" href="https://github.com/TerryHank" target="_blank" rel="noopener noreferrer"><svg><use href="#git"/></svg>GitHub</a>
-      <button class="menutoggle" aria-label="打开菜单" data-aria="Toggle menu" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
-    </div>
+ <div class="frame bar">
+  <a class="brand" href="#home" aria-label="Terry Hank"><svg><use href="#logo"/></svg><span>蒙泰瑞</span></a>
+  <nav class="nav" id="navigation" aria-label="主导航" data-aria="Navigation">
+    <a href="#about" data-en="My story">我的故事</a>
+    <a href="#work" data-en="Work">项目</a>
+    <a href="#lab" data-en="Playground">实验室</a>
+    <a href="#films" data-en="Films">影像</a>
+    <a href="#contact" data-en="Contact">联系</a>
+  </nav>
+  <div class="utilities">
+    <button id="language" class="lang" aria-label="Switch to English"><span>中</span><em>/</em><span>EN</span></button>
+    <button class="map-open" aria-haspopup="dialog"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 16 10 5l11 5-4 11zM10 5l7 16"/><g fill="currentColor"><circle cx="4" cy="16" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="21" cy="10" r="2"/><circle cx="17" cy="21" r="2"/></g></svg><span data-en="Index">作品地图</span></button>
+    <button class="menutoggle" aria-label="打开菜单" data-aria="Toggle menu" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
   </div>
+ </div>
+ <div class="travel-progress"></div>
 </header>
 <main>
-<section id="home" class="hero">
-  <div class="hero-noise"></div>
-  <div class="frame intro">
-    <div class="hero-copy">
-      <div class="id-line"><i></i><b data-en="TAIRUI MENG">蒙泰瑞</b><span data-en="蒙泰瑞">TAIRUI MENG</span></div>
-      <h1 aria-label="Terry Hank"><span>TERRY</span><span>HANK<em>.</em></span></h1>
-      <div class="statement"><h2 data-en="Robotics, computer vision &amp; AI tools">机器人视觉与 AI 工具开发</h2>
-        <p data-en="I build systems that see, move, and know when a job is done.">我把镜头看到的，变成机器能执行的动作。</p>
-      </div>
-      <div class="hero-actions">
-        <a class="solid" href="#work"><svg><use href="#cube"/></svg><span data-en="Explore projects">探索作品</span></a>
-        <button class="watch" data-film="0"><span class="play-ring"><svg><use href="#play"/></svg></span><span data-en="Watch 30s">看 30 秒短片</span></button>
+<section id="home" class="passage">
+ <div class="pin-scene">
+  <div class="dawn" aria-hidden="true">
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="assets/art/terrain-small.webp"><img src="assets/art/terrain.webp" alt="" fetchpriority="high" width="1837" height="856"></picture>
+    <div class="twilight"></div>
+  </div>
+  <canvas id="flight" aria-hidden="true"></canvas>
+  <div class="frame first-meeting">
+    <div class="welcome">
+      <p class="greeting"><i></i><span data-en="Hi, I’m Tairui Meng.">你好，我是蒙泰瑞。</span></p>
+      <h1 aria-label="Terry Hank"><span>Terry</span> <em>Hank</em></h1>
+      <p class="voice" data-en="I build robots and AI tools in Guangzhou. I led a team building a cargo robot. Today I teach robots to navigate and AI to operate real devices.">我在广州做机器人视觉和 AI 工具。大学时，我带队造搬运机器人。现在，我教小车认路，也让 AI 学会操作设备。</p>
+      <div class="entry-actions">
+       <a href="#about" class="follow"><span data-en="My story">认识我</span><svg viewBox="0 0 25 25" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12.5" cy="12.5" r="9.6"/><path d="m16 8-2 6-6 2 2-6z"/></svg></a>
+       <button class="watch" data-film="0"><span class="play-ring"><svg><use href="#play"/></svg></span><span data-en="30-second reel">30 秒个人短片</span></button>
       </div>
     </div>
-    <div class="hero-visual" id="portrait">
+  </div>
+  <div class="wayfinder frame">
+    <a href="#about" class="start-caption"><i></i><span data-en="Scroll to travel">向下滚动，开始旅程</span></a>
+    <button id="motion" aria-label="暂停动效" data-aria="Pause motion" aria-pressed="false"><svg><use href="#pause"/></svg><span data-en="Pause motion">暂停动效</span></button>
+  </div>
+  <div class="flight-copy" aria-hidden="true">
+    <span data-en="IT STARTED ON THE COMPETITION FLOOR">从一场机器人比赛说起</span>
+    <strong data-en="How does a robot see?">机器，怎么看见世界？</strong>
+  </div>
+  <div class="hero" id="origin">
+    <div class="frame intro">
+     <div class="beginning">
+      <div class="section-cap"><i></i><span data-en="MY STORY · 2022 — 2024">我的故事 · 2022 — 2024</span></div>
+      <h2 data-en="First, a robot had to find its way.">我从一台搬运机器人开始。</h2>
+      <p data-en="At Xiamen University Tan Kah Kee College I led a robotics team for three years. To lift one box, the camera, chassis and arm had to agree on its location.">我在厦门大学嘉庚学院读物联网工程，带了三年智能搬运队。要让机器人抓起一件货物，得先让相机、底盘和机械臂对同一个位置达成共识。</p>
+      <p data-en="That got me into vision. When code says “success”, I still check what the robot did.">这让我迷上了机器视觉。直到今天，程序显示“成功”，我还是会多看一眼，机器到底做了什么。</p>
+      <a href="#work" class="origin-next"><svg><use href="#cube"/></svg><span data-en="Explore my work">看看我做过什么</span></a>
+     </div>
+     <div class="hero-visual" id="portrait">
       <div class="orbit" aria-hidden="true">
         <div class="sun"></div><div class="reticle"></div>
         <div class="sight sight-a"></div><div class="sight sight-b"></div>
       </div>
       <div class="dome" id="dome" role="group" tabindex="0" aria-label="三维视觉装置。左右方向键转动，空格键拆解，按 Home 键回正。" data-aria="3D sensor. Arrow keys to turn, space to separate, Home to reset.">
-        <img src="assets/art/vision-cover.webp" alt="为蒙泰瑞设计的三维视觉装置，白色机械外壳、橙色关节和光学镜头" data-alt="An original white and orange vision module with a mechanical neck and an optical lens" width="1536" height="1536" id="hero-poster" draggable="false" fetchpriority="high">
+        <img src="assets/art/vision-cover.webp" alt="为蒙泰瑞设计的三维视觉装置，白色机械外壳、橙色关节和光学镜头" data-alt="An original white and orange vision module with a mechanical neck and an optical lens" width="1536" height="1536" id="hero-poster" draggable="false" fetchpriority="low">
         <canvas id="turntable" aria-hidden="true"></canvas>
       </div>
       <div class="viz-caption" aria-hidden="true"><div class="crosshair"></div><b>TH<span> / </span>VISION</b><span id="azimuth">YAW &nbsp; 0.0°</span></div>
@@ -88,18 +114,18 @@
       </div>
       <span class="drag-hint" data-en="Drag to rotate">拖动旋转</span>
     </div>
-    <div class="hero-bottom">
-      <div class="scroll-note"><i></i><span data-en="Scroll to explore">向下探索</span></div>
-      <button id="motion" aria-label="暂停动效" data-aria="Pause motion" aria-pressed="false"><svg><use href="#pause"/></svg><span data-en="Pause motion">暂停动效</span></button>
     </div>
   </div>
+ </div>
+ <div class="anchor-target" id="about"></div>
 </section>
 <section class="project-area" id="work">
   <div class="frame">
-    <div class="section-top"><p class="section-cap"><i></i>SELECTED WORK</p><h2 data-en="Inside the projects">工程现场</h2></div>
-    <article class="story">
+    <div class="section-top"><p class="section-cap"><i></i>SELECTED WORK</p><h2 data-en="From perception to motion">从看见，到行动</h2></div>
+    <div class="reel" id="exhibits">
+    <article class="story" id="perception">
       <div class="story-content">
-        <div class="kind" data-en="Robot perception">机器人感知</div>
+        <div class="kind" data-en="Perception · OWL">感知 · OWL</div>
         <h3 data-en="A room, seen twice">小车眼里的房间</h3>
         <p data-en="In my OWL project, a robot builds two maps from the same RGB-D keyframes. A floor grid shows where the robot can travel, while a 3D point cloud preserves the shape of the room.">在 OWL 项目里，我让小车用同一批 RGB-D 关键帧生成两张地图。看俯视栅格，知道哪里能走。换到三维点云，就能看清障碍物的形状。</p>
         <p data-en="I made a virtual room for this demo. Switch views and scrub the scan. Watch what appears behind the furniture as the sensor moves.">拖动时间轴，切换视角。看看小车在虚拟房间里转动时，家具背后的区域是怎样一点点显现的。</p>
@@ -128,9 +154,9 @@
         <p class="note" data-en="A visual explanation with synthetic geometry. No real room scans.">原理演示，使用虚拟场景。页面不采集相机画面。</p>
       </div>
     </article>
-    <article class="story flip">
+    <article class="story flip" id="chassis">
       <div class="story-content">
-        <div class="kind" data-en="Embedded control">嵌入式控制</div>
+        <div class="kind" data-en="Control · Ackermann">控制 · 阿克曼底盘</div>
         <h3 data-en="A car with two speeds">一辆车，两种速度</h3>
         <p data-en="On my Ackermann steering build, I connected an SBUS controller, an STM32 and the ROS chassis driver. The command reached 3 m/s on a straight run. The encoder feedback peaked at 0.296 m/s.">联调 121 号阿克曼底盘时，我把 SBUS 遥控器、STM32 和 ROS 底盘驱动接在一起。直线测试中，速度指令达到了 3 m/s，编码器反馈峰值只有 0.296 m/s。</p>
         <p data-en="Both motor outputs reached their PWM limit. I put command and feedback on the same timeline. The two peaks occur at different moments.">两路电机的 PWM 输出都碰到了上限。我把速度指令与轮速反馈对齐，留下这段七秒的记录。两条曲线的峰值出现在不同的时刻。</p>
@@ -152,9 +178,9 @@
         </div>
       </div>
     </article>
-    <article class="story">
+    <article class="story" id="pixels">
       <div class="story-content">
-        <div class="kind" data-en="Physical interaction">软硬件交互</div>
+        <div class="kind" data-en="Interaction · PixDol">交互 · PixDol</div>
         <h3 data-en="Pixels you can touch">屏幕外的像素</h3>
         <p data-en="PixDol takes a design from a phone to a physical bead board. I worked on the H5 app, Java service and Bluetooth gateway, then traced messages across all three.">在 PixDol 智能拼豆板项目中，我参与顾客端、Java 后台和蓝牙网关的开发与联调。手机里改好图，桌上的板子要能接住它。</p>
         <p data-en="On one 104 × 104 board, six canvas sizes returned all 48 expected acknowledgements. Payment scenarios used test data. Here you can draw a tiny version, one pixel at a time.">一块 104 × 104 的实体板，六种画布，48 条预期图纸回执全部收到。订单流程只用模拟支付验证。你也可以在这块迷你画板上点亮一个图案。</p>
@@ -169,6 +195,7 @@
         </div>
       </div>
     </article>
+    </div>
   </div>
 </section>
 
@@ -218,7 +245,7 @@
      <div class="curve-foot"><span data-en="Scale · 1 division = 0.5 m">示意比例 · 每格 0.5 m</span><span data-en="No vehicle connected">未连接实车</span></div>
    </div>
   </div>
-  <div class="more">
+  <div class="more" id="code">
    <div class="section-top"><p class="section-cap"><i></i>OPEN SOURCE</p><h2 data-en="On my workbench">工作台上的其他项目</h2></div>
    <div class="shelf">
 
@@ -254,7 +281,7 @@
    <div class="section-cap"><i></i>COMPUTE</div>
    <h2 data-en="A tour of my machines">我的三台机器</h2>
    <div class="machine-tabs" role="group" aria-label="查看设备" data-aria="Select a machine">
-    <button data-system="desk" aria-pressed="true" data-en="Workstation">工作站</button>
+    <button data-system="desk" aria-pressed="true" data-en="Desktop">工作站</button>
     <button data-system="laptop" aria-pressed="false" data-en="Laptop">笔记本</button>
     <button data-system="board" aria-pressed="false" data-en="Edge board">板端</button>
    </div>
@@ -275,39 +302,59 @@
   </div>
  </div>
 </section>
-<section class="bio" id="about">
+<section class="bio" id="path">
  <div class="frame">
   <div class="bio-main">
-   <div class="bio-left"><p class="section-cap"><i></i>ABOUT ME</p>
-     <h2 data-en="I'm Tairui Meng.">我是蒙泰瑞。</h2><div class="bio-alias">TERRY HANK</div>
+   <div class="bio-left"><p class="section-cap"><i></i>MY PATH</p>
+     <h2 data-en="How I got here">一路走来</h2><div class="bio-alias">TERRY HANK</div>
    </div>
    <div class="bio-copy">
-     <p data-en="I studied Internet of Things engineering at Xiamen University Tan Kah Kee College. Leading a student robotics team meant working on everything from chassis drivers and SLAM navigation to robot arms.">我在厦门大学嘉庚学院学物联网工程。带智能搬运队参赛时，底盘驱动、SLAM 导航、视觉识别和机械臂联调，我都上手做过。</p>
-     <p data-en="A question from those days still shapes my work. If a sensor reports success, did the machine actually finish the job? That's why I keep the edge cases and test traces next to the demos.">做机器人让我养成了一个习惯。程序说“成功”时，我总想多看一眼，机器最后到底做了什么？所以我会留下出错的过程、实测的曲线，还有能重放的记录。</p>
+     <p data-en="My first machines had wheels. Later I wanted to see if a digital character could listen, answer and move. I led a student project that connected speech recognition, dialogue and speech synthesis to a character in Unity.">刚开始和我打交道的机器都有轮子。后来，我想试试屏幕里的角色能不能听懂一句话，再开口回应。我带着同学把语音识别、对话和语音合成，接进了 Unity 里的虚拟人。</p>
      <p data-en="Now I build tools for AI, too. For my local LoRA platform, I put training, logs, model review and inference in the same browser interface. After changing a model, I could check the result in one place.">现在我也给 AI 做工具。做本地模型微调平台时，我把创建训练任务、查看日志、审核模型和试跑推理放进同一个网页。这样换一版模型，就能在同一处看见它改进了什么。</p>
    </div>
   </div>
   <div class="bio-rail">
     <div><span>2022 — 2024</span><h3 data-en="Robotics team lead">智能搬运队队长</h3><p data-en="Third prize, Fujian regional round of the 2023 China College Engineering Practice and Innovation Competition.">2023 年中国大学生工创赛福建赛区三等奖。</p></div>
-    <div><span>2024 — 2025</span><h3 data-en="Interactive avatar">语音交互虚拟人</h3><p data-en="Led a student project linking speech recognition, dialogue and speech synthesis to Unity.">主持校级大创项目，把语音识别、对话和语音合成接入 Unity。</p></div>
+    <div><span>2024 — 2025</span><h3 data-en="Interactive avatar">语音交互虚拟人</h3><p data-en="Led a student project linking speech recognition, dialogue and speech synthesis to Unity.">校级大创项目负责人，负责对话链路和角色联调。</p></div>
     <div><span>2025 — 2026</span><h3 data-en="Model tooling">模型与工程工具</h3><p data-en="Local fine-tuning, document processing and recoverable remote GPU workloads.">从本地微调、文档解析，扩展到支持断线恢复的远程 GPU 任务。</p></div>
   </div>
  </div>
 </section>
 </main>
 <footer id="contact">
+ <picture class="nightfall"><img src="assets/art/workshop.webp" loading="lazy" width="1774" height="887" alt=""></picture>
  <div class="frame">
   <div class="contact-main">
-    <div><p class="section-cap"><i></i>GET IN TOUCH</p><h2 data-en="What are you building?">你在做什么？</h2><p data-en="I welcome conversations about robotics, 3D interaction and AI developer tools.">如果你也在做机器人、三维交互或 AI 工具，欢迎聊聊。</p></div>
+    <div><p class="section-cap"><i></i>GET IN TOUCH</p><h2 data-en="What shall we build?">一起做点什么？</h2><p data-en="Based in Guangzhou, open to remote collaboration. Tell me what you’re building in robotics, 3D interaction or AI tooling.">我在广州，欢迎远程合作。无论是机器人联调、三维交互，还是 AI 工具开发，都可以带着你的想法来聊。</p></div>
     <div class="contact-links">
       <a href="https://github.com/TerryHank" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="https://gitee.com/TerryHank" target="_blank" rel="noopener noreferrer">Gitee</a>
-      <a href="https://github.com/TerryHank/terry-hank-lab/issues/new" target="_blank" rel="noopener noreferrer" data-en="Start a public discussion">发起公开交流</a>
+      <a href="https://github.com/TerryHank/terry-hank-lab/issues/new" target="_blank" rel="noopener noreferrer" data-en="Start a public discussion">公开留言</a>
     </div>
   </div>
   <div class="end"><span>© 2026 TERRY HANK</span><a href="#home" data-en="Back to top">回到顶部</a></div>
  </div>
 </footer>
+<dialog id="atlas" aria-labelledby="atlas-title">
+ <div class="galaxy">
+  <div class="modal-strip"><div><p class="section-cap"><i></i>PROJECT ATLAS</p><h2 id="atlas-title" data-en="Pick a destination">作品地图</h2></div><button class="close-btn" aria-label="关闭地图" data-aria="Close index"><svg><use href="#cross"/></svg></button></div>
+  <div class="chart-world">
+    <canvas id="star-net" aria-hidden="true"></canvas>
+    <nav class="destinations" aria-label="选择章节" data-aria="Explore chapters">
+      <a href="#about" style="--x:18%;--y:29%"><b data-en="My story">我的故事</b><small>THE BEGINNING</small></a>
+      <a href="#work" style="--x:47%;--y:15%"><b data-en="Robot vision">机器人视觉</b><small>RGB-D / SLAM</small></a>
+      <a href="#chassis" style="--x:76%;--y:25%"><b data-en="Driving tests">底盘实测</b><small>ACKERMANN</small></a>
+      <a href="#pixels" style="--x:31%;--y:50%"><b data-en="Bead board">智能拼豆板</b><small>PIXDOL</small></a>
+      <a href="#lab" style="--x:61%;--y:47%"><b data-en="Draw a path">小车路线实验</b><small>BÉZIER</small></a>
+      <a href="#code" style="--x:14%;--y:78%"><b data-en="Open source">开源工具</b><small>OPEN SOURCE</small></a>
+      <a href="#films" style="--x:47%;--y:76%"><b data-en="Short films">影像手记</b><small>FILMS</small></a>
+      <a href="#systems" style="--x:82%;--y:64%"><b data-en="My machines">我的三台机器</b><small>COMPUTE</small></a>
+      <a href="#contact" style="--x:73%;--y:87%"><b data-en="Contact">和我交流</b><small>CONTACT</small></a>
+    </nav>
+  </div>
+  <div class="map-foot"><span>TERRY HANK</span><span data-en="Choose a node to visit a chapter">点选星图上的位置，跳到对应章节</span></div>
+ </div>
+</dialog>
 <dialog id="film-modal" aria-labelledby="film-title">
  <div class="cinema">
   <div class="modal-strip"><strong id="film-title"></strong><button class="close-btn" type="button" aria-label="关闭视频" data-aria="Close video"><svg><use href="#cross"/></svg></button></div>
@@ -336,7 +383,7 @@
 <dialog id="download-pixels" aria-labelledby="png-title">
  <div class="modal-strip"><strong id="png-title" data-en="Your pixel sketch">你的像素画</strong><button type="button" class="close-btn" aria-label="关闭像素画" data-aria="Close sketch"><svg><use href="#cross"/></svg></button></div>
  <img id="picture-file" alt="绘制的像素画预览" data-alt="Preview of your sketch" width="768" height="480">
- <div class="modal-bottom"><span data-en="On mobile, long press the picture to save it.">手机也可长按图片保存</span><a id="downloadPNG" class="solid" download="terry-bead-sketch.png" data-en="Download PNG">下载 PNG</a></div>
+ <div class="modal-bottom"><span data-en="Long press to save on mobile.">手机也可长按图片保存</span><a id="downloadPNG" class="solid" download="terry-bead-sketch.png" data-en="Download PNG">下载 PNG</a></div>
 </dialog>
 <noscript><p>开启 JavaScript 可以转动三维模型、回放仿真记录并查看互动实验。</p></noscript>
 </body>

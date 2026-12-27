@@ -9,10 +9,10 @@ import {runInNewContext} from 'node:vm';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const read=f=>readFileSync(resolve(root,f),'utf8');
 const readBytes=f=>readFileSync(resolve(root,f));
-const page=read('index.html'), css=read('style.css');
+const page=read('index.html'), css=read('style.css')+'\n'+read('voyage.css');
 const require=createRequire(import.meta.url);
 const {buildSync}=require('esbuild');
-const links=[...page.matchAll(/\s(?:href|src|poster)="([^"]+)"/g)].map(m=>m[1]);
+const links=[...page.matchAll(/\s(?:href|src|srcset|poster)="([^"]+)"/g)].map(m=>m[1]);
 const tags=[...page.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);
 function local(ref){
   if(!ref||ref.includes('..')||ref.startsWith('/')||ref.includes('\\')||/^[a-z]+:/i.test(ref))return false;
@@ -38,11 +38,11 @@ test('Navigation, images, symbol IDs and local assets resolve',()=>{
   for(const bad of ['../outside.txt','/private','.env','https://invalid.invalid','assets/no-such-file.js'])assert.equal(local(bad),false);
   assert.ok(!links.some(s=>s.includes('127.0.0.1')));
 });
-test('All 45 poses and both title images have their expected file signatures',()=>{
+test('All 45 poses and all scene images have their expected file signatures',()=>{
   const check=p=>{assert.ok(local(p));const b=readBytes(p);assert.equal(b.subarray(0,4).toString(),'RIFF');assert.equal(b.subarray(8,12).toString(),'WEBP');assert.ok(b.length>12000)};
   for(let j=-14;j<=14;j++){if(j!==0)check('assets/art/frames/y'+j+'.webp')}
   for(let j=1;j<=17;j++)check('assets/art/frames/x'+j+'.webp');
-  check('assets/art/vision-cover.webp');
+  for(const file of ['vision-cover','terrain','terrain-small','workshop'])check('assets/art/'+file+'.webp');
   assert.equal(readBytes('assets/art/social.jpg').readUInt16BE(0),0xffd8);
 });
 test('WebGL source compiles to the included local bundle',()=>{
@@ -126,9 +126,41 @@ test('Public package contains no private runtime state or camera/microphone hook
   const safe=n=>!/(^|\/)(?:\.env(?:\.|$)|cookies?|credentials?|secret|private|identity|node_modules)(?:\/|\.|$)|\.(?:key|pem|dat|csv|zip|wav|db|blend|log|map)$/i.test(n);
   for(const n of ids)assert.ok(safe(n),n);
   assert.ok(['.env','files/secret.txt','data/cookies.json','source.pem','test.dat'].every(k=>!safe(k)));
-  const all=ids.filter(n=>/^(src|data)\//.test(n)||['index.html','style.css'].includes(n)).map(read).join('\n');
+  const all=ids.filter(n=>/^(src|data)\//.test(n)||['index.html','style.css','voyage.css'].includes(n)).map(read).join('\n');
   assert.doesNotMatch(all,/getUserMedia|mediaDevices|document\.cookie|sendBeacon\(|\b(?:[c-f]:[\\/]|localhost|127\.0\.0\.1|192\.168\.)|gh[pousr]_[A-Za-z0-9]{32}|github_pat_|GITEE_TOKEN|BEGIN (?:RSA )?PRIVATE KEY/i);
   assert.ok(page.includes('aria-pressed="false"'));
   assert.ok(page.includes('data-en='));
   assert.ok(css.includes('prefers-reduced-motion'));
+});
+
+test('Atlas links, story anchors and the reduced-motion reading path are present',()=>{
+  const atlas=page.match(/<dialog id="atlas"[\s\S]*?<\/dialog>/)?.[0]||'';
+  const entries=[...atlas.matchAll(/<a\b[^>]*\bhref="#([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(entries,['about','work','chassis','pixels','lab','code','films','systems','contact']);
+  for(const id of entries)assert.ok(tags.includes(id));
+  assert.ok(page.indexOf('class="greeting"')<page.indexOf('id="work"'));
+  assert.ok(links.indexOf('data/cloud.js')>=0&&links.indexOf('data/cloud.js')<links.indexOf('src/voyage.js'));
+  assert.match(css,/html\.still \.pin-scene[^{]*\{position:relative/);
+  assert.match(css,/html\.still #flight[^{]*\{display:none/);
+});
+
+test('Optical cloud has a valid 160 x 96 surface with four materials and depth',()=>{
+  const scope={window:{}};
+  runInNewContext(read('data/cloud.js'),scope);
+  const samples=Buffer.from(scope.window.OpticalSamples,'base64');
+  function inspect(buffer){
+    assert.equal(buffer.length,160*96*7);
+    const tones=new Set(),depths=new Set();
+    for(let i=0;i<buffer.length;i+=7){
+      assert.ok(Math.abs(buffer.readInt16LE(i))<=32767);
+      assert.ok(Math.abs(buffer.readInt16LE(i+2))<=32767);
+      depths.add(buffer.readInt16LE(i+4));
+      tones.add(buffer[i+6]>>6);
+    }
+    assert.equal(tones.size,4);
+    assert.ok(depths.size>100);
+  }
+  inspect(samples);
+  assert.throws(()=>inspect(samples.subarray(1)),assert.AssertionError);
+  assert.throws(()=>inspect(Buffer.alloc(samples.length)),assert.AssertionError);
 });

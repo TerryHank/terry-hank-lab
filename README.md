@@ -4,11 +4,12 @@
 
 ![Terry Hank · 机器人视觉与 AI 工具开发](assets/art/social.jpg)
 
-我喜欢把软件和设备连在一起，看看代码在真实世界里做了什么。这个双语主页把我的机器人、计算机视觉、交互项目和 AI 工具做成可以亲手操作的展示。
+我是蒙泰瑞，常驻广州。读物联网工程时，我带了三年智能搬运队。让机器人看见箱子、走到跟前、准确地抓起来，是我走进机器视觉的起点。现在，我还在做移动机器人、三维交互和连接 AI 与真实设备的工具。
 
 ## 可以试什么
 
-- 拖动首页的视觉装置，打开镜组，或进入实时 3D 观察零件轮廓。首屏使用同一原创几何的离线渲染，实时查看器按需加载 Three.js。支持关闭自动动效。
+- 滚动进入山谷，看地形上的光点聚成一台视觉装置。把镜头拆开，再打开实时 3D 查看内部结构。视觉装置采用同一份原创几何，分别用于点云采样、离线渲染和按需加载的 Three.js 查看器。
+- 点击「作品地图」直达九处内容。电脑横屏可以边读项目经历边操作右侧演示，窄屏按项目依次排列。点击「暂停动效」可改为静态阅读，页面也会识别系统的减少动态效果偏好。
 - 扫描一间虚拟房间，切换三维点云和俯视栅格。演示用算法生成的场景解释 [OWL RGB-D](https://github.com/TerryHank/owl-rgbd-semantic-slam) 的建图思路。
 - 对照 [阿克曼底盘实测记录](https://github.com/TerryHank/omnifleet-121-ackermann/releases/tag/121-wheel-speed-test-2026-11-15) 的速度指令和反馈。图表只保留相对时间与速度绝对值，指令在采样点之间采用前值保持。
 - 在 [PixDol](https://github.com/TerryHank/PixelDoodle/releases/tag/pixdol-v2.1.0-bear) 的网页画板中画图，保存 PNG。调整贝塞尔曲线，观察小车航向的变化。
@@ -34,7 +35,8 @@ npm run build
 npm test
 ```
 
-- `index.html` 与 `style.css` 包含页面结构、双语文本和响应式布局。
+- `index.html`、`style.css` 与 `voyage.css` 包含页面结构、双语文本和响应式布局。开场的山谷和结尾的工作室使用 AI 生成的场景插画，人物与机器人是故事中的形象。
+- `src/voyage.js` 驱动山谷、光学扫描、项目转场和星图导航。`npm run build` 会执行 `tools/sample.mjs`，从可见模型表面取 15,360 个点写入 `data/cloud.js`。手机使用隔点采样，减少绘制负担。
 - `src/instrument.mjs` 为原创机械结构与光学镜头，`src/viewer.mjs` 生成摄影棚灯光和实时视图。预渲染帧单独保存在 `assets/art/frames/`。
 - `src/scan.js` 与 `src/machines.js` 生成房间扫描和设备点云。前者只做原理演示，后者使用程序构造的尺寸和材质。
 - `src/site.js` 处理其余交互，`data/observations.js` 包含小车测试的精简数据。

@@ -50,7 +50,11 @@
    languages.forEach(f=>f());
  }
  $('#language').onclick=()=>{en=!en;keep('lang',en?'en':'zh');translate()};
- $('#motion').onclick=()=>{changeMotion(!still);keep('motion',still?'off':'on')};
+ $('#motion').onclick=()=>{
+   changeMotion(!still);
+   keep('motion',still?'off':'on');
+   window.scrollTo({top:0,behavior:'instant'});
+ };
  reduced.addEventListener?.('change',e=>{if(get('motion')===null)changeMotion(e.matches)});
  const nav=$('.nav'),menu=$('.menutoggle');
  function toggleMenu(active){
@@ -88,7 +92,7 @@
  function attachHero(){
    const area=$('#dome'),canvas=$('#turntable'),paint=painter(canvas);
    const button=$('#burst'),out=$('#azimuth'),orbit=$('.orbit');
-   let visibleHero=true,raf=0,over=false,down=null,frame=0,manual=false,split=0,splitTo=0,aim=0;
+   let visibleHero=false,raf=0,over=false,down=null,frame=0,manual=false,split=0,splitTo=0,aim=0;
    let last=0,t0=performance.now(),ready=false,preparing=false,targetFrame=0;
    let lastSplit=0,lastDrawn=0;
    const lazy=()=>!navigator.connection?.saveData&&Number(navigator.deviceMemory||8)>1;
@@ -201,12 +205,24 @@
    });
    button.onclick=explode;
    languages.add(showSplit);
-   visible(area,on=>{visibleHero=on;start()});
+   const instrument=$('#portrait');
+   let inView=false;
+   function showHero(){
+     visibleHero=inView&&!instrument.inert;
+     // During the scroll scan, the dots and the poster share the central pose.
+     // Keep the visitor's last angle for when the controls return.
+     if(instrument.inert){rendered(false);return}
+     if(visibleHero){
+       rendered(ready);
+       if(!still&&!manual)warm(true);
+       start();
+     }
+   }
+   new MutationObserver(showHero).observe(instrument,{attributes:true,attributeFilter:['inert']});
+   visible(area,on=>{inView=on;showHero()});
    document.addEventListener('visibilitychange',start);
    for(const d of $$('dialog'))d.addEventListener('close',start);
    animationState.push(()=>{if(still)aim=frame;start()});
-   if(!still)setTimeout(()=>{if(visibleHero)warm(true)},680);
-   start();
    return ()=>({yaw:frame*.64/14,split:splitTo});
  }
  const heroPose=attachHero();
@@ -540,6 +556,6 @@
    const reveal=new IntersectionObserver(entries=>{
      for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('show');reveal.unobserve(entry.target)}
    },{rootMargin:'0px 0px 46px 0px'});
-   for(const el of $$('.story,.lab-grid,.shelf,.film-list,.bio-main,.bio-rail')){el.classList.add('reveal');reveal.observe(el)}
+   for(const el of $$('.lab-grid,.shelf,.film-list,.bio-main,.bio-rail')){el.classList.add('reveal');reveal.observe(el)}
  }
 })();
